@@ -11,8 +11,14 @@ import json, re, glob, collections, datetime, sys, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 AUTO_ANCHOR = '2026-11-24'
-SPEND_LINE = 5000      # breakthrough spend
-BAR = 1.1              # account ROAS target
+BAR = 1.1              # fallback KPI when a campaign has no earlier week to set its own ROAS
+SHARE = 0.10           # IDGAF: capturing 10-30%+ of total campaign spend (we use the 10% floor)
+GROWTH = 0.10          # IDGAF: campaign budget up 10% to 100%+ week over week because of the ad
+MIN_WEEK = 500         # a week only counts if the concept spent at least this much in it
+# Joel: "10% or more of the ENTIRE daily spend at KPI [1.1 ROAS]". A concept alone in its own test campaign
+# owns 100% of that campaign, so share and budget growth are measured on the whole ad account, and KPI is 1.1.
+# Set SCOPE='campaign' to measure them per campaign with the campaign's initial ROAS (IDGAF read literally).
+SCOPE = 'account'
 KPI_MIN_PUR = 3
 MIN_TEST = 100         # under this lifetime spend the concept never really got tested
 
@@ -191,13 +197,52 @@ def enrich(c, manual, queue, cu):
     tag['src'] = '; '.join(dict.fromkeys(tag['src']))
     return tag
 
-def verdict(c):
-    s, r, p = c['spend'], c['roas'], c['purchases']
-    if s < MIN_TEST: return 'untested'
-    if s >= SPEND_LINE and r >= BAR: return 'breakthrough'
-    if s >= SPEND_LINE and r >= 1.0: return 'spend-winner'
-    if r >= BAR and p >= KPI_MIN_PUR: return 'kpi-winner'
-    return 'loser'
+def week_of(d):
+    dt = datetime.date.fromisoformat(d[:10])
+    return (dt - datetime.timedelta(days=dt.weekday())).isoformat()
+
+def verdict(c, camp_weeks):
+    """IDGAF definitions + Joel's numbers, by Monday week. "Pool" = the ad account (SCOPE='account') or campaign.
+    Share        = concept spend in the pool that week / the pool's total spend that week.
+    Ref budget   = the pool's spend the week before the concept launched in it
+                   (a pool born with the concept uses its own launch week as the reference).
+    Breakthrough = a week at 10%+ share and 1.1+ ROAS where the pool spends 10%+ more than the ref budget
+                   and the concept spends more than in its own launch week (week 1 winners can become this in week 2-3).
+    Spend winner = reached 10%+ share, but never with the budget growing at KPI.
+    KPI winner   = never reached 10% share, ROAS at or above KPI (3+ purchases).
+    Loser        = never reached 10% share and below KPI."""
+    info = dict(peak_share=0, peak_week=None, share_weeks=0, bt_week=None, kpi=None, bt_roas=None)
+    if c['spend'] < MIN_TEST: return 'untested', info
+    launch, base_w, base_s = {}, 0.0, 0.0
+    for (camp, wk), (sp, rev) in sorted(c['weeks'].items(), key=lambda z: z[0][1]):
+        if camp in launch: continue
+        launch[camp] = (wk, sp)
+        prev = (datetime.date.fromisoformat(wk) - datetime.timedelta(days=7)).isoformat()
+        ts, tr = camp_weeks[camp].get(prev, (0, 0))
+        if ts <= 0:   # campaign started with this concept: its launch week minus the concept
+            ts, tr = camp_weeks[camp].get(wk, (0, 0)); ts, tr = ts - sp, tr - rev
+        kpi = (tr / ts if ts > 50 else BAR) if SCOPE == 'campaign' else BAR
+        cs = sum(v[0] for k, v in c['weeks'].items() if k[0] == camp)
+        base_w += kpi * cs; base_s += cs
+    info['kpi'] = round(base_w / base_s, 3) if base_s else BAR
+    for (camp, wk), (sp, rev) in sorted(c['weeks'].items(), key=lambda z: z[0][1]):
+        tot = camp_weeks[camp].get(wk, (0, 0))[0]
+        if tot <= 0 or sp < MIN_WEEK: continue
+        sh = sp / tot
+        if sh > info['peak_share']: info['peak_share'], info['peak_week'] = sh, wk
+        if sh < SHARE: continue
+        info['share_weeks'] += 1
+        lw, lsp = launch[camp]
+        prev = camp_weeks[camp].get((datetime.date.fromisoformat(lw) - datetime.timedelta(days=7)).isoformat(), (0, 0))[0]
+        if prev > 0: ref, ok = prev, (wk == lw or sp > lsp)
+        else: ref, ok = camp_weeks[camp].get(lw, (0, 0))[0], (wk > lw and sp > lsp)
+        at_kpi = SCOPE == 'campaign' or rev / sp >= BAR
+        if ok and at_kpi and ref > 0 and tot >= ref * (1 + GROWTH) and not info['bt_week']:
+            info['bt_week'], info['bt_roas'] = wk, round(rev / sp, 3)
+    if info['bt_week']: return 'breakthrough', info
+    if info['share_weeks']: return 'spend-winner', info
+    if c['roas'] >= info['kpi'] and c['purchases'] >= KPI_MIN_PUR: return 'kpi-winner', info
+    return 'loser', info
 
 def main():
     rows = []
@@ -219,12 +264,16 @@ def main():
     queue = load_queue(); cu = load_clickup()
 
     ads = {}
+    camp_weeks = collections.defaultdict(dict)
+    adsets = load_adsets()
     for acct, aid, name, d, sp, rev, pur, imp, v3, tp, *_ in rows:
-        a = ads.setdefault(aid, dict(id=aid, name=name, acct=acct, spend=0, rev=0, pur=0, imp=0, v3=0, tp=0, first=d, last=d))
+        a = ads.setdefault(aid, dict(id=aid, name=name, acct=acct, spend=0, rev=0, pur=0, imp=0, v3=0, tp=0, first=d, last=d, weeks={}))
+        wk = week_of(d); camp = acct + ('|' + adsets.get(aid, ('', '?'))[1] if SCOPE == 'campaign' else '')
+        t = camp_weeks[camp].get(wk, (0, 0)); camp_weeks[camp][wk] = (t[0] + sp, t[1] + rev)
+        w = a['weeks'].get((camp, wk), (0, 0)); a['weeks'][(camp, wk)] = (w[0] + sp, w[1] + rev)
         a['spend'] += sp; a['rev'] += rev; a['pur'] += pur; a['imp'] += imp; a['v3'] += v3; a['tp'] += tp
         a['first'] = min(a['first'], d); a['last'] = max(a['last'], d)
 
-    adsets = load_adsets()
     concepts = {}
     for a in ads.values():
         k = concept_key(a['name'])
@@ -232,7 +281,9 @@ def main():
         m = re.search(r'DCT#\s*(\d+)', aset)
         if m and k in ('New Ad', 'Untitled'):
             k = '#%d' % int(m.group(1))   # generic ad names: the ad set's DCT number is the concept
-        c = concepts.setdefault(k, dict(key=k, spend=0, rev=0, purchases=0, imp=0, v3=0, tp=0, ads=0, names=collections.Counter(), first=a['first'], last=a['last'], accts=set(), adsets=collections.Counter()))
+        c = concepts.setdefault(k, dict(key=k, spend=0, rev=0, purchases=0, imp=0, v3=0, tp=0, ads=0, names=collections.Counter(), first=a['first'], last=a['last'], accts=set(), adsets=collections.Counter(), weeks={}))
+        for wk, (sp, rev) in a['weeks'].items():
+            w = c['weeks'].get(wk, (0, 0)); c['weeks'][wk] = (w[0] + sp, w[1] + rev)
         if aset: c['adsets'][aset] += a['spend']
         c['spend'] += a['spend']; c['rev'] += a['rev']; c['purchases'] += a['pur']; c['imp'] += a['imp']; c['v3'] += a['v3']; c['tp'] += a['tp']
         c['ads'] += 1; c['names'][re.sub(r'\s*-\s*Copy.*$', '', a['name'])] += a['spend']
@@ -242,7 +293,7 @@ def main():
     out = []
     for c in concepts.values():
         c['roas'] = c['rev'] / c['spend'] if c['spend'] else 0
-        c['verdict'] = verdict(c)
+        c['verdict'], c['vinfo'] = verdict(c, camp_weeks)
         hooks = [n for n, _ in c['names'].most_common(12)]
         at = {}
         for aset, _ in c['adsets'].most_common():
@@ -256,22 +307,31 @@ def main():
             share=round(c['spend'] / total, 4) if total else 0,
             ads=c['ads'], variants=len(c['names']), names=hooks, first=c['first'], last=c['last'],
             accounts=sorted(c['accts']), verdict=c['verdict'],
+            peak_share=round(c['vinfo']['peak_share'], 4), peak_week=c['vinfo']['peak_week'], share_weeks=c['vinfo']['share_weeks'], bt_week=c['vinfo']['bt_week'], bt_roas=c['vinfo']['bt_roas'], kpi=c['vinfo']['kpi'],
             angle=t.get('angle') or 'untagged', avatar=t.get('avatar') or 'untagged', format=t.get('format') or 'untagged',
             desc=t.get('desc', ''), tag_src=t.get('src', ''), cs=t.get('cs', ''), editor=t.get('editor', ''), concept=t.get('concept', ''),
         ))
     out.sort(key=lambda z: -z['spend'])
+    # same rules at the single-ad level, for the ad counts
+    ad_counts = collections.Counter()
+    for a in ads.values():
+        a['purchases'] = a['pur']; a['roas'] = a['rev'] / a['spend'] if a['spend'] else 0
+        ad_counts[verdict(a, camp_weeks)[0]] += 1
     months = collections.defaultdict(float)
     for r in rows: months[r[3][:7]] += r[4]
     res = dict(
         generated_at=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
         window=dict(first=min(r[3] for r in rows)[:10], last=max(r[3] for r in rows)[:10]),
-        rules=dict(spend_line=SPEND_LINE, bar=BAR, kpi_min_purchases=KPI_MIN_PUR, min_test=MIN_TEST),
+        rules=dict(scope=SCOPE, bar=BAR, share=SHARE, growth=GROWTH, min_week=MIN_WEEK, kpi_min_purchases=KPI_MIN_PUR, min_test=MIN_TEST),
+        ad_verdicts=dict(ad_counts),
         totals=dict(spend=round(total, 2), revenue=round(sum(c['rev'] for c in concepts.values()), 2), ads=len(ads), concepts=len(out)),
         months={k: round(v) for k, v in sorted(months.items())},
         concepts=out,
     )
     json.dump(res, open(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'ads.json'), 'w'), separators=(',', ':'))
     print('ads', len(ads), 'concepts', len(out), 'spend', round(total))
+    print('concept verdicts', dict(collections.Counter(c['verdict'] for c in out)))
+    print('ad verdicts', dict(ad_counts))
 
 if __name__ == '__main__':
     main()

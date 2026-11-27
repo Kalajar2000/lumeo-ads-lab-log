@@ -32,6 +32,11 @@
     $('#lede').innerHTML = `Every Lumeo ad that spent money on Meta from ${esc(D.window.first)} to ${esc(D.window.last)}: ${t.ads.toLocaleString()} ads grouped into ${t.concepts.toLocaleString()} concepts. Built ${esc(D.generated_at.replace('T', ' ').replace('Z', ' UTC'))}.`;
   }
 
+  function rule() {
+    const r = D.rules, sh = Math.round(r.share * 100), g = Math.round(r.growth * 100), pool = r.scope === 'campaign' ? 'campaign' : 'ad account';
+    return `<b>Breakthrough</b>: in some week the concept took ${sh}%+ of the whole ${pool}'s spend at ${r.bar}+ ROAS, and the ${pool}'s weekly spend was ${g}%+ above the week before it launched (it scaled the account). A week 1 winner can become one in week 2 or 3. <b>Spend winner</b>: took ${sh}%+ of spend but never at KPI with the budget growing. <b>KPI winner</b>: ${r.bar}+ ROAS (${r.kpi_min_purchases}+ purchases) but never reached ${sh}% of spend. <b>Did not win</b>: under ${sh}% of spend and under ${r.bar} ROAS. Weeks run Monday to Sunday and only count when the concept spent $${r.min_week}+ that week. Under $${minTest} lifetime = not tested. Source: the team's IDGAF definitions plus Joel's ${sh}% at ${r.bar} ROAS rule.`;
+  }
+
   function kpis() {
     const t = D.totals, tested = C.filter((c) => c.spend >= minTest), wins = tested.filter((c) => WIN.has(c.verdict));
     const bt = C.filter((c) => c.verdict === 'breakthrough').length;
@@ -41,6 +46,10 @@
       [pct(tested.length ? wins.length / tested.length : 0), 'hit rate']
     ];
     $('#kpis').innerHTML = items.map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+    let box = $('#rulebox');
+    if (!box) { box = document.createElement('p'); box.id = 'rulebox'; box.className = 'sub'; $('#kpis').after(box); }
+    const av = D.ad_verdicts || {};
+    box.innerHTML = rule() + (D.ad_verdicts ? ` Single ads under the same rules: ${av.breakthrough || 0} breakthrough, ${av['spend-winner'] || 0} spend winners, ${av['kpi-winner'] || 0} KPI winners.` : '');
   }
 
   function group(dim) {
@@ -93,11 +102,12 @@
     const w = C.filter((c) => WIN.has(c.verdict));
     const order = { breakthrough: 0, 'spend-winner': 1, 'kpi-winner': 2 };
     w.sort((a, b) => order[a.verdict] - order[b.verdict] || b.spend - a.spend);
-    $('#winsub').textContent = `${w.length} concepts beat the bar. Breakthrough = $${D.rules.spend_line.toLocaleString()}+ spend at ${bar}+ ROAS. Spend winner = $${D.rules.spend_line.toLocaleString()}+ at 1.0 to ${bar}. KPI winner = ${bar}+ ROAS with ${D.rules.kpi_min_purchases}+ purchases at lower spend.`;
+    $('#winsub').innerHTML = `${w.length} concepts won. ` + rule();
     $('#wins').innerHTML = w.slice(0, 24).map((c) => `<div class="win ${c.verdict === 'breakthrough' ? 'v-breakthrough-card' : ''}">
       <div>${pill(c.verdict)}</div><h3>${esc(c.key)}</h3>
       <p>${esc(c.desc || c.concept || c.names[0] || '')}</p>
-      <div class="nums"><div><b>${money(c.spend)}</b>spend</div><div><b class="${roasCls(c.roas, bar)}">${rx(c.roas)}</b>ROAS</div><div><b>${c.purchases}</b>purch.</div><div><b>${c.ads}</b>ads</div></div>
+      <div class="nums"><div><b>${money(c.spend)}</b>spend</div><div><b class="${roasCls(c.roas, bar)}">${rx(c.roas)}</b>ROAS</div><div><b>${c.purchases}</b>purch.</div><div><b>${c.ads}</b>ads</div><div><b>${pct(c.peak_share || 0)}</b>peak share</div></div>
+      ${c.bt_week ? `<p class="sub">Scaled the account the week of ${esc(c.bt_week)}</p>` : ''}
       <div>${tags(c)}</div></div>`).join('') + (w.length > 24 ? `<p class="sub">+${w.length - 24} more in the table below (filter by verdict).</p>` : '');
   }
 
@@ -164,7 +174,7 @@
     $('#howbox').innerHTML = `
       <p><b>Data.</b> Spend, revenue and purchases per ad per day come from Meta (Facebook Insights through Make), for the Lumeo ad account and the VFO account. VFO ads before Sep 2026 are excluded because that account ran a different product then. The Lumeo 2.0 account only ran engagement ads, so it is left out, and so are ads named "Engagement". ROAS is Meta-reported (7-day click, 1-day view), not Triple Whale.</p>
       <p><b>Concepts.</b> Hooks, versions and copies of the same creative are merged into one concept by the DCT number in the ad name (for example "ad 332 v1", "DCT 332 V2" and "332HI(V1)" all count as #332). Santi's W37 to W41 batch is shown as SAN-###, Victor's early statics as VS-###, Alex's as ALEX-###, Black Friday as BFCM-###, creator ads by creator name.</p>
-      <p><b>Verdicts</b> use the same bar as the weekly scorecards: breakthrough at $${D.rules.spend_line.toLocaleString()}+ spend and ${bar}+ ROAS, spend winner at $${D.rules.spend_line.toLocaleString()}+ and 1.0 to ${bar}, KPI winner at ${bar}+ ROAS with ${D.rules.kpi_min_purchases}+ purchases. Concepts under $${minTest} are counted as not tested.</p>
+      <p><b>Verdicts.</b> ${rule()} Raw Meta rows come in 2 to 4 day chunks, so a chunk counts in the week it starts. The concept's best week decides its label.</p>
       <p><b>Tags.</b> Meta does not store angle, avatar or format, so each concept is tagged from the best source available, and the source is shown under each concept in the table. Share of spend with a tag: angle ${pct(tagged('angle'))}, format ${pct(tagged('format'))}, avatar ${pct(tagged('avatar'))}.</p>
       <ul>${Object.entries(src).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<li>${esc(k)}: ${pct(v / D.totals.spend)} of spend</li>`).join('')}<li>Format guessed from video view data (static if Meta logged no 3-second views): ${pct(guessed)} of spend</li></ul>
       <p><b>Known gaps.</b> Some DCT numbers were reused across eras (for example Lumeo-account #102 to #115 in July and Victor's #107 to #169 from W44), so a few concepts mix two creatives. Untagged concepts sit in "Not tagged yet" until someone tags them in <code>tags_manual.json</code> or ClickUp. New ads made through ClickUp (DCT 1000+) get tagged automatically from the ClickUp fields.</p>`;
