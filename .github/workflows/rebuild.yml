@@ -1,0 +1,33 @@
+name: Rebuild ads data
+
+# Make writes a fresh Meta pull to tools/ads/raw/auto_<date>.json every two weeks.
+# This rebuilds ads.json from it and commits the result, which republishes the page.
+on:
+  push:
+    paths:
+      - 'tools/ads/raw/**'
+      - 'tools/ads/build.py'
+      - 'tools/ads/tags_manual.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build ads.json
+        run: python3 tools/ads/build.py ads.json
+      - name: Commit if changed
+        run: |
+          if git diff --quiet ads.json; then echo "No change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ads.json
+          git commit -m "Rebuild ads.json from latest Meta pull"
+          git push

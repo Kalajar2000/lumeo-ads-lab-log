@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build ads.json (the ads source of truth) from raw Meta pulls + tags.
 
-Inputs (in ~/sot):
+Inputs (in tools/ads):
   raw/*.json         rows [ad_id, ad_name, date_start, spend, revenue, purchases, impressions, v3s, thruplays]
   tags.json          concept -> {angle, avatar, format, desc, src}
   queue.json         Brief Queue rows (Live/Queue/Statics) for author/editor/concept names
@@ -10,6 +10,7 @@ Output: ads.json
 import json, re, glob, collections, datetime, sys, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+AUTO_ANCHOR = '2026-11-24'
 SPEND_LINE = 5000      # breakthrough spend
 BAR = 1.1              # account ROAS target
 KPI_MIN_PUR = 3
@@ -141,7 +142,7 @@ def adset_tags(name):
 
 def load_adsets():
     out = {}
-    for f in glob.glob(os.path.join(HERE, 'raw', 'names_*.json')):
+    for f in sorted(glob.glob(os.path.join(HERE, 'raw', 'names_*.json'))) + sorted(glob.glob(os.path.join(HERE, 'raw', 'auto_*.json'))):
         for x in json.load(open(f)):
             if len(x) > 10: out[x[0]] = (x[9], x[10])
     return out
@@ -200,13 +201,18 @@ def verdict(c):
 
 def main():
     rows = []
-    for f in sorted(glob.glob(os.path.join(HERE, 'raw', '*.json'))):
+    # Make scenario "Lumeo ads SoT: biweekly Meta pull" writes raw/auto_<date>.json every two weeks,
+    # always re-pulling VFO from AUTO_ANCHOR to yesterday. The newest auto file replaces older pulls from the anchor on.
+    autos = sorted(glob.glob(os.path.join(HERE, 'raw', 'auto_*.json')))
+    files = [f for f in sorted(glob.glob(os.path.join(HERE, 'raw', '*.json')))
+             if os.path.basename(f).startswith(('vfo_q', 'lumeo_acct'))] + autos[-1:]
+    for f in files:
         b = os.path.basename(f)
-        if not (b.startswith('vfo_q') or b.startswith('lumeo_acct')): continue
-        acct = 'VFO' if b.startswith('vfo') else 'Lumeo'
+        acct = 'Lumeo' if b.startswith('lumeo_acct') else 'VFO'
         for x in json.load(open(f)):
             d = x[2][:10]
             if acct == 'VFO' and d < '2026-09-01': continue   # VFO ran another product before Lumeo moved in
+            if autos and b.startswith('vfo_q') and d >= AUTO_ANCHOR: continue
             if 'Engagement' in x[1]: continue
             rows.append((acct,) + tuple(x))
     manual = json.load(open(os.path.join(HERE, 'tags_manual.json')))
