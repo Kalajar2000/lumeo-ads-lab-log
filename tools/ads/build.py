@@ -244,13 +244,22 @@ def verdict(c, camp_weeks):
     if c['roas'] >= info['kpi'] and c['purchases'] >= KPI_MIN_PUR: return 'kpi-winner', info
     return 'loser', info
 
-def main():
+def load_rows():
     rows = []
     # Make scenario "Lumeo ads SoT: biweekly Meta pull" writes raw/auto_<date>.json every two weeks,
     # always re-pulling VFO from AUTO_ANCHOR to yesterday. The newest auto file replaces older pulls from the anchor on.
     autos = sorted(glob.glob(os.path.join(HERE, 'raw', 'auto_*.json')))
     files = [f for f in sorted(glob.glob(os.path.join(HERE, 'raw', '*.json')))
              if os.path.basename(f).startswith(('vfo_q', 'lumeo_acct'))] + autos[-1:]
+    # raw/vfo_daily.json (from the scorecards' daily.json, see daily_to_raw.py) has true one-day rows.
+    # Where it exists it replaces the chunked VFO pulls and the auto pulls for the days it covers.
+    daily_p = os.path.join(HERE, 'raw', 'vfo_daily.json')
+    daily = json.load(open(daily_p)) if os.path.exists(daily_p) else []
+    d0 = min((x[2][:10] for x in daily), default='9999')
+    d1 = max((x[2][:10] for x in daily), default='0000')
+    for x in daily:
+        if 'Engagement' in x[1]: continue
+        rows.append(('VFO',) + tuple(x))
     for f in files:
         b = os.path.basename(f)
         acct = 'Lumeo' if b.startswith('lumeo_acct') else 'VFO'
@@ -258,8 +267,14 @@ def main():
             d = x[2][:10]
             if acct == 'VFO' and d < '2026-09-01': continue   # VFO ran another product before Lumeo moved in
             if autos and b.startswith('vfo_q') and d >= AUTO_ANCHOR: continue
+            if acct == 'VFO' and b.startswith('vfo_q') and d >= d0: continue
+            if b.startswith('auto_') and d <= d1: continue
             if 'Engagement' in x[1]: continue
             rows.append((acct,) + tuple(x))
+    return rows
+
+def main():
+    rows = load_rows()
     manual = json.load(open(os.path.join(HERE, 'tags_manual.json')))
     queue = load_queue(); cu = load_clickup()
 
