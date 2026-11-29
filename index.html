@@ -3,72 +3,212 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lumeo ads source of truth</title>
+<title>VFO ad lab</title>
+<meta name="description" content="Every Lumeo ad tested on the VFO account: what worked, how long it lasted, and what to test next.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="ads.css">
+<link rel="stylesheet" href="lab.css">
 </head>
 <body>
 <main class="wrap">
   <header>
     <div>
-      <div class="eyebrow">Lumeo · every ad we ran</div>
-      <h1>Ads source of truth</h1>
+      <div class="eyebrow">Lumeo · VFO ad account · lab log</div>
+      <h1>The VFO ad lab</h1>
       <p class="sub" id="lede">Loading…</p>
     </div>
-    <a class="btn sm" href="https://kalajar2000.github.io/lumeo-scorecards/">Weekly scorecards →</a>
+    <nav class="hnav">
+      <a class="btn sm" href="#next">What to test next ↓</a>
+      <a class="btn sm ghost" href="https://kalajar2000.github.io/lumeo-scorecards/">Weekly scorecards</a>
+    </nav>
   </header>
 
   <div class="kpis" id="kpis"></div>
 
-  <section id="tried">
-    <h2><span class="num">1</span>What we've tried, and what worked</h2>
-    <p class="sub">One row per angle, format and avatar. "Concepts" counts each creative idea once (all its hooks, versions and copies together). Hit rate = concepts that became a winner ÷ concepts that got at least $<span class="mintest">100</span> of spend.</p>
+  <section id="pulse">
+    <h2><span class="num">1</span>The account, week by week</h2>
+    <p class="sub">Bars = VFO spend per Monday week. Line = account ROAS. Dashed line = the 1.1 KPI.</p>
+    <div class="box"><div id="pulsechart" class="chart"></div></div>
+  </section>
+
+  <section id="tested">
+    <h2><span class="num">2</span>What we tested</h2>
+    <p class="sub">Every dot is one concept that got at least $<span class="mintest">100</span> (all its hooks and copies counted once). Gold and silver dots won, grey did not. Pick the variable.</p>
     <div class="seg" role="group" aria-label="Group by" id="dimseg">
-      <button aria-pressed="true" data-dim="angle">Angle</button>
+      <button aria-pressed="true" data-dim="avatar">Avatar</button>
+      <button aria-pressed="false" data-dim="angle">Angle</button>
+      <button aria-pressed="false" data-dim="family">Static vs video</button>
       <button aria-pressed="false" data-dim="format">Format</button>
-      <button aria-pressed="false" data-dim="avatar">Avatar</button>
     </div>
-    <div class="box tblwrap"><table id="dimtbl"></table></div>
+    <div class="legend" id="vlegend"></div>
+    <div class="box"><div id="dimrows" class="dimrows"></div></div>
   </section>
 
   <section id="matrix">
-    <h2><span class="num">2</span>Angle × format</h2>
-    <p class="sub">Each cell = concepts tried / winners. Brighter cell = more winners. Empty = never tried, which is where the untested combos are.</p>
+    <h2><span class="num">3</span>Where the wins sit</h2>
+    <p class="sub">Each cell: winners / concepts tested, with spend below. Gold means it produced a winner. A dash means we never tried that combo.</p>
+    <div class="seg" role="group" aria-label="Matrix" id="mxseg">
+      <button aria-pressed="true" data-mx="avatar|angle">Avatar × angle</button>
+      <button aria-pressed="false" data-mx="angle|family">Angle × static/video</button>
+      <button aria-pressed="false" data-mx="avatar|format">Avatar × format</button>
+    </div>
     <div class="box tblwrap"><table id="mtx" class="mtx"></table></div>
   </section>
 
-  <section id="winners">
-    <h2><span class="num">3</span>The winners</h2>
-    <p class="sub" id="winsub"></p>
-    <div class="wins" id="wins"></div>
+  <section id="lasted">
+    <h2><span class="num">4</span>How long each winner lasted</h2>
+    <p class="sub" id="lastsub"></p>
+    <div class="weeklegend">
+      <span><i class="w w-work"></i>Worked ($<span class="workmin">500</span>+ at 1.1+ ROAS)</span>
+      <span><i class="w w-meh"></i>Break-even (1.0 to 1.1)</span>
+      <span><i class="w w-loss"></i>Lost money (under 1.0)</span>
+      <span><i class="w w-low"></i>Under $<span class="workmin">500</span> that week</span>
+    </div>
+    <div class="seg" role="group" aria-label="Filter" id="runseg">
+      <button aria-pressed="true" data-run="all">All</button>
+      <button aria-pressed="false" data-run="working">Still working</button>
+      <button aria-pressed="false" data-run="faded">Stopped working</button>
+      <button aria-pressed="false" data-run="pulled">Spend pulled</button>
+      <button aria-pressed="false" data-run="never">Big spend, never worked</button>
+    </div>
+    <div class="box"><div id="strips" class="strips"></div></div>
+    <button class="btn sm" id="stripmore" hidden>Show all</button>
+  </section>
+
+  <section id="hooks">
+    <h2><span class="num">5</span>Hook tests inside a concept</h2>
+    <p class="sub">Same concept, different opening. Bar width = share of the concept's spend, color = that hook's ROAS. Shows which line Meta picked and whether it paid.</p>
+    <div class="box"><div id="hooktests" class="hooktests"></div></div>
+  </section>
+
+  <section id="learned">
+    <h2><span class="num">6</span>What the lab says so far</h2>
+    <p class="sub">My read of the data on 29 Nov 2026 (VFO, 22 Sep to 28 Nov). The charts above update each time the data is rebuilt; these notes don't, so check the numbers before quoting them.</p>
+    <div class="notes">
+      <article class="note-card">
+        <h3>The account slipped under KPI in week 5 and stayed there</h3>
+        <p>ROAS was 1.13 to 1.15 from late September to mid October on $55K to $77K a week. From the week of 19 Oct it sits at 0.88 to 0.93 while spend climbed to $96K a week. Most of the extra money went to a few big concepts (#366, #332, #422, #548) running at 0.80 to 0.99.</p>
+        <p class="conf"><b>Confidence: Supported.</b> Straight from VFO Meta spend and revenue (section 1). Platform-reported revenue, not blended.</p>
+      </article>
+      <article class="note-card">
+        <h3>We are finding fewer winners per batch</h3>
+        <p>Concepts launched in September won 32% of the time (23 of 71). October: 16% (19 of 116). November so far: 13% (8 of 63), though those are still young. More tests, lower hit rate.</p>
+        <p class="conf"><b>Confidence: Supported.</b> Counted from launch dates in this data. November will move as those concepts age.</p>
+      </article>
+      <article class="note-card">
+        <h3>Faded Firehose is our best avatar. Partner-Pleaser "her" is our most tried and weakest</h3>
+        <p>Faded Firehose: 10 winners out of 24 tagged concepts, 1.05 ROAS on $279K. Partner-Pleaser with the "her" angle: 3 winners out of 20, 0.84 ROAS on $92K. Amplifier sits in between (4 of 24, 1.00).</p>
+        <p class="conf"><b>Confidence: Supported.</b> Holds on tagged concepts only. 174 of 250 tested concepts have no avatar tag yet, so this could shift.</p>
+      </article>
+      <article class="note-card">
+        <h3>Statics win slightly more often and lose less</h3>
+        <p>128 statics tested, 31 winners (24%), 1.02 ROAS. 122 videos tested, 19 winners (16%), 0.93 ROAS. Video still got $51K more spend. Animation (Lego, skeleton, cartoon) is where the big video money went: $197K at 0.93.</p>
+        <p class="conf"><b>Confidence: Supported.</b> Static vs video uses Meta's own video flag where the tag was a guess.</p>
+      </article>
+      <article class="note-card">
+        <h3>"Failed solutions" and "proof" pay best but barely got budget</h3>
+        <p>Failed solutions: 3 winners of 9, 1.27 ROAS. Proof: 2 of 4, 1.40 ROAS. Together only $38K, about 5% of spend. #290 (failed solutions static) has worked 9 weeks straight and is still going.</p>
+        <p class="conf"><b>Confidence: Supported.</b> Small samples (13 concepts), so read it as a lead, not a law.</p>
+      </article>
+      <article class="note-card">
+        <h3>Size and medical are a dead end so far</h3>
+        <p>Size: 21 concepts, 1 winner, 0.87 ROAS on $30K. Medical (vasectomy, finasteride, prostate): 7 concepts, 0 winners, 0.86 on $26K.</p>
+        <p class="conf"><b>Confidence: Supported.</b> Enough tests to call size. Medical is 7 tests, and the research says vasectomy needs its own register (see section 7).</p>
+      </article>
+      <article class="note-card">
+        <h3>Most winners last 1 to 3 weeks. A few run for 5 to 9</h3>
+        <p>The long runners are small and steady: #290 (9 weeks), #307 (6), #358 (5), #470 (5). The big spenders burned out fast: #366 had one week at KPI ($3.7K at 1.36), then spent another $74K at 0.81 to 1.10.</p>
+        <p class="conf"><b>Confidence: My read.</b> "Worked" means a $500+ week at 1.1+ ROAS. A different floor would shift some weeks.</p>
+      </article>
+      <article class="note-card">
+        <h3>The hook decides it more than the concept</h3>
+        <p>#358's H3 ran $17.9K at 1.35. H2 got $2.5K at 1.15 and H1 $473 at 0.61. On #366, H5 and H1 took $64K between them at the same ~1.0, so new hooks there never found a better line.</p>
+        <p class="conf"><b>Confidence: My read.</b> Meta picks which hook gets spend, so a hook with little spend was never really tested.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="next">
+    <h2><span class="num">7</span>What we can test next</h2>
+    <p class="sub">Each one comes from a gap in sections 2 to 5, backed by the research docs in the project. Ordered by how sure I am.</p>
+    <div class="next" id="nextcards">
+      <article class="nx">
+        <div class="nx-k">Test 1 · iterate</div>
+        <h3>New hooks and visuals on the long runners</h3>
+        <p><b>What:</b> 3 to 4 new hooks each for #290 (failed solutions static), #470 (proof static), #307 (volume animation) and #358 (offer video). Keep the body, change the first line and the first frame.</p>
+        <p><b>Why:</b> These are the only concepts still at KPI after 5+ weeks, and section 5 shows the hook swings ROAS by 2x inside one concept.</p>
+        <p class="conf"><b>Confidence: Supported.</b> Runs and hook splits in sections 4 and 5.</p>
+      </article>
+      <article class="nx">
+        <div class="nx-k">Test 2 · new format</div>
+        <h3>Failed solutions and proof as video</h3>
+        <p><b>What:</b> The #290 and #470 messages as UGC or animation. "I tried the pills, the stack, the other gummies" with named doses on screen.</p>
+        <p><b>Why:</b> Proof has never run as video (0 tests). Failed solutions has 6 video tests and 1 winner, against 2 of 3 as statics. The angle works; the video version is barely explored.</p>
+        <p class="conf"><b>Confidence: Supported.</b> Matrix in section 3. Research backs the angle: "Anti-snake-oil … zero live creative" (20_Lumeo_Angles_v3.md, §2.1).</p>
+      </article>
+      <article class="nx">
+        <div class="nx-k">Test 3 · new sub-avatar</div>
+        <h3>Amplifier: Sensation, Maintenance and Nutmaxxer</h3>
+        <p><b>What:</b> Ads with no partner and no problem. "More volume. Longer finish." / "Nothing's wrong yet. That's the point." / "You already know the stack. Here's it at dose."</p>
+        <p><b>Why:</b> Amplifier volume ads are our second biggest bucket (17 concepts) but almost all use one message. The research rates all three subs 🟢 with "zero live creative". Victor has three Nutmaxxer AI UGC ads in edit (V596 to V598).</p>
+        <p class="conf"><b>Confidence: Supported.</b> Gap is in our data; demand is in the research (20_Lumeo_Angles_v3.md, §1.1, §1.4, §1.5). No VFO result yet.</p>
+      </article>
+      <article class="nx">
+        <div class="nx-k">Test 4 · stretch the winner avatar</div>
+        <h3>More Faded Firehose subs: TRT and the Form Gap</h3>
+        <p><b>What:</b> "TRT gave you everything back except one thing." and "9 injections and 60 pills a week. Now two gummies."</p>
+        <p><b>Why:</b> Faded Firehose has our best hit rate, but 64% of its spend went to 6 volume and mechanism concepts. TRT only appeared as one hook on #366 ($8.5K at 0.98, same as the other hooks). The Form Gap is the most cited unprompted reason to buy in calls.</p>
+        <p class="conf"><b>Confidence: Supported.</b> Research: TRT 15 calls / 5 buyers, Form Gap 20 unprompted mentions (20_Lumeo_Angles_v3.md, §1.2, §1.3).</p>
+      </article>
+      <article class="nx">
+        <div class="nx-k">Test 5 · under-tested, not failed</div>
+        <h3>Can't-Stay-Hard with the 1500mg L-Citrulline line</h3>
+        <p><b>What:</b> "Not one and done." plus the studied dose on screen. Static first, it's cheaper to learn.</p>
+        <p><b>Why:</b> The "hard" angle got 4 tests and $1.6K total in VFO. That is not a real test. In calls it is the biggest sub (19 calls, 7 buyers).</p>
+        <p class="conf"><b>Confidence: My read.</b> Our data says nothing either way; the case rests on the research (20_Lumeo_Angles_v3.md, §2.5).</p>
+      </article>
+      <article class="nx">
+        <div class="nx-k">Test 6 · fresh territory</div>
+        <h3>Discretion and no-prescription statics</h3>
+        <p><b>What:</b> "It doesn't say what it's for." / "No doctor. No prescription. No awkward call."</p>
+        <p><b>Why:</b> Never tried in VFO. Both are 🟢 in the research with zero live creative, and they fit the static format that wins more for us.</p>
+        <p class="conf"><b>Confidence: My read.</b> Research only (20_Lumeo_Angles_v3.md, §2.2, §2.4).</p>
+      </article>
+      <article class="nx stop">
+        <div class="nx-k">Stop or cap</div>
+        <h3>What to stop feeding</h3>
+        <p>Size (1 win in 21). Medical claims as written now (0 in 7). Scaling "her" animations that never hit KPI: #422 and #548 took $49K at 0.80 to 0.85 and never had a working week.</p>
+        <p class="conf"><b>Confidence: Supported.</b> Sections 2 and 4.</p>
+      </article>
+      <article class="nx fix">
+        <div class="nx-k">Fix the lab itself</div>
+        <h3>Tag the untagged</h3>
+        <p>121 of 250 tested concepts ($146K) have no angle, and 174 have no avatar. Every new ad should carry avatar, angle and format in its ad set name (the <code>PE-</code>, <code>A-</code>, <code>F-</code> codes) so this page sorts it on its own.</p>
+        <p class="conf"><b>Confidence: Supported.</b> Coverage counted on this page (section 8 filter "Not tagged").</p>
+      </article>
+    </div>
   </section>
 
   <section id="all">
-    <h2><span class="num">4</span>Every concept</h2>
+    <h2><span class="num">8</span>Every experiment</h2>
     <div class="filters">
-      <input type="search" id="q" placeholder="Search name, DCT, CS, editor…" aria-label="Search">
-      <select id="fAngle" aria-label="Angle"></select>
-      <select id="fFormat" aria-label="Format"></select>
+      <input type="search" id="q" placeholder="Search name, DCT, hook…" aria-label="Search">
       <select id="fAvatar" aria-label="Avatar"></select>
+      <select id="fAngle" aria-label="Angle"></select>
+      <select id="fFamily" aria-label="Static or video"></select>
       <select id="fVerdict" aria-label="Verdict"></select>
     </div>
     <p class="sub" id="allsub"></p>
-    <div class="box tblwrap"><table id="alltbl" class="sortable"></table></div>
+    <div class="box tblwrap"><table id="alltbl"></table></div>
     <button class="btn sm" id="more" hidden>Show more</button>
   </section>
 
-  <section id="months">
-    <h2><span class="num">5</span>Spend by month</h2>
-    <div class="box"><div class="mbars" id="mbars"></div></div>
-  </section>
-
   <section id="how">
-    <h2><span class="num">6</span>How this is built</h2>
+    <h2><span class="num">9</span>How this is built</h2>
     <div class="box how" id="howbox"></div>
   </section>
 </main>
-<script src="ads.js"></script>
+<script src="lab.js"></script>
 </body>
 </html>
