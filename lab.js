@@ -32,6 +32,7 @@
     document.querySelectorAll('.mintest').forEach((e) => (e.textContent = MIN));
     document.querySelectorAll('.workmin').forEach((e) => (e.textContent = WORK));
     lede(); kpis(); pulse(); dims('avatar'); matrix('avatar|angle'); strips('all'); hookStats(); scatter('hook_rate'); hookTable(); hookTests(); words(); setupAll(); how();
+    fetch('creative.json', { cache: 'no-store' }).then((r) => r.json()).then(creative).catch((e) => { $('#crsub').textContent += ' (Could not load creative.json: ' + e.message + ')'; });
     fetch('/lumeo-scorecards/media.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : {}).then((m) => { MEDIA = m || {}; paintThumbs(); }).catch(() => {});
   }).catch((e) => { $('#lede').textContent = 'Could not load lab.json (' + e.message + ').'; });
 
@@ -306,6 +307,46 @@
     $('#more').hidden = rows.length <= LIMIT;
   }
 
+  // Section 7: what the downloaded ads show and say (creative.json, built by tools/ads/build_creative.py).
+  let CR, CRI = {}, CRLIM = 30;
+  function creative(d) {
+    CR = d; d.rows.forEach((r) => (CRI[r.key] = r));
+    const n = d.counts;
+    $('#crkpis').innerHTML = [[n.tested, 'tested ads reviewed'], [n.videos, 'videos'], [n.images, 'images'], [n.transcribed, 'videos transcribed'], [n.with_speech, 'with speech'], [n.winners, 'winners among them']]
+      .map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+    $('#crseg').innerHTML = d.groups.map((g, i) => `<button class="btn sm" aria-pressed="${i === 0}" data-g="${i}">${esc(g.name)}</button>`).join('');
+    document.querySelectorAll('#crseg button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#crseg button').forEach((x) => x.setAttribute('aria-pressed', x === b)); crGroup(+b.dataset.g);
+    }));
+    crGroup(0);
+    ['#crq', '#crmedia', '#crwin'].forEach((s) => $(s).addEventListener('input', () => { CRLIM = 30; crTable(); }));
+    $('#crmore').addEventListener('click', () => { CRLIM = 1e9; crTable(); });
+    crTable();
+  }
+  function crGroup(i) {
+    const g = CR.groups[i];
+    let h = `<div class="drow head"><span>${esc(g.name)}</span><span>Ads (${g.wins} of ${g.n} won)</span><span class="n">Hit rate</span><span class="n">Spend</span><span class="n roas">ROAS</span></div>`;
+    g.rows.forEach((r) => {
+      const odds = r.p == null ? '' : ` · odds of chance ${r.p < 0.001 ? '<0.001' : r.p.toFixed(3)}`;
+      h += `<div class="drow"><div class="nm"><b>${esc(r.label)}</b><small>${r.wins} of ${r.n} won${odds}</small></div>
+        <div class="dots">${r.keys.map((k) => { const c = CRI[k]; return `<i class="dot d-${c.verdict}" title="${esc(k)}: ${esc(c.seen)} · ${money(c.spend)} at ${rx(c.roas)} ROAS"></i>`; }).join('')}</div>
+        <div class="n hr">${Math.round(100 * r.wins / r.n)}%<i style="width:${Math.max(2, 100 * r.wins / r.n)}%"></i></div>
+        <div class="n">${money(r.spend)}</div><div class="n roas ${roasCls(r.roas)}">${rx(r.roas)}</div></div>`;
+    });
+    $('#crrows').innerHTML = h;
+  }
+  function crTable() {
+    const q = $('#crq').value.trim().toLowerCase(), fm = $('#crmedia').value, fw = $('#crwin').value;
+    const rows = CR.rows.filter((r) => (!fm || r.media === fm) && (!fw || (fw === 'win') === r.win) &&
+      (!q || [r.key, r.seen, r.said, r.style_group, r.hook_group, r.style_label].join(' ').toLowerCase().includes(q)));
+    $('#crtbl').innerHTML = `<thead><tr><th>Concept</th><th>Verdict</th><th>What's on screen</th><th>First words spoken</th><th class="n">Spend</th><th class="n">ROAS</th></tr></thead><tbody>` +
+      rows.slice(0, CRLIM).map((r) => `<tr><td class="k">${esc(r.key)}<br><small class="muted">${r.media === 'video' ? 'Video' + (r.dur ? ', ' + Math.round(r.dur) + 's' : '') : 'Image'}</small></td><td>${pill(r.verdict)}</td>
+        <td><span class="tag">${esc(r.style_label || r.style_group)}</span><span class="tag">${esc(r.hook_group)}</span>${r.pack ? '<span class="tag">Pack shown</span>' : ''}<br><small>${esc(r.seen)}</small></td>
+        <td><small${r.said ? ` title="${esc(r.said)}"` : ''}>${r.first ? '“' + esc(r.first) + '”' : ''}</small></td>
+        <td class="n">${money(r.spend)}</td><td class="n ${roasCls(r.roas)}">${rx(r.roas)}</td></tr>`).join('') + '</tbody>';
+    $('#crmore').hidden = rows.length <= CRLIM;
+  }
+
   function how() {
     const r = D.rules, sh = Math.round(r.share * 100), g = Math.round(r.growth * 100);
     $('#howbox').innerHTML = `
@@ -314,6 +355,7 @@
       <p><b>Verdicts</b> (team rules, measured against the whole VFO account). <b>Breakthrough</b>: some Monday week at ${sh}%+ of account spend and ${r.bar}+ ROAS while the account spent ${g}%+ more than the week before the concept launched. <b>Spend winner</b>: reached ${sh}% of account spend without that. <b>KPI winner</b>: never reached ${sh}%, lifetime ROAS ${r.bar}+ with ${r.kpi_min_purchases}+ sales. <b>Did not win</b>: the rest. A week only counts toward share at $${r.min_week}+.</p>
       <p><b>How long it worked.</b> A working week = $${r.work_min}+ spend at ${r.bar}+ ROAS. Still working = the latest week${D.last_week_partial ? ' (or the one before, since this week is partial)' : ''} is a working week. Stopped working = it kept spending $${r.work_min}+ a week after its last working week, below KPI. Spend pulled = it went quiet without a losing stretch. A concept can be "Did not win" on lifetime ROAS and still have had working weeks.</p>
       <p><b>Tags.</b> Avatar, angle and format come from hand tags, ClickUp, the Brief Queue and ad set name codes, in that order; keyword matches fill some gaps (marked as my read in each concept's details). On 29 Nov the remaining gaps were filled from each ad's primary text and headline, read in Ads Manager; those tags carry a letter in the table: H high (copy is unique and says one thing), M medium (points one way but shared or mixed), L low (the ad runs the shared default text, so the creative may say something else). Hook rate and hold rate come from the same daily pull (3-second views, ThruPlays, impressions). Static vs video uses Meta's own video flag when the format tag was only a guess. Taxonomy follows the avatar and angle docs in the project (1_Lumeo_Avatars_v4, 20_Lumeo_Angles_v3).</p>
+      <p><b>What the ads show and say</b> (section 7). Every tested ad was downloaded from Ads Manager on 29 Nov 2026 (view only), frames from each video and every image were looked at by eye, and the videos were transcribed with faster-whisper (small.en). Tags live in <code>tools/ads/creative_tags.json</code>, transcripts in <code>tools/ads/creative_transcripts.json</code>, and <code>tools/ads/build_creative.py</code> joins them to the verdicts above into <code>creative.json</code>. The daily rebuild doesn't run it yet, so section 7's verdicts and spend are as of 29 Nov, and new concepts aren't in it until someone downloads and tags them.</p>
       <p><b>Thumbnails</b> come from the scorecards' ad previews and only show where Meta returned one.</p>`;
   }
 })();
