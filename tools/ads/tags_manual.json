@@ -169,11 +169,16 @@
   "src": "Brief Queue Live (DCT316); angle is my read"
  },
  "SAN-001": {
-  "angle": "untagged",
-  "avatar": "untagged",
+  "angle": "age",
+  "avatar": "faded-firehose",
   "format": "video",
   "desc": "216V1 x 100v3 iteration.",
-  "src": "Brief Queue Live (DCT001)"
+  "src": "Brief Queue Live (DCT001); angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence high ('after 35, seminal volume drops every single year')",
+  "conf": "high",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ]
  },
  "SAN-008": {
   "format": "video",
@@ -202,7 +207,14 @@
  "SAN-012": {
   "format": "podcast",
   "desc": "Podcast clip.",
-  "src": "Brief Queue Live"
+  "src": "Brief Queue Live; angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy plus product benefits list)",
+  "angle": "benefits",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ]
  },
  "SAN-013": {
   "angle": "mechanism",
@@ -227,7 +239,12 @@
   "angle": "failed",
   "format": "static-image",
   "desc": "W38 statics batch: Refusal (don't buy this, tier list).",
-  "src": "Ad name"
+  "src": "Ad name; avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her'; avatar follows the existing 'failed' angle)",
+  "avatar": "faded-firehose",
+  "conf": "low",
+  "conf_on": [
+   "avatar"
+  ]
  },
  "SAN-017": {
   "angle": "volume",
@@ -252,13 +269,23 @@
   "angle": "proof",
   "format": "static-native",
   "desc": "W38 statics batch: Screenshot (IG story, text message, email).",
-  "src": "Ad name"
+  "src": "Ad name; avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "avatar"
+  ]
  },
  "SAN-021": {
   "angle": "proof",
   "format": "static-native",
   "desc": "W38 statics batch: Forum (Reddit, Google search).",
-  "src": "Ad name"
+  "src": "Ad name; avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "avatar"
+  ]
  },
  "SAN-022": {
   "format": "podcast",
@@ -288,7 +315,12 @@
   "angle": "offer",
   "format": "static-image",
   "desc": "W38 statics batch: Offer (stock alert, subscribe and save).",
-  "src": "Ad name"
+  "src": "Ad name; avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "avatar"
+  ]
  },
  "#216": {
   "desc": "Claymation: 'Why are women obsessed with a man that can shoot 6ft ropes?' Copy: say goodbye to 3-4 drop loads that annoy him.",
@@ -299,9 +331,14 @@
  },
  "#397": {
   "desc": "Kitten pattern-interrupt opener, copy just 'aint he cute?'.",
-  "src": "Ad copy and thumbnail in Ads Manager, tagged by Claude (my read)",
+  "src": "Ad copy and thumbnail in Ads Manager, tagged by Claude (my read); avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (shared listicle copy: 'dribbles to 6ft ropes at 61')",
   "angle": "curiosity",
-  "format": "video"
+  "format": "video",
+  "avatar": "faded-firehose",
+  "conf": "medium",
+  "conf_on": [
+   "avatar"
+  ]
  },
  "#276": {
   "desc": "AI skeleton video. Copy: from dribbles to 6ft ropes at 61, one gummy with morning coffee.",
@@ -388,9 +425,14 @@
  },
  "Creator: ConnorMatter": {
   "desc": "Creator holding the pouch: 'Double discount, 4 left' scarcity video.",
-  "src": "Ad copy and thumbnail in Ads Manager, tagged by Claude (my read)",
+  "src": "Ad copy and thumbnail in Ads Manager, tagged by Claude (my read); avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (mixed copy: default line plus dribbling-at-48 story)",
   "angle": "offer",
-  "format": "creator-ugc"
+  "format": "creator-ugc",
+  "avatar": "faded-firehose",
+  "conf": "low",
+  "conf_on": [
+   "avatar"
+  ]
  },
  "#401": {
   "desc": "'4-5 ROPES (or your money back)' static, water-gun week 1 to 3 progression next to the pouch.",
@@ -408,9 +450,14 @@
  },
  "#390": {
   "desc": "Kitten photo pattern-interrupt, copy just 'aint he cute?', from 'Men's Health' page.",
-  "src": "Ad copy and thumbnail in Ads Manager, tagged by Claude (my read)",
+  "src": "Ad copy and thumbnail in Ads Manager, tagged by Claude (my read); avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low ('aint he cute?' kitten opener, no product claim)",
   "angle": "curiosity",
-  "format": "static-image"
+  "format": "static-image",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "avatar"
+  ]
  },
  "AI SKELETON BROLL": {
   "desc": "AI skeleton b-roll, same family as #332 and #276.",
@@ -439,5 +486,1553 @@
   "angle": "timeline",
   "format": "static-image",
   "avatar": "partner-pleaser"
+ },
+ "#457": {
+  "avatar": "faded-firehose",
+  "conf": "low",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her'; avatar follows the existing 'failed' angle)"
+ },
+ "#375": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "#404": {
+  "angle": "volume",
+  "avatar": "faded-firehose",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (mixed copy: default line plus dribbling-at-42 story)"
+ },
+ "#364": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "Three-Week Garden Performance Ad": {
+  "angle": "age",
+  "avatar": "faded-firehose",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (shared listicle copy: 'dribbles to 6ft ropes at 61')"
+ },
+ "#435": {
+  "angle": "offer",
+  "avatar": "faded-firehose",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium ('deal of the year, 56% off')"
+ },
+ "#442": {
+  "angle": "volume",
+  "avatar": "faded-firehose",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (mixed copy: default line plus dribbling-at-42 story)"
+ },
+ "#480": {
+  "avatar": "amplifier",
+  "conf": "low",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her'; avatar follows the existing 'size' angle)"
+ },
+ "#478": {
+  "avatar": "amplifier",
+  "conf": "high",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence high (headline 'Every Inch Counts. Stretch Her Out Today.'; body: '28 years telling men size gains were impossible')"
+ },
+ "#385": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "#583": {
+  "avatar": "amplifier",
+  "conf": "high",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence high ('28 years telling men size gains were impossible')"
+ },
+ "#398": {
+  "angle": "age",
+  "avatar": "faded-firehose",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (shared listicle copy: 'dribbles to 6ft ropes at 61')"
+ },
+ "#140": {
+  "angle": "offer",
+  "avatar": "partner-pleaser",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium ('Early Black Friday sale is live' on the default copy)"
+ },
+ "#423": {
+  "angle": "volume",
+  "avatar": "faded-firehose",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (mixed copy: default line plus dribbling-at-42 story)"
+ },
+ "#244": {
+  "angle": "age",
+  "avatar": "faded-firehose",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (shared listicle copy: 'dribbles to 6ft ropes at 61')"
+ },
+ "#350": {
+  "angle": "failed",
+  "avatar": "faded-firehose",
+  "conf": "high",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence high (one-star review story: bought a fake on Amazon)"
+ },
+ "#327": {
+  "angle": "age",
+  "avatar": "faded-firehose",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (shared listicle copy: 'dribbles to 6ft ropes at 61')"
+ },
+ "#362": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "#359": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "#349": {
+  "angle": "failed",
+  "avatar": "faded-firehose",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (refund warning: fakes, not real customers)"
+ },
+ "#9": {
+  "avatar": "amplifier",
+  "conf": "high",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence high (headline 'Every Inch Counts. Stretch Her Out Today.'; body: '28 years telling men size gains were impossible')"
+ },
+ "#360": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "#438": {
+  "angle": "curiosity",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low ('aint he cute?' kitten opener, no product claim)"
+ },
+ "#369": {
+  "angle": "age",
+  "avatar": "faded-firehose",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (shared listicle copy: 'dribbles to 6ft ropes at 61')"
+ },
+ "#201": {
+  "angle": "her",
+  "avatar": "partner-pleaser",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium ('5 side effects wives of men over 40 report')"
+ },
+ "#400": {
+  "angle": "age",
+  "avatar": "faded-firehose",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (shared listicle copy: 'dribbles to 6ft ropes at 61')"
+ },
+ "#299": {
+  "angle": "age",
+  "avatar": "faded-firehose",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (shared listicle copy: 'dribbles to 6ft ropes at 61')"
+ },
+ "TEMPLATE# (4)": {
+  "avatar": "amplifier",
+  "conf": "high",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence high (headline 'Every Inch Counts. Stretch Her Out Today.'; body: '28 years telling men size gains were impossible')"
+ },
+ "VS-011": {
+  "avatar": "faded-firehose",
+  "conf": "medium",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (shared listicle copy: 'dribbles to 6ft ropes at 61')"
+ },
+ "ALEX-009": {
+  "angle": "medical",
+  "avatar": "faded-firehose",
+  "conf": "high",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence high (husband on TRT tells his doctor about dribbles)"
+ },
+ "#134": {
+  "avatar": "faded-firehose",
+  "conf": "low",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (mixed copy: default line plus dribbling-at-42 story)"
+ },
+ "#361": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "#417": {
+  "angle": "curiosity",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low ('aint he cute' kitten opener, no product claim)"
+ },
+ "#308": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "#436": {
+  "angle": "curiosity",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low ('aint he cute' kitten opener, no product claim)"
+ },
+ "#353": {
+  "angle": "benefits",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy plus product benefits list)"
+ },
+ "#172": {
+  "avatar": "amplifier",
+  "conf": "high",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence high (headline 'Every Inch Counts. Stretch Her Out Today.'; body: '28 years telling men size gains were impossible')"
+ },
+ "BFCM-015": {
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "#585": {
+  "avatar": "amplifier",
+  "conf": "high",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence high ('28 years telling men size gains were impossible')"
+ },
+ "Creator: VictorManuel": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "#476": {
+  "angle": "offer",
+  "avatar": "partner-pleaser",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium ('Early Black Friday sale is live' on the default copy)"
+ },
+ "BFCM-007": {
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "#355": {
+  "angle": "benefits",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy plus product benefits list)"
+ },
+ "#497": {
+  "angle": "offer",
+  "avatar": "partner-pleaser",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium ('Early Black Friday sale is live' on the default copy)"
+ },
+ "#321": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "#576": {
+  "avatar": "amplifier",
+  "conf": "high",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence high (headline 'Every Inch Counts. Stretch Her Out Today.'; body: '28 years telling men size gains were impossible')"
+ },
+ "#374": {
+  "angle": "age",
+  "avatar": "faded-firehose",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (shared listicle copy: 'dribbles to 6ft ropes at 61')"
+ },
+ "SAN-039": {
+  "angle": "gummy",
+  "avatar": "the-partner",
+  "conf": "high",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence high (woman voice: 'I tasted the difference, get these for your man')"
+ },
+ "#579": {
+  "avatar": "faded-firehose",
+  "conf": "high",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence high ('28 years telling men size gains were impossible'; avatar follows the existing 'failed' angle)"
+ },
+ "#339": {
+  "angle": "age",
+  "avatar": "faded-firehose",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (shared listicle copy: 'dribbles to 6ft ropes at 61')"
+ },
+ "#402": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "#572": {
+  "avatar": "amplifier",
+  "conf": "high",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence high ('28 years telling men size gains were impossible')"
+ },
+ "ALEX-017": {
+  "angle": "age",
+  "avatar": "faded-firehose",
+  "conf": "high",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence high (pastor sex challenge, married men over 45)"
+ },
+ "Creator: JackPuccio": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "#410": {
+  "angle": "age",
+  "avatar": "faded-firehose",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (shared listicle copy: 'dribbles to 6ft ropes at 61')"
+ },
+ "#519": {
+  "angle": "curiosity",
+  "avatar": "partner-pleaser",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (taboo story, woman narrator (babysitter))"
+ },
+ "#280": {
+  "angle": "age",
+  "avatar": "faded-firehose",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (adult film medic: the 8% still shooting in their 50s)"
+ },
+ "BFCM-022": {
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "three97redo": {
+  "angle": "age",
+  "avatar": "faded-firehose",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (shared listicle copy: 'dribbles to 6ft ropes at 61')"
+ },
+ "Creator: MykenGoin": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "#11": {
+  "avatar": "amplifier",
+  "conf": "high",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence high (headline 'Every Inch Counts. Stretch Her Out Today.'; body: '28 years telling men size gains were impossible')"
+ },
+ "#373": {
+  "angle": "age",
+  "avatar": "faded-firehose",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (shared listicle copy: 'dribbles to 6ft ropes at 61')"
+ },
+ "#479": {
+  "avatar": "amplifier",
+  "conf": "high",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence high (headline 'Every Inch Counts. Stretch Her Out Today.'; body: '28 years telling men size gains were impossible')"
+ },
+ "ALEX-012": {
+  "angle": "curiosity",
+  "avatar": "faded-firehose",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (lifestyle club story, his load leaked)"
+ },
+ "Creator: RicoAkinsanya": {
+  "angle": "volume",
+  "avatar": "faded-firehose",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (mixed copy: default line plus dribbling-at-48 story)"
+ },
+ "BFCM-012": {
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "#357": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "Creator: TyMurphy": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "#443": {
+  "angle": "volume",
+  "avatar": "faded-firehose",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (mixed copy: default line plus dribbling-at-42 story)"
+ },
+ "#10": {
+  "avatar": "amplifier",
+  "conf": "high",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence high (headline 'Every Inch Counts. Stretch Her Out Today.'; body: '28 years telling men size gains were impossible')"
+ },
+ "#416": {
+  "angle": "curiosity",
+  "avatar": "partner-pleaser",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (taboo story, woman narrator (41 year old lover))"
+ },
+ "#384": {
+  "angle": "benefits",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy plus product benefits list)"
+ },
+ "#403": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "#389": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "Creator: LeoOrtiz": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "#141": {
+  "angle": "volume",
+  "avatar": "faded-firehose",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (mixed copy: default line plus dribbling-at-42 story)"
+ },
+ "#99": {
+  "angle": "benefits",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy plus product benefits list)"
+ },
+ "#578": {
+  "avatar": "amplifier",
+  "conf": "high",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence high ('28 years telling men size gains were impossible')"
+ },
+ "BFCM-014": {
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "Creator: MarcusBruzzese": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "BFCM-010": {
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "ALEX-004": {
+  "avatar": "partner-pleaser",
+  "conf": "medium",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (swinger story: couldn't perform in front of another couple)"
+ },
+ "#331": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "#419": {
+  "angle": "curiosity",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low ('aint he cute?' kitten opener, no product claim)"
+ },
+ "ALEX-010": {
+  "angle": "curiosity",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low ('aint he cute' kitten opener, no product claim)"
+ },
+ "SAN-311": {
+  "avatar": "faded-firehose",
+  "conf": "high",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence high ('every guy thinks his finish is fine until she reacts' plus reviews; avatar follows the existing 'failed' angle)"
+ },
+ "#429": {
+  "angle": "volume",
+  "avatar": "faded-firehose",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (mixed copy: default line plus dribbling-at-42 story)"
+ },
+ "#323": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "CC-Connor-1": {
+  "angle": "offer",
+  "avatar": "partner-pleaser",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium ('Early Black Friday sale is live' on the default copy)"
+ },
+ "JOELhookit": {
+  "angle": "age",
+  "avatar": "faded-firehose",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (shared listicle copy: 'dribbles to 6ft ropes at 61')"
+ },
+ "#439": {
+  "angle": "volume",
+  "avatar": "faded-firehose",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (mixed copy: default line plus dribbling-at-42 story)"
+ },
+ "#418": {
+  "angle": "volume",
+  "avatar": "faded-firehose",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (mixed copy: default line plus dribbling-at-42 story)"
+ },
+ "#163": {
+  "angle": "age",
+  "avatar": "faded-firehose",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (shared listicle copy: 'dribbles to 6ft ropes at 61')"
+ },
+ "Creator: FrederickWingate": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "#241": {
+  "angle": "age",
+  "avatar": "faded-firehose",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (shared listicle copy: 'dribbles to 6ft ropes at 61')"
+ },
+ "TEMPLATE# (5)": {
+  "avatar": "amplifier",
+  "conf": "high",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence high (headline 'Every Inch Counts. Stretch Her Out Today.'; body: '28 years telling men size gains were impossible')"
+ },
+ "BFCM-005": {
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "SAN-043": {
+  "angle": "failed",
+  "avatar": "amplifier",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium ('stop buying five products', the stack in 2 gummies)"
+ },
+ "Creator: GaryJohnston": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "#411": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "#481": {
+  "avatar": "amplifier",
+  "conf": "high",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence high (headline 'Every Inch Counts. Stretch Her Out Today.'; body: '28 years telling men size gains were impossible')"
+ },
+ "#482": {
+  "avatar": "amplifier",
+  "conf": "high",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence high (headline 'Every Inch Counts. Stretch Her Out Today.'; body: '28 years telling men size gains were impossible')"
+ },
+ "#415": {
+  "angle": "curiosity",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low ('aint he cute' kitten opener, no product claim)"
+ },
+ "#441": {
+  "angle": "volume",
+  "avatar": "faded-firehose",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (mixed copy: default line plus dribbling-at-42 story)"
+ },
+ "#147": {
+  "angle": "volume",
+  "avatar": "faded-firehose",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (mixed copy: default line plus dribbling-at-42 story)"
+ },
+ "#379": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "comic": {
+  "angle": "age",
+  "avatar": "faded-firehose",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (shared listicle copy: 'dribbles to 6ft ropes at 61')"
+ },
+ "size": {
+  "avatar": "amplifier",
+  "conf": "low",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her'; avatar follows the existing 'size' angle)"
+ },
+ "#414": {
+  "angle": "curiosity",
+  "avatar": "partner-pleaser",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (taboo story, woman narrator (best friend's tape))"
+ },
+ "#125": {
+  "angle": "volume",
+  "avatar": "faded-firehose",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (mixed copy: default line plus dribbling-at-42 story)"
+ },
+ "#383": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "BFCM-008": {
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "#420": {
+  "angle": "volume",
+  "avatar": "faded-firehose",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (mixed copy: default line plus dribbling-at-42 story)"
+ },
+ "#363": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "#160": {
+  "angle": "age",
+  "avatar": "faded-firehose",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (shared listicle copy: 'dribbles to 6ft ropes at 61')"
+ },
+ "#413": {
+  "angle": "curiosity",
+  "avatar": "partner-pleaser",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (taboo story, woman narrator (fertility clinic))"
+ },
+ "SAN-035": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "#412": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "#386": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "#444": {
+  "angle": "volume",
+  "avatar": "faded-firehose",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (mixed copy: default line plus dribbling-at-42 story)"
+ },
+ "#282": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "#8": {
+  "avatar": "amplifier",
+  "conf": "high",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence high (headline 'Every Inch Counts. Stretch Her Out Today.'; body: '28 years telling men size gains were impossible')"
+ },
+ "#464": {
+  "angle": "age",
+  "avatar": "faded-firehose",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (shared listicle copy: 'dribbles to 6ft ropes at 61')"
+ },
+ "#399": {
+  "angle": "age",
+  "avatar": "faded-firehose",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (shared listicle copy: 'dribbles to 6ft ropes at 61')"
+ },
+ "Creator: AdamDick": {
+  "angle": "age",
+  "avatar": "faded-firehose",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (shared listicle copy: 'dribbles to 6ft ropes at 61')"
+ },
+ "#356": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "#72": {
+  "angle": "age",
+  "avatar": "faded-firehose",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (shared listicle copy: 'dribbles to 6ft ropes at 61')"
+ },
+ "#281": {
+  "angle": "volume",
+  "avatar": "faded-firehose",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (mixed copy: default line plus dribbling-at-42 story)"
+ },
+ "last": {
+  "angle": "volume",
+  "avatar": "faded-firehose",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (mixed copy: default line plus dribbling-at-50 story)"
+ },
+ "#393": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "#409": {
+  "angle": "age",
+  "avatar": "faded-firehose",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (shared listicle copy: 'dribbles to 6ft ropes at 61')"
+ },
+ "Shower": {
+  "angle": "age",
+  "avatar": "faded-firehose",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (shared listicle copy: 'dribbles to 6ft ropes at 61')"
+ },
+ "#145": {
+  "angle": "volume",
+  "avatar": "faded-firehose",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (mixed copy: default line plus dribbling-at-42 story)"
+ },
+ "ALEX-007": {
+  "angle": "curiosity",
+  "avatar": "partner-pleaser",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (taboo story, woman narrator (physical therapist))"
+ },
+ "ALEX-001": {
+  "avatar": "faded-firehose",
+  "conf": "medium",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (her reaction: 'Oh. Okay.'; avatar follows the existing 'failed' angle)"
+ },
+ "#237": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "ALEX-013": {
+  "angle": "curiosity",
+  "avatar": "faded-firehose",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (electrician on a film set, dribbling for two years)"
+ },
+ "BFCM-020": {
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "VS-012": {
+  "avatar": "faded-firehose",
+  "conf": "medium",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (shared listicle copy: 'dribbles to 6ft ropes at 61')"
+ },
+ "OGhp": {
+  "angle": "volume",
+  "avatar": "faded-firehose",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (mixed copy: default line plus dribbling-at-50 story)"
+ },
+ "BFCM-018": {
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "Lumeo Gummies_ A Whiteboard Transformation": {
+  "avatar": "faded-firehose",
+  "conf": "medium",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (shared listicle copy: 'dribbles to 6ft ropes at 61')"
+ },
+ "#146": {
+  "angle": "volume",
+  "avatar": "faded-firehose",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (mixed copy: default line plus dribbling-at-42 story)"
+ },
+ "Creator: ChristopherPorcellini": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "SAN-044": {
+  "angle": "benefits",
+  "avatar": "amplifier",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (14 ingredients list, left side or right side)"
+ },
+ "SAN-060": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "Creator: Rickeidrakannady": {
+  "angle": "age",
+  "avatar": "faded-firehose",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (shared listicle copy: 'dribbles to 6ft ropes at 61')"
+ },
+ "TEMPLATE# (2)": {
+  "avatar": "amplifier",
+  "conf": "high",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence high (headline 'Every Inch Counts. Stretch Her Out Today.'; body: '28 years telling men size gains were impossible')"
+ },
+ "VS-004": {
+  "avatar": "faded-firehose",
+  "conf": "medium",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (shared listicle copy: 'dribbles to 6ft ropes at 61')"
+ },
+ "#577": {
+  "avatar": "amplifier",
+  "conf": "high",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence high ('28 years telling men size gains were impossible')"
+ },
+ "ALEX-016": {
+  "angle": "age",
+  "avatar": "faded-firehose",
+  "conf": "high",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence high ('I came and my wife said bless you', 54)"
+ },
+ "BFCM-009": {
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "#205": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads')"
+ },
+ "BFCM-006": {
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "Creator: JaysonHull": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "BFCM-002": {
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "Creator: VinceJones": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "Creator: DavrinMiller": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "BFCM-016": {
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "#387": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "#69": {
+  "angle": "volume",
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her')"
+ },
+ "#376": {
+  "angle": "age",
+  "avatar": "faded-firehose",
+  "conf": "medium",
+  "conf_on": [
+   "angle",
+   "avatar"
+  ],
+  "src": "angle and avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence medium (shared listicle copy: 'dribbles to 6ft ropes at 61')"
+ },
+ "Bold Lumeo Gummies Red-to-Orange Ad": {
+  "avatar": "partner-pleaser",
+  "conf": "low",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy plus product benefits list)"
+ },
+ "sizelast": {
+  "avatar": "amplifier",
+  "conf": "low",
+  "conf_on": [
+   "avatar"
+  ],
+  "src": "avatar from ad copy in Ads Manager, tagged by Claude 29 Nov, confidence low (shared default copy: '3-4 drop loads that annoy her'; avatar follows the existing 'size' angle)"
  }
 }

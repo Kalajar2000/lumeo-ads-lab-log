@@ -77,13 +77,38 @@
   </section>
 
   <section id="hooks">
-    <h2><span class="num">5</span>Hook tests inside a concept</h2>
-    <p class="sub">Same concept, different opening. Bar width = share of the concept's spend, color = that hook's ROAS. Shows which line Meta picked and whether it paid.</p>
+    <h2><span class="num">5</span>Hooks: stop, hold, buy</h2>
+    <p class="sub">Video only. <b>Hook rate</b> = 3-second views ÷ impressions (did it stop the scroll). <b>Hold rate</b> = ThruPlays ÷ 3-second views (of the people it stopped, how many watched 15 seconds or to the end). <b>CPM</b> = cost per 1,000 impressions. Statics have no view data, so they sit out here.</p>
+    <div class="kpis small" id="hookkpis"></div>
+    <div class="seg" role="group" aria-label="Scatter axis" id="scseg">
+      <button aria-pressed="true" data-x="hook_rate">Hook rate vs ROAS</button>
+      <button aria-pressed="false" data-x="hold_rate">Hold rate vs ROAS</button>
+      <button aria-pressed="false" data-x="cpm">CPM vs ROAS</button>
+    </div>
+    <div class="box"><div id="scatter" class="chart"></div><p class="sub" id="scnote"></p></div>
+    <h3 class="h3">Every video hook with $300+</h3>
+    <p class="sub">Click a column to sort. Each row is one ad name (H1, H2, V1…) inside a concept.</p>
+    <div class="box tblwrap"><table id="hooktbl" class="sortable"></table></div>
+    <button class="btn sm" id="hookmore" hidden>Show all</button>
+    <h3 class="h3">How spend split between hooks</h3>
+    <p class="sub">Same concept, different opening. Bar width = share of the concept's spend, color = that hook's ROAS.</p>
     <div class="box"><div id="hooktests" class="hooktests"></div></div>
   </section>
 
+  <section id="words">
+    <h2><span class="num">6</span>Words that work</h2>
+    <p class="sub" id="wordsub"></p>
+    <div class="wcols">
+      <div class="box"><h3 class="h3">Shows up more in winners</h3><div id="wgood" class="wlist"></div></div>
+      <div class="box"><h3 class="h3">Shows up more in losers</h3><div id="wbad" class="wlist"></div></div>
+    </div>
+    <h3 class="h3">Primary text versions, by spend</h3>
+    <p class="sub">The same few primary texts sit under most ads. Each row is one version of the text, with every tested concept that ran it.</p>
+    <div class="box tblwrap"><table id="wvar"></table></div>
+  </section>
+
   <section id="learned">
-    <h2><span class="num">6</span>What the lab says so far</h2>
+    <h2><span class="num">7</span>What the lab says so far</h2>
     <p class="sub">My read of the data on 29 Nov 2026 (VFO, 22 Sep to 28 Nov). The charts above update each time the data is rebuilt; these notes don't, so check the numbers before quoting them.</p>
     <div class="notes">
       <article class="note-card">
@@ -97,9 +122,9 @@
         <p class="conf"><b>Confidence: Supported.</b> Counted from launch dates in this data. November will move as those concepts age.</p>
       </article>
       <article class="note-card">
-        <h3>Faded Firehose is our best avatar. Partner-Pleaser "her" is our most tried and weakest</h3>
-        <p>Faded Firehose: 10 winners out of 24 tagged concepts, 1.05 ROAS on $279K. Partner-Pleaser with the "her" angle: 3 winners out of 20, 0.84 ROAS on $92K. Amplifier sits in between (4 of 24, 1.00).</p>
-        <p class="conf"><b>Confidence: Supported.</b> Holds on tagged concepts only. 174 of 250 tested concepts have no avatar tag yet, so this could shift.</p>
+        <h3>Faded Firehose is our best avatar. Partner-Pleaser is our most tried and weakest</h3>
+        <p>Faded Firehose: 21 winners out of 67 concepts, 1.02 ROAS on $362K. Partner-Pleaser: 6 of 37 at 0.87 on $122K. Amplifier sits in between (5 of 43, 0.98). These counts leave out the 99 concepts tagged only from the shared default copy ("3-4 drop loads that annoy her"), because that copy says nothing about the creative.</p>
+        <p class="conf"><b>Confidence: Supported.</b> 173 avatar and angle tags were added on 29 Nov from the ad copy, each marked high, medium or low in section 9. Counting the low ones too, Partner-Pleaser jumps to 22 of 109, which is the default copy talking, not the ad.</p>
       </article>
       <article class="note-card">
         <h3>Statics win slightly more often and lose less</h3>
@@ -108,13 +133,13 @@
       </article>
       <article class="note-card">
         <h3>"Failed solutions" and "proof" pay best but barely got budget</h3>
-        <p>Failed solutions: 3 winners of 9, 1.27 ROAS. Proof: 2 of 4, 1.40 ROAS. Together only $38K, about 5% of spend. #290 (failed solutions static) has worked 9 weeks straight and is still going.</p>
-        <p class="conf"><b>Confidence: Supported.</b> Small samples (13 concepts), so read it as a lead, not a law.</p>
+        <p>Failed solutions: 3 winners of 12, 1.22 ROAS. Proof: 2 of 4, 1.40 ROAS. Together only $45K, about 6% of spend. #290 (failed solutions static) has worked 9 weeks straight and is still going.</p>
+        <p class="conf"><b>Confidence: Supported.</b> Small samples (16 concepts), so read it as a lead, not a law.</p>
       </article>
       <article class="note-card">
         <h3>Size and medical are a dead end so far</h3>
-        <p>Size: 21 concepts, 1 winner, 0.87 ROAS on $30K. Medical (vasectomy, finasteride, prostate): 7 concepts, 0 winners, 0.86 on $26K.</p>
-        <p class="conf"><b>Confidence: Supported.</b> Enough tests to call size. Medical is 7 tests, and the research says vasectomy needs its own register (see section 7).</p>
+        <p>Size: 21 concepts, 1 winner, 0.87 ROAS on $30K. Medical (vasectomy, TRT, prostate): 8 concepts, 1 winner, 0.89 on $28K.</p>
+        <p class="conf"><b>Confidence: Supported.</b> Enough tests to call size. Medical is 8 tests, and the research says vasectomy needs its own register (see section 8).</p>
       </article>
       <article class="note-card">
         <h3>Most winners last 1 to 3 weeks. A few run for 5 to 9</h3>
@@ -126,11 +151,16 @@
         <p>#358's H3 ran $17.9K at 1.35. H2 got $2.5K at 1.15 and H1 $473 at 0.61. On #366, H5 and H1 took $64K between them at the same ~1.0, so new hooks there never found a better line.</p>
         <p class="conf"><b>Confidence: My read.</b> Meta picks which hook gets spend, so a hook with little spend was never really tested.</p>
       </article>
+      <article class="note-card">
+        <h3>In the copy, the offer and the product name win. Taboo stories and science lose</h3>
+        <p>Copy with "56% OFF" or Black Friday: 5 of 9 won at 1.15. Copy that names Lumeo Eros Gummies: 4 of 9 at 1.36. The "I accidentally…" taboo stories went 0 for 6 ($23K at 0.90). The "28 years telling men size gains were impossible" copy with clinical doses and blood flow: 1 of 24. The headline "Get Her Screaming Your Name" ran on 19 concepts and none won.</p>
+        <p class="conf"><b>Confidence: Supported for the pattern, My read on cause.</b> Only 50 different texts sit under 249 concepts, so the creative, not the copy, does most of the work. Section 6 has the full lists.</p>
+      </article>
     </div>
   </section>
 
   <section id="next">
-    <h2><span class="num">7</span>What we can test next</h2>
+    <h2><span class="num">8</span>What we can test next</h2>
     <p class="sub">Each one comes from a gap in sections 2 to 5, backed by the research docs in the project. Ordered by how sure I am.</p>
     <div class="next" id="nextcards">
       <article class="nx">
@@ -178,20 +208,20 @@
       <article class="nx stop">
         <div class="nx-k">Stop or cap</div>
         <h3>What to stop feeding</h3>
-        <p>Size (1 win in 21). Medical claims as written now (0 in 7). Scaling "her" animations that never hit KPI: #422 and #548 took $49K at 0.80 to 0.85 and never had a working week.</p>
+        <p>Size (1 win in 21). Medical claims as written now (1 in 8). Scaling "her" animations that never hit KPI: #422 and #548 took $49K at 0.80 to 0.85 and never had a working week.</p>
         <p class="conf"><b>Confidence: Supported.</b> Sections 2 and 4.</p>
       </article>
       <article class="nx fix">
         <div class="nx-k">Fix the lab itself</div>
-        <h3>Tag the untagged</h3>
-        <p>121 of 250 tested concepts ($146K) have no angle, and 174 have no avatar. Every new ad should carry avatar, angle and format in its ad set name (the <code>PE-</code>, <code>A-</code>, <code>F-</code> codes) so this page sorts it on its own.</p>
-        <p class="conf"><b>Confidence: Supported.</b> Coverage counted on this page (section 8 filter "Not tagged").</p>
+        <h3>Tag at launch, not after</h3>
+        <p>On 29 Nov we tagged 173 concepts from their ad copy, but 99 of those tags are low confidence because the ad ran the shared default text. Every new ad should carry avatar, angle and format in its ad set name (the <code>PE-</code>, <code>A-</code>, <code>F-</code> codes) so this page sorts it on its own.</p>
+        <p class="conf"><b>Confidence: Supported.</b> Counted on this page. Low-confidence tags carry a red "L" in section 9.</p>
       </article>
     </div>
   </section>
 
   <section id="all">
-    <h2><span class="num">8</span>Every experiment</h2>
+    <h2><span class="num">9</span>Every experiment</h2>
     <div class="filters">
       <input type="search" id="q" placeholder="Search name, DCT, hook…" aria-label="Search">
       <select id="fAvatar" aria-label="Avatar"></select>
@@ -205,7 +235,7 @@
   </section>
 
   <section id="how">
-    <h2><span class="num">9</span>How this is built</h2>
+    <h2><span class="num">10</span>How this is built</h2>
     <div class="box how" id="howbox"></div>
   </section>
 </main>
