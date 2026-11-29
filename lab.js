@@ -31,7 +31,7 @@
     C = d.concepts; T = C.filter((c) => c.spend >= MIN);
     document.querySelectorAll('.mintest').forEach((e) => (e.textContent = MIN));
     document.querySelectorAll('.workmin').forEach((e) => (e.textContent = WORK));
-    lede(); kpis(); pulse(); dims('avatar'); matrix('avatar|angle'); strips('all'); hookTests(); setupAll(); how();
+    lede(); kpis(); pulse(); dims('avatar'); matrix('avatar|angle'); strips('all'); hookStats(); scatter('hook_rate'); hookTable(); hookTests(); words(); setupAll(); how();
     fetch('/lumeo-scorecards/media.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : {}).then((m) => { MEDIA = m || {}; paintThumbs(); }).catch(() => {});
   }).catch((e) => { $('#lede').textContent = 'Could not load lab.json (' + e.message + ').'; });
 
@@ -179,14 +179,14 @@
     const ex = el.querySelector('.detail');
     if (ex) { ex.remove(); el.setAttribute('aria-expanded', 'false'); return; }
     const c = C.find((x) => x.key === el.dataset.key);
-    const hooks = (c.hooks || []).map((hk) => `<tr><td>${esc(hk.name)}</td><td class="n">${money(hk.spend)}</td><td class="n ${roasCls(hk.roas)}">${rx(hk.roas)}</td><td class="n">${hk.pur}</td><td>${dshort(hk.first)} to ${dshort(hk.last)}</td></tr>`).join('');
-    const weeks = c.series.map((x) => `<tr><td>${dshort(x.w)}</td><td class="n">${money(x.spend)}</td><td class="n ${roasCls(x.rev / x.spend)}">${rx(x.rev / x.spend)}</td><td class="n">${Math.round(x.share * 1000) / 10}%</td><td class="n">${x.pur}</td></tr>`).join('');
+    const hooks = (c.hooks || []).map((hk) => `<tr><td>${esc(hk.name)}</td><td class="n">${money(hk.spend)}</td><td class="n ${roasCls(hk.roas)}">${rx(hk.roas)}</td><td class="n">${hk.pur}</td><td class="n">${isVid(hk) ? pc(hk.hook_rate) + ' / ' + pc(hk.hold_rate) : '–'}</td><td>${dshort(hk.first)} to ${dshort(hk.last)}</td></tr>`).join('');
+    const weeks = c.series.map((x) => `<tr><td>${dshort(x.w)}</td><td class="n">${money(x.spend)}</td><td class="n ${roasCls(x.rev / x.spend)}">${rx(x.rev / x.spend)}</td><td class="n">${Math.round(x.share * 1000) / 10}%</td><td class="n">${x.pur}</td><td class="n">${isVid(x) ? pc(x.hook_rate) : '–'}</td></tr>`).join('');
     const d = document.createElement('div');
     d.className = 'detail';
     d.innerHTML = `${c.desc ? `<p>${esc(c.desc)}</p>` : ''}${c.concept ? `<p><b>Brief:</b> ${esc(c.concept)}</p>` : ''}
       <p class="sub">Live ${dshort(c.first)} to ${dshort(c.last)} · ${c.ads} ads · peak ${Math.round(c.peak_share * 100)}% of account spend${c.peak_week ? ' (week of ' + dshort(c.peak_week) + ')' : ''}${c.cs ? ' · CS ' + esc(c.cs) : ''}${c.editor ? ' · editor ' + esc(c.editor) : ''} · tags from ${esc(c.tag_src || 'rules')}</p>
-      <div class="two"><div><b>Hooks and versions</b><table><thead><tr><th>Ad name</th><th class="n">Spend</th><th class="n">ROAS</th><th class="n">Sales</th><th>Live</th></tr></thead><tbody>${hooks}</tbody></table></div>
-      <div><b>Week by week</b><table><thead><tr><th>Week</th><th class="n">Spend</th><th class="n">ROAS</th><th class="n">Share</th><th class="n">Sales</th></tr></thead><tbody>${weeks}</tbody></table></div></div>`;
+      <div class="two"><div><b>Hooks and versions</b><table><thead><tr><th>Ad name</th><th class="n">Spend</th><th class="n">ROAS</th><th class="n">Sales</th><th class="n">Hook / hold</th><th>Live</th></tr></thead><tbody>${hooks}</tbody></table></div>
+      <div><b>Week by week</b><table><thead><tr><th>Week</th><th class="n">Spend</th><th class="n">ROAS</th><th class="n">Share</th><th class="n">Sales</th><th class="n">Hook rate</th></tr></thead><tbody>${weeks}</tbody></table></div></div>`;
     el.appendChild(d); el.setAttribute('aria-expanded', 'true');
   }
 
@@ -203,6 +203,60 @@
     });
   }
 
+  const pc = (v) => v == null ? '–' : (v * 100).toFixed(v < 0.1 ? 1 : 0) + '%';
+  const isVid = (x) => x && x.hook_rate != null && x.hook_rate >= 0.02;
+  const med = (a) => { a = a.filter((x) => x != null).sort((x, y) => x - y); return a.length ? a[Math.floor(a.length / 2)] : null; };
+  function hookStats() {
+    const V = T.filter(isVid), w = V.filter((c) => WIN.has(c.verdict)), l = V.filter((c) => !WIN.has(c.verdict));
+    const box = (lab2, a, b, f) => `<div class="kpi"><b>${f(med(a.map(b)))}</b><span>${lab2}</span></div>`;
+    $('#hookkpis').innerHTML =
+      box('hook rate, winners (median)', w, (c) => c.hook_rate, pc) + box('hook rate, non-winners', l, (c) => c.hook_rate, pc) +
+      box('hold rate, winners', w, (c) => c.hold_rate, pc) + box('hold rate, non-winners', l, (c) => c.hold_rate, pc) +
+      box('CPM, winners', w, (c) => c.cpm, (v) => v == null ? '–' : '$' + Math.round(v)) + box('CPM, non-winners', l, (c) => c.cpm, (v) => v == null ? '–' : '$' + Math.round(v));
+  }
+  function scatter(xk) {
+    const V = T.filter(isVid).filter((c) => c[xk] != null && c.spend >= 500);
+    const W = 900, H = 320, pl = 52, pr = 20, pt = 14, pb = 40;
+    const xs = V.map((c) => c[xk]), xmax = Math.max(...xs) * 1.05, xmin = xk === 'cpm' ? Math.min(...xs) * 0.9 : 0;
+    const ymax = Math.min(2.5, Math.max(1.6, ...V.map((c) => c.roas))), ymin = 0;
+    const X = (v) => pl + (W - pl - pr) * (v - xmin) / (xmax - xmin), Y = (v) => pt + (H - pt - pb) * (1 - (Math.min(v, ymax) - ymin) / (ymax - ymin));
+    const rmax = Math.max(...V.map((c) => c.spend));
+    const col = { breakthrough: 'var(--gold2)', 'spend-winner': 'var(--silver1)', 'kpi-winner': 'var(--good)', loser: '#5b6478' };
+    const fx = (v) => xk === 'cpm' ? '$' + Math.round(v) : pc(v);
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${xk} vs ROAS">`;
+    for (let i = 0; i <= 4; i++) { const v = xmin + (xmax - xmin) * i / 4, x = X(v); s += `<line class="grid" x1="${x}" x2="${x}" y1="${pt}" y2="${H - pb}"/><text x="${x}" y="${H - pb + 16}" text-anchor="middle">${fx(v)}</text>`; }
+    [0.5, 1, 1.5, 2].filter((v) => v <= ymax).forEach((v) => { s += `<line class="grid" x1="${pl}" x2="${W - pr}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${pl - 6}" y="${Y(v) + 4}" text-anchor="end">${v.toFixed(1)}</text>`; });
+    s += `<line class="kpi-line" x1="${pl}" x2="${W - pr}" y1="${Y(BAR)}" y2="${Y(BAR)}"/>`;
+    s += `<text x="${(W + pl) / 2}" y="${H - 6}" text-anchor="middle">${{ hook_rate: 'Hook rate', hold_rate: 'Hold rate', cpm: 'CPM' }[xk]} →</text><text x="14" y="${pt + 10}">ROAS</text>`;
+    V.slice().sort((a, b) => b.spend - a.spend).forEach((c) => {
+      s += `<circle class="sc" cx="${X(c[xk])}" cy="${Y(c.roas)}" r="${4 + 16 * Math.sqrt(c.spend / rmax)}" fill="${col[c.verdict] || '#5b6478'}"><title>${esc(c.key)}: ${fx(c[xk])}, ${rx(c.roas)} ROAS, ${money(c.spend)} (${esc(lab('verdict', c.verdict))})</title></circle>`;
+    });
+    $('#scatter').innerHTML = s + '</svg>';
+    // simple correlation, spend weighted
+    const sw = V.reduce((a, c) => a + c.spend, 0), mx = V.reduce((a, c) => a + c.spend * c[xk], 0) / sw, my = V.reduce((a, c) => a + c.spend * c.roas, 0) / sw;
+    let sxy = 0, sxx = 0, syy = 0; V.forEach((c) => { const dx = c[xk] - mx, dy = c.roas - my; sxy += c.spend * dx * dy; sxx += c.spend * dx * dx; syy += c.spend * dy * dy; });
+    const r = sxy / Math.sqrt(sxx * syy);
+    const word = Math.abs(r) < 0.15 ? 'no real link' : Math.abs(r) < 0.35 ? (r > 0 ? 'a weak positive link' : 'a weak negative link') : (r > 0 ? 'a clear positive link' : 'a clear negative link');
+    $('#scnote').textContent = `${V.length} video concepts with $500+. Bubble size = spend, color = verdict, dashed line = ${BAR} ROAS. Spend-weighted correlation with ROAS: ${r.toFixed(2)}, ${word}.`;
+  }
+  document.querySelectorAll('#scseg button').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('#scseg button').forEach((x) => x.setAttribute('aria-pressed', x === b)); scatter(b.dataset.x);
+  }));
+  let HSORT = 'spend', HALL = false;
+  function hookTable() {
+    const rows = [];
+    C.forEach((c) => (c.hooks || []).forEach((h) => { if (h.spend >= 300 && isVid(h)) rows.push(Object.assign({ key: c.key, verdict: c.verdict, format: c.format }, h)); }));
+    rows.sort((a, b) => (b[HSORT] == null) - (a[HSORT] == null) || (b[HSORT] || 0) - (a[HSORT] || 0));
+    const show = HALL ? rows : rows.slice(0, 25);
+    const meter = (v, m) => `<span class="meter"><i style="width:${Math.min(100, 100 * (v || 0) / m)}%"></i></span>`;
+    const cols = [['key', 'Concept'], ['name', 'Hook / ad name'], ['spend', 'Spend'], ['hook_rate', 'Hook rate'], ['hold_rate', 'Hold rate'], ['tp_rate', 'ThruPlay rate'], ['cpm', 'CPM'], ['roas', 'ROAS'], ['pur', 'Sales']];
+    $('#hooktbl').innerHTML = `<thead><tr>${cols.map(([k, l]) => `<th data-k="${k}" class="${['key', 'name'].includes(k) ? '' : 'n'}"${k === HSORT ? ' aria-sort="descending"' : ''}>${l}</th>`).join('')}</tr></thead><tbody>` +
+      show.map((h) => `<tr><td class="k">${esc(h.key)}</td><td>${esc(h.name)}</td><td class="n">${money(h.spend)}</td><td class="n">${pc(h.hook_rate)}${meter(h.hook_rate, 0.7)}</td><td class="n">${pc(h.hold_rate)}${meter(h.hold_rate, 0.7)}</td><td class="n">${pc(h.tp_rate)}</td><td class="n">${h.cpm ? '$' + Math.round(h.cpm) : '–'}</td><td class="n ${roasCls(h.roas)}">${rx(h.roas)}</td><td class="n">${h.pur}</td></tr>`).join('') + '</tbody>';
+    $('#hookmore').hidden = HALL || rows.length <= 25; $('#hookmore').textContent = `Show all ${rows.length}`;
+    document.querySelectorAll('#hooktbl th').forEach((th) => th.addEventListener('click', () => { if (['key', 'name'].includes(th.dataset.k)) return; HSORT = th.dataset.k; hookTable(); }));
+  }
+  $('#hookmore').addEventListener('click', () => { HALL = true; hookTable(); });
+
   function hookTests() {
     const tests = C.filter((c) => c.hooks && c.hooks.filter((h) => h.spend >= 300).length >= 2 && c.spend >= 3000).slice(0, 14);
     const col = (r) => r >= BAR ? 'var(--work)' : r >= 1 ? 'var(--meh)' : 'var(--loss)';
@@ -210,8 +264,22 @@
       const hs = c.hooks.filter((h) => h.spend >= 50), tot = hs.reduce((a, h) => a + h.spend, 0);
       const best = hs.filter((h) => h.spend >= 300).sort((a, b) => b.roas - a.roas)[0];
       return `<div class="ht"><div class="id">${esc(c.key)}<small>${money(c.spend)} · best: ${esc(best.name.length > 26 ? best.name.slice(0, 24) + "…" : best.name)} at ${rx(best.roas)}</small></div>
-        <div class="htbar">${hs.map((h) => `<span style="flex:${h.spend / tot};background:${col(h.roas)}" title="${esc(h.name)}: ${money(h.spend)} at ${rx(h.roas)} ROAS, ${h.pur} sales">${h.spend / tot > 0.12 ? esc(h.name) + ' ' + rx(h.roas) : ''}</span>`).join('')}</div></div>`;
+        <div class="htbar">${hs.map((h) => `<span style="flex:${h.spend / tot};background:${col(h.roas)}" title="${esc(h.name)}: ${money(h.spend)} at ${rx(h.roas)} ROAS, ${h.pur} sales${isVid(h) ? ', hook ' + pc(h.hook_rate) + ', hold ' + pc(h.hold_rate) : ''}">${h.spend / tot > 0.12 ? esc(h.name) + ' ' + rx(h.roas) : ''}</span>`).join('')}</div></div>`;
     }).join('') || '<p class="sub">No concept has two hooks with $300+ yet.</p>';
+  }
+
+  function words() {
+    const W = D.words; if (!W) { $('#words').hidden = true; return; }
+    const b = W.base, pct = (v) => Math.round(v * 100) + '%';
+    const NICE = { off: '"% OFF" (56% off, Black Friday)', "i'm": '"I\'m" (first-person story)', 'aint he cute': 'aint he cute (kitten opener)', 'screaming your name': 'Get Her Screaming Your Name (headline)', 'ignite her desire': 'Ignite Her Desire (headline)', 'semen improvement protocol': 'The 5-in-1 Semen Improvement Protocol (headline)', 'accidentally': '"I accidentally…" (taboo story)', 'every year': '"Volume got worse every year…"', 'l citrulline': 'L-citrulline', 'lumeo eros gummies': 'Lumeo Eros Gummies', 'lumeo eros': 'Lumeo Eros', 'lumeo': 'Lumeo (brand named in the copy)' };
+    $('#wordsub').innerHTML = `We read the primary text and headlines of one live ad per tested concept in Ads Manager (${b.n} of ${b.n + 1}; one page would not load). Across all of them ${b.wins} of ${b.n} won (${pct(b.hit)}) at ${rx(b.roas)} ROAS. A phrase is listed when it sits on 6+ tested concepts and 2+ different texts (3+ for single words). Bar = share of those concepts that won; the line is the ${pct(b.hit)} average. Only ${W.variant_count} different texts cover ${b.n} concepts, so the copy is a weak signal next to the creative. Confidence: Supported for the pattern, My read on cause.`;
+    const row = (r) => `<div class="wr"><div class="wg">${esc(NICE[r.g] || r.g)}</div>
+      <div class="wbar"><i style="width:${Math.max(2, r.hit * 100)}%" class="${r.hit > b.hit ? 'up' : 'dn'}"></i><s style="left:${b.hit * 100}%"></s></div>
+      <div class="wn">${r.wins} of ${r.n} won · ${money(r.spend)} · <span class="${roasCls(r.roas)}">${rx(r.roas)}</span> · ${r.variants} texts</div></div>`;
+    $('#wgood').innerHTML = W.good.map(row).join('');
+    $('#wbad').innerHTML = W.bad.map(row).join('');
+    $('#wvar').innerHTML = `<thead><tr><th>Opening line</th><th class="n">Concepts</th><th class="n">Won</th><th class="n">Spend</th><th class="n">ROAS</th><th>Biggest concepts on it</th></tr></thead><tbody>` +
+      W.variants.map((v) => `<tr><td class="wo">${esc(v.open)}${v.more.length ? `<small>+ ${v.more.length} more text option${v.more.length > 1 ? 's' : ''}: ${esc(v.more[0])}…</small>` : ''}</td><td class="n">${v.n}</td><td class="n">${v.wins}</td><td class="n">${money(v.spend)}</td><td class="n ${roasCls(v.roas)}">${rx(v.roas)}</td><td class="k">${v.keys.map(esc).join(', ')}</td></tr>`).join('') + '</tbody>';
   }
 
   let LIMIT = 40;
@@ -231,9 +299,9 @@
       (!q || [c.key, c.desc, c.concept, c.cs, c.editor, ...(c.top_ads || [])].join(' ').toLowerCase().includes(q)));
     const sp = rows.reduce((a, c) => a + c.spend, 0);
     $('#allsub').textContent = `${rows.length} concepts · ${money(sp)} spend.`;
-    const tag = (dim, v) => `<span class="tag${v === 'untagged' ? ' untagged' : ''}">${esc(lab(dim, v))}</span>`;
+    const tag = (dim, v, cf) => `<span class="tag${v === 'untagged' ? ' untagged' : ''}"${cf ? ` title="Tagged from the ad copy, confidence ${cf}"` : ''}>${esc(lab(dim, v))}${cf ? `<sup class="cf cf-${cf}">${cf[0]}</sup>` : ''}</span>`;
     $('#alltbl').innerHTML = `<thead><tr><th>Concept</th><th>Verdict</th><th>Tags</th><th class="n">Spend</th><th class="n">ROAS</th><th class="n">Sales</th><th>Run</th><th>Live</th></tr></thead><tbody>` +
-      rows.slice(0, LIMIT).map((c) => `<tr><td class="k">${esc(c.key)}</td><td>${pill(c.verdict)}</td><td>${tag('avatar', c.avatar)}${tag('angle', c.angle)}${tag('format', c.format)}</td>
+      rows.slice(0, LIMIT).map((c) => `<tr><td class="k">${esc(c.key)}</td><td>${pill(c.verdict)}</td><td>${tag('avatar', c.avatar, (c.tag_conf_on || []).includes('avatar') && c.tag_conf)}${tag('angle', c.angle, (c.tag_conf_on || []).includes('angle') && c.tag_conf)}${tag('format', c.format)}</td>
         <td class="n">${money(c.spend)}</td><td class="n ${roasCls(c.roas)}">${rx(c.roas)}</td><td class="n">${c.purchases}</td><td>${c.spend >= MIN ? esc(runText(c)[0]) : ''}</td><td>${dshort(c.first)} to ${dshort(c.last)}</td></tr>`).join('') + '</tbody>';
     $('#more').hidden = rows.length <= LIMIT;
   }
@@ -245,7 +313,7 @@
       <p><b>Concept.</b> One creative idea, usually one DCT number, with all its hooks, versions and copies together. Tested = $${r.min_test}+ lifetime.</p>
       <p><b>Verdicts</b> (team rules, measured against the whole VFO account). <b>Breakthrough</b>: some Monday week at ${sh}%+ of account spend and ${r.bar}+ ROAS while the account spent ${g}%+ more than the week before the concept launched. <b>Spend winner</b>: reached ${sh}% of account spend without that. <b>KPI winner</b>: never reached ${sh}%, lifetime ROAS ${r.bar}+ with ${r.kpi_min_purchases}+ sales. <b>Did not win</b>: the rest. A week only counts toward share at $${r.min_week}+.</p>
       <p><b>How long it worked.</b> A working week = $${r.work_min}+ spend at ${r.bar}+ ROAS. Still working = the latest week${D.last_week_partial ? ' (or the one before, since this week is partial)' : ''} is a working week. Stopped working = it kept spending $${r.work_min}+ a week after its last working week, below KPI. Spend pulled = it went quiet without a losing stretch. A concept can be "Did not win" on lifetime ROAS and still have had working weeks.</p>
-      <p><b>Tags.</b> Avatar, angle and format come from hand tags, ClickUp, the Brief Queue and ad set name codes, in that order; keyword matches fill some gaps (marked as my read in each concept's details). Static vs video uses Meta's own video flag when the format tag was only a guess. Taxonomy follows the avatar and angle docs in the project (1_Lumeo_Avatars_v4, 20_Lumeo_Angles_v3).</p>
+      <p><b>Tags.</b> Avatar, angle and format come from hand tags, ClickUp, the Brief Queue and ad set name codes, in that order; keyword matches fill some gaps (marked as my read in each concept's details). On 29 Nov the remaining gaps were filled from each ad's primary text and headline, read in Ads Manager; those tags carry a letter in the table: H high (copy is unique and says one thing), M medium (points one way but shared or mixed), L low (the ad runs the shared default text, so the creative may say something else). Hook rate and hold rate come from the same daily pull (3-second views, ThruPlays, impressions). Static vs video uses Meta's own video flag when the format tag was only a guess. Taxonomy follows the avatar and angle docs in the project (1_Lumeo_Avatars_v4, 20_Lumeo_Angles_v3).</p>
       <p><b>Thumbnails</b> come from the scorecards' ad previews and only show where Meta returned one.</p>`;
   }
 })();

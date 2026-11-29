@@ -19,6 +19,14 @@ WORK_MIN = 500   # a week counts as "working" at $500+ spend and ROAS at or abov
 FADE_ROAS = 1.0  # a week "lost money" under this ROAS
 STATIC = {'static-image', 'static-whiteboard', 'static-native', 'static', 'native'}
 
+def vid(imp, v3, tp, spend):
+    """Video attention metrics. hook rate = 3-second views / impressions; hold rate = ThruPlays / 3-second views
+    (of the people the hook stopped, how many watched to 15s or the end); thruplay rate = ThruPlays / impressions; CPM."""
+    out = dict(cpm=round(spend / imp * 1000, 2) if imp else None, hook_rate=None, hold_rate=None, tp_rate=None)
+    if imp and v3:
+        out.update(hook_rate=round(v3 / imp, 4), hold_rate=round(tp / v3, 4) if tp else None, tp_rate=round(tp / imp, 4) if tp else None)
+    return out
+
 def run_status(weeks, kpi, last_week, last_partial):
     """weeks: ordered list of dicts {w, spend, rev}. Returns how long the concept worked.
     working week  = $500+ spend at KPI ROAS or better
@@ -50,6 +58,67 @@ def load_media():
         if p and os.path.exists(p): return json.load(open(p))
     return {}
 
+STOP = set("""a an the and or but if of to in on at for with from by as is are was were be been it its this that these those i you he she we they me my
+your his her our their him them so just not no do did does have has had will would can could than then there here what when who how all any
+one up out about into over after before more most very too also only even still get got let im ive dont youre its s t re ll d m
+want down found body hours world day like way back""".split())
+WIN_V = {'breakthrough', 'spend-winner', 'kpi-winner'}
+
+def words_report(out):
+    """Which words and short phrases in the ad copy (opening lines of primary text plus headlines) show up in winners vs the rest.
+    Copy is shared across many concepts, so each phrase also reports how many different copy variants carry it."""
+    p = os.path.join(HERE, 'ad_copy_src.json')
+    if not os.path.exists(p): return None
+    src = json.load(open(p))
+    tested = [c for c in out if c['verdict'] != 'untested' and src['map'].get(c['key'], [-1])[0] >= 0]
+    def toks(t):
+        t = t.lower().replace('c*m', 'cum').replace('’', "'").replace('6ft', '6 ft')
+        t = re.sub(r"[^a-z0-9' ]+", ' ', t)
+        return [w.strip("'") for w in t.split() if w.strip("'")]
+    grams = collections.defaultdict(lambda: dict(keys=set(), bodies=set()))
+    for c in tested:
+        b, h = src['map'][c['key']]
+        seen = set()
+        for part in src['bodies'][b].split(' || ') + src['heads'][h].split(' / '):
+            w = toks(part)
+            for n in (1, 2, 3):
+                for i in range(len(w) - n + 1):
+                    g = w[i:i + n]
+                    if all(x in STOP for x in g) or (n == 1 and (g[0] in STOP or len(g[0]) < 3)): continue
+                    if g[0] in STOP or g[-1] in STOP: continue
+                    seen.add(' '.join(g))
+        for g in seen:
+            grams[g]['keys'].add(c['key']); grams[g]['bodies'].add(src['bodies'][b])
+    by = {c['key']: c for c in tested}
+    base_w = sum(c['verdict'] in WIN_V for c in tested); base_sp = sum(c['spend'] for c in tested); base_rev = sum(c['revenue'] for c in tested)
+    rows = []
+    for g, d in grams.items():
+        cs = [by[k] for k in d['keys']]
+        if len(cs) < 6 or len(d['bodies']) < 2 or (' ' not in g and len(d['bodies']) < 3): continue
+        sp = sum(c['spend'] for c in cs); rev = sum(c['revenue'] for c in cs); w = sum(c['verdict'] in WIN_V for c in cs)
+        rows.append(dict(g=g, n=len(cs), variants=len(d['bodies']), wins=w, hit=round(w / len(cs), 3), spend=round(sp), roas=round(rev / sp, 3) if sp else 0))
+    # drop a phrase when a longer phrase has the exact same concepts (keeps the readable one)
+    best = {}
+    for r in rows:  # phrases that sit on exactly the same concepts say the same thing: keep the longest
+        ks = frozenset(grams[r['g']]['keys'])
+        if ks not in best or len(r['g']) > len(best[ks]['g']): best[ks] = r
+    rows = list(best.values())
+    base_hit = base_w / len(tested)
+    for r in rows: r['lift'] = round(r['hit'] - base_hit, 3)
+    good = sorted([r for r in rows if r['hit'] > base_hit], key=lambda r: (-r['lift'], -r['n']))[:12]
+    bad = sorted([r for r in rows if r['hit'] < base_hit], key=lambda r: (r['lift'], -r['spend']))[:12]
+    var = collections.defaultdict(list)
+    for c in tested: var[src['bodies'][src['map'][c['key']][0]]].append(c)
+    variants = []
+    for text, cs in var.items():
+        sp = sum(c['spend'] for c in cs); rev = sum(c['revenue'] for c in cs); opts = text.split(' || ')
+        variants.append(dict(open=opts[0][:150] + ('…' if len(opts[0]) > 150 else ''), more=[o[:90] for o in opts[1:3]], n=len(cs), wins=sum(c['verdict'] in WIN_V for c in cs),
+                             spend=round(sp), roas=round(rev / sp, 3) if sp else 0, keys=[c['key'] for c in sorted(cs, key=lambda c: -c['spend'])[:6]]))
+    variants.sort(key=lambda v: -v['spend'])
+    return dict(base=dict(n=len(tested), wins=base_w, hit=round(base_hit, 3), roas=round(base_rev / base_sp, 3)),
+                variant_count=len(var), good=good, bad=bad, variants=variants[:16],
+                read=src.get('note', ''))
+
 def main():
     media = load_media()
     rows = [r for r in build.load_rows() if r[0] == 'VFO']
@@ -62,8 +131,8 @@ def main():
     for _, aid, name, d, sp, rev, pur, imp, v3, tp, *_ in rows:
         wk = week_of(d); days.add(d[:10])
         t = acct[wk]; t[0] += sp; t[1] += rev; t[2] += pur
-        a = ads.setdefault(aid, dict(id=aid, name=name, spend=0, rev=0, pur=0, imp=0, v3=0, tp=0, first=d, last=d, wk=collections.defaultdict(lambda: [0.0, 0.0, 0])))
-        w = a['wk'][wk]; w[0] += sp; w[1] += rev; w[2] += pur
+        a = ads.setdefault(aid, dict(id=aid, name=name, spend=0, rev=0, pur=0, imp=0, v3=0, tp=0, first=d, last=d, wk=collections.defaultdict(lambda: [0.0, 0.0, 0, 0, 0, 0])))
+        w = a['wk'][wk]; w[0] += sp; w[1] += rev; w[2] += pur; w[3] += imp; w[4] += v3; w[5] += tp
         a['spend'] += sp; a['rev'] += rev; a['pur'] += pur; a['imp'] += imp; a['v3'] += v3; a['tp'] += tp
         a['first'] = min(a['first'], d); a['last'] = max(a['last'], d)
     last_day = max(days)
@@ -80,17 +149,18 @@ def main():
         if m and k in ('New Ad', 'Untitled'):
             k = '#%d' % int(m.group(1))
         c = concepts.setdefault(k, dict(key=k, spend=0, rev=0, purchases=0, imp=0, v3=0, tp=0, ads=0, first=a['first'], last=a['last'],
-                                        names=collections.Counter(), adsets=collections.Counter(), wk=collections.defaultdict(lambda: [0.0, 0.0, 0]), hooks={}))
-        for wk, (sp, rev, pur) in a['wk'].items():
-            w = c['wk'][wk]; w[0] += sp; w[1] += rev; w[2] += pur
+                                        names=collections.Counter(), adsets=collections.Counter(), wk=collections.defaultdict(lambda: [0.0, 0.0, 0, 0, 0, 0]), hooks={}))
+        for wk, v in a['wk'].items():
+            w = c['wk'][wk]
+            for i in range(6): w[i] += v[i]
         if aset: c['adsets'][aset] += a['spend']
         for f in ('imp', 'v3', 'tp'): c[f] += a[f]
         c['spend'] += a['spend']; c['rev'] += a['rev']; c['purchases'] += a['pur']; c['ads'] += 1
         c['first'] = min(c['first'], a['first']); c['last'] = max(c['last'], a['last'])
         hn = re.sub(r'\s*-\s*Copy.*$', '', a['name']).strip()
         c['names'][hn] += a['spend']
-        h = c['hooks'].setdefault(hn, dict(name=hn, spend=0, rev=0, pur=0, imp=0, v3=0, first=a['first'], last=a['last']))
-        h['spend'] += a['spend']; h['rev'] += a['rev']; h['pur'] += a['pur']; h['imp'] += a['imp']; h['v3'] += a['v3']
+        h = c['hooks'].setdefault(hn, dict(name=hn, spend=0, rev=0, pur=0, imp=0, v3=0, tp=0, first=a['first'], last=a['last']))
+        h['spend'] += a['spend']; h['rev'] += a['rev']; h['pur'] += a['pur']; h['imp'] += a['imp']; h['v3'] += a['v3']; h['tp'] += a['tp']
         h['first'] = min(h['first'], a['first']); h['last'] = max(h['last'], a['last'])
 
     total = sum(c['spend'] for c in concepts.values())
@@ -106,7 +176,7 @@ def main():
             if at.get('angle') or at.get('format'): break
         t = enrich(dict(c, names=hooks, adset_tags=at), manual, queue, cu)
         series = [dict(w=w, spend=round(c['wk'][w][0], 2), rev=round(c['wk'][w][1], 2), pur=c['wk'][w][2],
-                       share=round(c['wk'][w][0] / acct[w][0], 4) if acct[w][0] else 0) for w in weeks if w in c['wk']]
+                       share=round(c['wk'][w][0] / acct[w][0], 4) if acct[w][0] else 0, **vid(c['wk'][w][3], c['wk'][w][4], c['wk'][w][5], c['wk'][w][0])) for w in weeks if w in c['wk']]
         run = run_status(series, info['kpi'] or build.BAR, last_week, last_partial)
         fmt = t.get('format') or 'untagged'
         family = 'static' if fmt in STATIC else ('untagged' if fmt == 'untagged' else 'video')
@@ -121,7 +191,7 @@ def main():
         rec = dict(
             key=c['key'], spend=round(c['spend'], 2), revenue=round(c['rev'], 2), roas=round(c['roas'], 3),
             purchases=int(c['purchases']), cpa=round(c['spend'] / c['purchases'], 2) if c['purchases'] else None,
-            hook_rate=round(c['v3'] / c['imp'], 4) if c['imp'] and c['v3'] else None,
+            **vid(c['imp'], c['v3'], c['tp'], c['spend']), imp=int(c['imp']),
             share=round(c['spend'] / total, 4) if total else 0, ads=c['ads'], variants=len(c['names']),
             first=c['first'][:10], last=c['last'][:10], verdict=v,
             peak_share=round(info['peak_share'], 4), peak_week=info['peak_week'], share_weeks=info['share_weeks'],
@@ -129,13 +199,13 @@ def main():
             angle=t.get('angle') or 'untagged', avatar=t.get('avatar') or 'untagged', format=fmt,
             family=family,
             desc=t.get('desc', ''), tag_src=t.get('src', ''), cs=t.get('cs', ''), editor=t.get('editor', ''), concept=t.get('concept', ''),
-            run=run, top_ads=hooks[:3],
+            run=run, top_ads=hooks[:3], tag_conf=manual.get(c['key'], {}).get('conf', ''), tag_conf_on=manual.get(c['key'], {}).get('conf_on', []),
         )
         if c['spend'] >= 1000:
             rec['series'] = series
             hs = sorted(c['hooks'].values(), key=lambda h: -h['spend'])
             rec['hooks'] = [dict(name=h['name'], spend=round(h['spend'], 2), roas=round(h['rev'] / h['spend'], 3) if h['spend'] else 0,
-                                 pur=int(h['pur']), hook_rate=round(h['v3'] / h['imp'], 4) if h['imp'] and h['v3'] else None,
+                                 pur=int(h['pur']), **vid(h['imp'], h['v3'], h['tp'], h['spend']),
                                  first=h['first'][:10], last=h['last'][:10]) for h in hs[:10] if h['spend'] >= 20]
         out.append(rec)
     out.sort(key=lambda z: -z['spend'])
@@ -148,6 +218,7 @@ def main():
                     purchases=int(sum(c['purchases'] for c in concepts.values())), ads=len(ads), concepts=len(out)),
         weeks=[dict(w=w, spend=round(acct[w][0], 2), rev=round(acct[w][1], 2), pur=acct[w][2]) for w in weeks],
         concepts=out,
+        words=words_report(out),
     )
     path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', '..', 'lab.json')
     json.dump(res, open(path, 'w'), separators=(',', ':'))
