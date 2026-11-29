@@ -1,12 +1,17 @@
 name: Rebuild ads data
 
-# Make writes a fresh Meta pull to tools/ads/raw/auto_<date>.json every two weeks.
-# This rebuilds ads.json from it and commits the result, which republishes the page.
+# Every day: download the scorecards' VFO daily data (refreshed each morning by Make), then rebuild
+# ads.json (all-accounts archive) and lab.json (VFO lab report) and commit them, which republishes the page.
+# Also runs when Make drops a new raw pull or the builders or tags change.
 on:
+  schedule:
+    - cron: '30 11 * * *'
   push:
     paths:
       - 'tools/ads/raw/**'
       - 'tools/ads/build.py'
+      - 'tools/ads/build_lab.py'
+      - 'tools/ads/daily_to_raw.py'
       - 'tools/ads/tags_manual.json'
   workflow_dispatch:
 
@@ -21,13 +26,20 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Build ads.json
-        run: python3 tools/ads/build.py ads.json
+      - name: Fetch VFO daily data and ad media from the scorecards site
+        run: |
+          curl -fsSL https://kalajar2000.github.io/lumeo-scorecards/daily.json -o /tmp/daily.json
+          curl -fsSL https://kalajar2000.github.io/lumeo-scorecards/media.json -o tools/ads/raw/media.json || echo '{}' > tools/ads/raw/media.json
+          python3 tools/ads/daily_to_raw.py /tmp/daily.json tools/ads/raw/media.json
+      - name: Build ads.json and lab.json
+        run: |
+          python3 tools/ads/build.py ads.json
+          python3 tools/ads/build_lab.py lab.json
       - name: Commit if changed
         run: |
-          if git diff --quiet ads.json; then echo "No change"; exit 0; fi
+          git add ads.json lab.json tools/ads/raw/vfo_daily.json
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ads.json
-          git commit -m "Rebuild ads.json from latest Meta pull"
+          git commit -m "Rebuild ads data from latest VFO pull"
           git push

@@ -9,7 +9,7 @@ Live: https://kalajar2000.github.io/lumeo-ads-lab-log/ (VFO lab report). All thr
 - `tools/ads/build_lab.py`: builds `lab.json` (VFO only: verdicts, weekly runs, hooks)
 - `tools/ads/build.py`: builds `ads.json` and holds the shared rules (`verdict()`, tags)
 - `tools/ads/daily_to_raw.py`: turns the scorecards' `daily.json` (VFO, true daily rows) into `tools/ads/raw/vfo_daily.json`, keeping days it already has
-- Refresh by hand: download https://kalajar2000.github.io/lumeo-scorecards/daily.json and media.json, then `python3 tools/ads/daily_to_raw.py daily.json media.json` (copy media.json to `tools/ads/raw/`), `python3 tools/ads/build.py ads.json`, `python3 tools/ads/build_lab.py lab.json`. The `Rebuild ads data` Action still rebuilds ads.json when Make drops a biweekly pull; making it also refresh lab.json daily needs a workflow change (see the PR that added the lab).
+- Refresh: the `Rebuild ads data` GitHub Action runs every day at 11:30 UTC (after the scorecards' 05:00 Bogota pull). It downloads the scorecards' daily.json and media.json, rebuilds ads.json and lab.json and commits them. Run it any time from the Actions tab (Run workflow). The Make biweekly pull (`raw/auto_<date>.json`) still works and fills days the daily file does not cover.
 - `tools/ads/tags_manual.json`: hand tags (they win over all rules); add with `tools/ads/addtag.py`
 - The "What the lab says" and "What to test next" sections in `index.html` are written by hand and dated. The charts refresh on their own.
 
