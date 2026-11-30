@@ -87,7 +87,13 @@ def transcribe(src):
         wav = os.path.join(td, 'a.wav')
         if not ff('-t', '8', '-i', src, '-vn', '-ac', '1', '-ar', '16000', wav) or not os.path.exists(wav):
             return None
-        segs, _ = whisper().transcribe(wav, language='en', vad_filter=True)
+        # Pass samples, not the file: newer PyAV breaks faster-whisper's own file decoder.
+        import wave, numpy as np
+        with wave.open(wav) as w:
+            audio = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768.0
+        if not len(audio):
+            return []
+        segs, _ = whisper().transcribe(audio, language='en', vad_filter=True)
         return [[round(s.start, 2), round(s.end, 2), s.text.strip()] for s in segs]
 
 
