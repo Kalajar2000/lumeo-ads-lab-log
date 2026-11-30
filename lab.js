@@ -23,16 +23,18 @@
   const roasCls = (r) => r >= BAR ? 'roas-good' : r >= 1 ? 'roas-mid' : 'roas-low';
   const pill = (v) => `<span class="pill v-${v}">${esc(lab('verdict', v))}</span>`;
 
-  let D, C, T, BAR, MIN, WORK, WEEKS, MEDIA = {};
+  let D, C, T, BAR, MIN, WORK, WEEKS, MEDIA = {}, HK = { ads: {}, concepts: {} };
 
-  fetch('lab.json', { cache: 'no-store' }).then((r) => r.json()).then((d) => {
+  const hooksP = fetch('hooks.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((h) => { if (h && h.ads) HK = h; }).catch(() => {});
+  Promise.all([fetch('lab.json', { cache: 'no-store' }).then((r) => r.json()), hooksP]).then(([d]) => {
     D = d; BAR = d.rules.bar; MIN = d.rules.min_test; WORK = d.rules.work_min;
     WEEKS = d.weeks.map((w) => w.w);
     C = d.concepts; T = C.filter((c) => c.spend >= MIN);
     document.querySelectorAll('.mintest').forEach((e) => (e.textContent = MIN));
     document.querySelectorAll('.workmin').forEach((e) => (e.textContent = WORK));
     lede(); kpis(); pulse(); dims('avatar'); matrix('avatar|angle'); strips('all'); hookStats(); scatter('hook_rate'); hookTable(); hookTests(); words(); setupAll(); how();
-    fetch('creative.json', { cache: 'no-store' }).then((r) => r.json()).then(creative).catch((e) => { $('#crsub').textContent += ' (Could not load creative.json: ' + e.message + ')'; });
+    linkRefs(document.querySelectorAll('#learned .note-card, #next .nx, #lede'));
+    fetch('creative.json', { cache: 'no-store' }).then((r) => r.json()).then((x) => { creative(x); linkRefs(document.querySelectorAll('#crnotes .note-card')); }).catch((e) => { $('#crsub').textContent += ' (Could not load creative.json: ' + e.message + ')'; });
     fetch('/lumeo-scorecards/media.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : {}).then((m) => { MEDIA = m || {}; paintThumbs(); }).catch(() => {});
   }).catch((e) => { $('#lede').textContent = 'Could not load lab.json (' + e.message + ').'; });
 
@@ -180,16 +182,91 @@
     const ex = el.querySelector('.detail');
     if (ex) { ex.remove(); el.setAttribute('aria-expanded', 'false'); return; }
     const c = C.find((x) => x.key === el.dataset.key);
-    const hooks = (c.hooks || []).map((hk) => `<tr><td>${esc(hk.name)}</td><td class="n">${money(hk.spend)}</td><td class="n ${roasCls(hk.roas)}">${rx(hk.roas)}</td><td class="n">${hk.pur}</td><td class="n">${isVid(hk) ? pc(hk.hook_rate) + ' / ' + pc(hk.hold_rate) : '–'}</td><td>${dshort(hk.first)} to ${dshort(hk.last)}</td></tr>`).join('');
+    const hooks = (c.hooks || []).map((hk) => `<tr><td class="hkcell">${hk.spend >= 50 ? hookCell(hk.name) : esc(hk.name)}</td><td class="n">${money(hk.spend)}</td><td class="n ${roasCls(hk.roas)}">${rx(hk.roas)}</td><td class="n">${hk.pur}</td><td class="n">${isVid(hk) ? pc(hk.hook_rate) + ' / ' + pc(hk.hold_rate) : '–'}</td><td>${dshort(hk.first)} to ${dshort(hk.last)}</td></tr>`).join('');
     const weeks = c.series.map((x) => `<tr><td>${dshort(x.w)}</td><td class="n">${money(x.spend)}</td><td class="n ${roasCls(x.rev / x.spend)}">${rx(x.rev / x.spend)}</td><td class="n">${Math.round(x.share * 1000) / 10}%</td><td class="n">${x.pur}</td><td class="n">${isVid(x) ? pc(x.hook_rate) : '–'}</td></tr>`).join('');
     const d = document.createElement('div');
     d.className = 'detail';
     d.innerHTML = `${c.desc ? `<p>${esc(c.desc)}</p>` : ''}${c.concept ? `<p><b>Brief:</b> ${esc(c.concept)}</p>` : ''}
       <p class="sub">Live ${dshort(c.first)} to ${dshort(c.last)} · ${c.ads} ads · peak ${Math.round(c.peak_share * 100)}% of account spend${c.peak_week ? ' (week of ' + dshort(c.peak_week) + ')' : ''}${c.cs ? ' · CS ' + esc(c.cs) : ''}${c.editor ? ' · editor ' + esc(c.editor) : ''} · tags from ${esc(c.tag_src || 'rules')}</p>
-      <div class="two"><div><b>Hooks and versions</b><table><thead><tr><th>Ad name</th><th class="n">Spend</th><th class="n">ROAS</th><th class="n">Sales</th><th class="n">Hook / hold</th><th>Live</th></tr></thead><tbody>${hooks}</tbody></table></div>
+      <div class="two"><div><b>Hooks and versions</b><table><thead><tr><th>Hook: opening frame and first words</th><th class="n">Spend</th><th class="n">ROAS</th><th class="n">Sales</th><th class="n">Hook / hold</th><th>Live</th></tr></thead><tbody>${hooks}</tbody></table></div>
       <div><b>Week by week</b><table><thead><tr><th>Week</th><th class="n">Spend</th><th class="n">ROAS</th><th class="n">Share</th><th class="n">Sales</th><th class="n">Hook rate</th></tr></thead><tbody>${weeks}</tbody></table></div></div>`;
     el.appendChild(d); el.setAttribute('aria-expanded', 'true');
   }
+
+  // ---- Hooks shown as a picture and in words (hooks.json, rebuilt daily by tools/ads/hook_media.py) ----
+  const cut = (t, n) => !t ? '' : t.length > n ? t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : t;
+  function frame(name, cls) {
+    const a = HK.ads[name];
+    if (a && a.t) return `<img class="${cls || 'hkimg'}${a.v ? ' vid' : ''}" src="${esc(a.t)}" alt="Opening frame of ${esc(name)}" loading="lazy">`;
+    return `<div class="thumb ${cls || 'hkimg'}" data-names="${esc(JSON.stringify([name]))}">no frame yet</div>`;
+  }
+  function hkWords(a, ck) {
+    // Videos: spoken opening + text on the opening frame. Statics (ck set): text on the image, else what the picture shows, plus the headline.
+    const out = [], c = ck && HK.concepts[ck];
+    if (a && a.s) out.push(`<q>${esc(cut(a.s, 140))}</q>`);
+    if (a && a.o) out.push(`<span class="ost"><b>On screen:</b> ${esc(cut(a.o, 120))}</span>`);
+    if (c) {
+      if (!(a && a.o) && c.seen) out.push(`<span class="ost"><b>Picture:</b> ${esc(c.seen)}</span>`);
+      if (c.head) out.push(`<span class="ost"><b>Headline:</b> ${esc(cut(c.head, 90))}</span>`);
+      if (!(a && (a.o || a.s)) && !c.seen && c.body) out.push(`<span class="ost"><b>Text:</b> ${esc(cut(c.body, 110))}</span>`);
+    }
+    return out.join('') || '<span class="muted">Words not read yet. The daily run fills these in.</span>';
+  }
+  function hookCell(name) {
+    const a = HK.ads[name], k = a && a.k;
+    return `<div class="hk">${frame(name)}<div class="hkw"><small class="hkname">${esc(name)}</small>${hkWords(a, a && !a.v ? k : null)}</div></div>`;
+  }
+  const topOf = (key) => (HK.concepts[key] || {}).top;
+  function conceptThumb(key) { const n = topOf(key); return n && HK.ads[n] && HK.ads[n].t ? `<img class="cthumb" src="${esc(HK.ads[n].t)}" alt="" loading="lazy">` : ''; }
+  const refBtn = (key) => `<button type="button" class="cref" data-k="${esc(key)}">${esc(key)}</button>`;
+  function conceptCard(key) {
+    const n = topOf(key), a = n && HK.ads[n], c = C && C.find((x) => x.key === key);
+    const stat = c ? `${pill(c.verdict)} ${money(c.spend)} · <span class="${roasCls(c.roas)}">${rx(c.roas)}</span>` : '';
+    return `<div class="cc">${n ? frame(n) : '<div class="thumb hkimg">no frame</div>'}<div class="hkw"><div class="cc-h"><b>${esc(key)}</b> ${stat}</div>${n ? `<small class="hkname">${esc(n)}</small>` : ''}${hkWords(a, a && a.v ? null : key)}</div></div>`;
+  }
+  // Every "#123" in the written findings gets a chip, and each card gets a strip with the frame and words of the ads it names.
+  function linkRefs(nodes) {
+    nodes.forEach((card) => {
+      if (card.dataset.refs) return; card.dataset.refs = '1';
+      const keys = [];
+      const walk = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
+      const hits = [];
+      while (walk.nextNode()) { const t = walk.currentNode; if (/#\d{3}\b/.test(t.nodeValue) && !t.parentElement.closest('.cref,.conf,.nx-k')) hits.push(t); }
+      hits.forEach((t) => {
+        const frag = document.createDocumentFragment();
+        t.nodeValue.split(/(#\d{3}\b)/).forEach((part) => {
+          if (/^#\d{3}$/.test(part) && (HK.concepts[part] || (C && C.some((x) => x.key === part)))) {
+            const b = document.createElement('button'); b.type = 'button'; b.className = 'cref'; b.dataset.k = part; b.textContent = part;
+            frag.appendChild(b); if (!keys.includes(part)) keys.push(part);
+          } else frag.appendChild(document.createTextNode(part));
+        });
+        t.parentNode.replaceChild(frag, t);
+      });
+      if (keys.length && card.id !== 'lede') {
+        const strip = document.createElement('div'); strip.className = 'ccstrip';
+        strip.innerHTML = keys.slice(0, 6).map(conceptCard).join('');
+        const conf = card.querySelector('.conf'); card.insertBefore(strip, conf || null);
+      }
+    });
+    paintThumbs();
+  }
+  // Popover: hover, focus or tap a chip or dot to see that concept's opening frame and words.
+  const POP = document.createElement('div'); POP.className = 'hkpop'; POP.hidden = true; POP.setAttribute('role', 'tooltip'); document.body.appendChild(POP);
+  let popFor = null;
+  function showPop(el) {
+    const k = el.dataset.k; if (!k) return;
+    popFor = el; POP.innerHTML = conceptCard(k); POP.hidden = false; paintThumbs();
+    const r = el.getBoundingClientRect(), w = Math.min(340, window.innerWidth - 24);
+    POP.style.width = w + 'px';
+    POP.style.left = Math.max(12, Math.min(window.innerWidth - w - 12, r.left + window.scrollX)) + 'px';
+    POP.style.top = (r.bottom + window.scrollY + 6) + 'px';
+  }
+  const hidePop = () => { POP.hidden = true; popFor = null; };
+  const refSel = '.cref[data-k], .dot[data-k]';
+  document.addEventListener('mouseover', (e) => { const el = e.target.closest(refSel); if (el && el !== popFor) showPop(el); else if (!el && popFor && !e.target.closest('.hkpop')) hidePop(); });
+  document.addEventListener('focusin', (e) => { const el = e.target.closest(refSel); if (el) showPop(el); });
+  document.addEventListener('click', (e) => { const el = e.target.closest(refSel); if (el) { e.stopPropagation(); popFor === el && !POP.hidden ? hidePop() : showPop(el); } else if (!e.target.closest('.hkpop')) hidePop(); }, true);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hidePop(); });
 
   function paintThumbs() {
     document.querySelectorAll('.thumb[data-names]').forEach((el) => {
@@ -250,9 +327,9 @@
     rows.sort((a, b) => (b[HSORT] == null) - (a[HSORT] == null) || (b[HSORT] || 0) - (a[HSORT] || 0));
     const show = HALL ? rows : rows.slice(0, 25);
     const meter = (v, m) => `<span class="meter"><i style="width:${Math.min(100, 100 * (v || 0) / m)}%"></i></span>`;
-    const cols = [['key', 'Concept'], ['name', 'Hook / ad name'], ['spend', 'Spend'], ['hook_rate', 'Hook rate'], ['hold_rate', 'Hold rate'], ['tp_rate', 'ThruPlay rate'], ['cpm', 'CPM'], ['roas', 'ROAS'], ['pur', 'Sales']];
+    const cols = [['key', 'Concept'], ['name', 'Hook: opening frame and first words'], ['spend', 'Spend'], ['hook_rate', 'Hook rate'], ['hold_rate', 'Hold rate'], ['tp_rate', 'ThruPlay rate'], ['cpm', 'CPM'], ['roas', 'ROAS'], ['pur', 'Sales']];
     $('#hooktbl').innerHTML = `<thead><tr>${cols.map(([k, l]) => `<th data-k="${k}" class="${['key', 'name'].includes(k) ? '' : 'n'}"${k === HSORT ? ' aria-sort="descending"' : ''}>${l}</th>`).join('')}</tr></thead><tbody>` +
-      show.map((h) => `<tr><td class="k">${esc(h.key)}</td><td>${esc(h.name)}</td><td class="n">${money(h.spend)}</td><td class="n">${pc(h.hook_rate)}${meter(h.hook_rate, 0.7)}</td><td class="n">${pc(h.hold_rate)}${meter(h.hold_rate, 0.7)}</td><td class="n">${pc(h.tp_rate)}</td><td class="n">${h.cpm ? '$' + Math.round(h.cpm) : '–'}</td><td class="n ${roasCls(h.roas)}">${rx(h.roas)}</td><td class="n">${h.pur}</td></tr>`).join('') + '</tbody>';
+      show.map((h) => `<tr><td class="k">${refBtn(h.key)}</td><td class="hkcell">${hookCell(h.name)}</td><td class="n">${money(h.spend)}</td><td class="n">${pc(h.hook_rate)}${meter(h.hook_rate, 0.7)}</td><td class="n">${pc(h.hold_rate)}${meter(h.hold_rate, 0.7)}</td><td class="n">${pc(h.tp_rate)}</td><td class="n">${h.cpm ? '$' + Math.round(h.cpm) : '–'}</td><td class="n ${roasCls(h.roas)}">${rx(h.roas)}</td><td class="n">${h.pur}</td></tr>`).join('') + '</tbody>';
     $('#hookmore').hidden = HALL || rows.length <= 25; $('#hookmore').textContent = `Show all ${rows.length}`;
     document.querySelectorAll('#hooktbl th').forEach((th) => th.addEventListener('click', () => { if (['key', 'name'].includes(th.dataset.k)) return; HSORT = th.dataset.k; hookTable(); }));
   }
@@ -265,7 +342,8 @@
       const hs = c.hooks.filter((h) => h.spend >= 50), tot = hs.reduce((a, h) => a + h.spend, 0);
       const best = hs.filter((h) => h.spend >= 300).sort((a, b) => b.roas - a.roas)[0];
       return `<div class="ht"><div class="id">${esc(c.key)}<small>${money(c.spend)} · best: ${esc(best.name.length > 26 ? best.name.slice(0, 24) + "…" : best.name)} at ${rx(best.roas)}</small></div>
-        <div class="htbar">${hs.map((h) => `<span style="flex:${h.spend / tot};background:${col(h.roas)}" title="${esc(h.name)}: ${money(h.spend)} at ${rx(h.roas)} ROAS, ${h.pur} sales${isVid(h) ? ', hook ' + pc(h.hook_rate) + ', hold ' + pc(h.hold_rate) : ''}">${h.spend / tot > 0.12 ? esc(h.name) + ' ' + rx(h.roas) : ''}</span>`).join('')}</div></div>`;
+        <div class="htbar">${hs.map((h) => `<span style="flex:${h.spend / tot};background:${col(h.roas)}" title="${esc(h.name)}: ${money(h.spend)} at ${rx(h.roas)} ROAS, ${h.pur} sales${isVid(h) ? ', hook ' + pc(h.hook_rate) + ', hold ' + pc(h.hold_rate) : ''}">${h.spend / tot > 0.12 ? esc(h.name) + ' ' + rx(h.roas) : ''}</span>`).join('')}</div>
+        <div class="htcards">${hs.filter((h) => h.spend >= 300).map((h) => `<div class="htc"><div class="htc-h"><b>${esc(h.name)}</b> <span class="${roasCls(h.roas)}">${rx(h.roas)}</span> · ${money(h.spend)}</div>${hookCell(h.name)}</div>`).join('')}</div></div>`;
     }).join('') || '<p class="sub">No concept has two hooks with $300+ yet.</p>';
   }
 
@@ -329,7 +407,7 @@
     g.rows.forEach((r) => {
       const odds = r.p == null ? '' : ` · odds of chance ${r.p < 0.001 ? '<0.001' : r.p.toFixed(3)}`;
       h += `<div class="drow"><div class="nm"><b>${esc(r.label)}</b><small>${r.wins} of ${r.n} won${odds}</small></div>
-        <div class="dots">${r.keys.map((k) => { const c = CRI[k]; return `<i class="dot d-${c.verdict}" title="${esc(k)}: ${esc(c.seen)} · ${money(c.spend)} at ${rx(c.roas)} ROAS"></i>`; }).join('')}</div>
+        <div class="dots">${r.keys.map((k) => { const c = CRI[k]; return `<i class="dot d-${c.verdict}" data-k="${esc(k)}" tabindex="0" role="button" aria-label="${esc(k)}: ${esc(c.seen)}" title="${esc(k)}: ${esc(c.seen)} · ${money(c.spend)} at ${rx(c.roas)} ROAS"></i>`; }).join('')}</div>
         <div class="n hr">${Math.round(100 * r.wins / r.n)}%<i style="width:${Math.max(2, 100 * r.wins / r.n)}%"></i></div>
         <div class="n">${money(r.spend)}</div><div class="n roas ${roasCls(r.roas)}">${rx(r.roas)}</div></div>`;
     });
@@ -340,7 +418,7 @@
     const rows = CR.rows.filter((r) => (!fm || r.media === fm) && (!fw || (fw === 'win') === r.win) &&
       (!q || [r.key, r.seen, r.said, r.style_group, r.hook_group, r.style_label].join(' ').toLowerCase().includes(q)));
     $('#crtbl').innerHTML = `<thead><tr><th>Concept</th><th>Verdict</th><th>What's on screen</th><th>First words spoken</th><th class="n">Spend</th><th class="n">ROAS</th></tr></thead><tbody>` +
-      rows.slice(0, CRLIM).map((r) => `<tr><td class="k">${esc(r.key)}<br><small class="muted">${r.media === 'video' ? 'Video' + (r.dur ? ', ' + Math.round(r.dur) + 's' : '') : 'Image'}</small></td><td>${pill(r.verdict)}</td>
+      rows.slice(0, CRLIM).map((r) => `<tr><td class="k">${conceptThumb(r.key)}${refBtn(r.key)}<br><small class="muted">${r.media === 'video' ? 'Video' + (r.dur ? ', ' + Math.round(r.dur) + 's' : '') : 'Image'}</small></td><td>${pill(r.verdict)}</td>
         <td><span class="tag">${esc(r.style_label || r.style_group)}</span><span class="tag">${esc(r.hook_group)}</span>${r.pack ? '<span class="tag">Pack shown</span>' : ''}<br><small>${esc(r.seen)}</small></td>
         <td><small${r.said ? ` title="${esc(r.said)}"` : ''}>${r.first ? '“' + esc(r.first) + '”' : ''}</small></td>
         <td class="n">${money(r.spend)}</td><td class="n ${roasCls(r.roas)}">${rx(r.roas)}</td></tr>`).join('') + '</tbody>';
@@ -356,6 +434,7 @@
       <p><b>How long it worked.</b> A working week = $${r.work_min}+ spend at ${r.bar}+ ROAS. Still working = the latest week${D.last_week_partial ? ' (or the one before, since this week is partial)' : ''} is a working week. Stopped working = it kept spending $${r.work_min}+ a week after its last working week, below KPI. Spend pulled = it went quiet without a losing stretch. A concept can be "Did not win" on lifetime ROAS and still have had working weeks.</p>
       <p><b>Tags.</b> Avatar, angle and format come from hand tags, ClickUp, the Brief Queue and ad set name codes, in that order; keyword matches fill some gaps (marked as my read in each concept's details). On 29 Nov the remaining gaps were filled from each ad's primary text and headline, read in Ads Manager; those tags carry a letter in the table: H high (copy is unique and says one thing), M medium (points one way but shared or mixed), L low (the ad runs the shared default text, so the creative may say something else). Hook rate and hold rate come from the same daily pull (3-second views, ThruPlays, impressions). Static vs video uses Meta's own video flag when the format tag was only a guess. Taxonomy follows the avatar and angle docs in the project (1_Lumeo_Avatars_v4, 20_Lumeo_Angles_v3).</p>
       <p><b>What the ads show and say</b> (section 7). Every tested ad was downloaded from Ads Manager on 29 Nov 2026 (view only), frames from each video and every image were looked at by eye, and the videos were transcribed with faster-whisper (small.en). Tags live in <code>tools/ads/creative_tags.json</code>, transcripts in <code>tools/ads/creative_transcripts.json</code>, and <code>tools/ads/build_creative.py</code> joins them to the verdicts above into <code>creative.json</code>. It runs in the daily rebuild, so section 7's verdicts, spend and ROAS stay current. The tags themselves are a one-time read, so concepts launched after 29 Nov show up there only once someone downloads and tags them.</p>
-      <p><b>Thumbnails</b> come from the scorecards' ad previews and only show where Meta returned one.</p>`;
+      <p><b>Hooks as a picture and in words.</b> Every hook (one ad name: H1, H2, V1…) with $50+ in a tested concept gets its opening frame (1 second in) and its opening words: what is said in the first 3 seconds (faster-whisper on the first 8 seconds) and what is written on the frame (rapidocr, with the text printed on the pack left out). Statics also show what the picture shows and the headline they ran. <code>tools/ads/hook_media.py</code> keeps these in <code>hooks.json</code> and <code>thumbs/</code>. It runs in the daily rebuild and only works on hooks it has not seen, using the ad media links from the scorecards. The first 225 came from the ads downloaded on 29 Nov. Hover, focus or tap any #number in the text to see that concept's top hook.</p>
+      <p><b>Thumbnails</b> in the run strips come from the scorecards' ad previews where no frame is saved yet.</p>`;
   }
 })();
