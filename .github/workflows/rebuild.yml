@@ -1,7 +1,7 @@
 name: Rebuild ads data
 
 # Every day: download the scorecards' VFO daily data (refreshed each morning by Make), then rebuild
-# ads.json (all-accounts archive) and lab.json (VFO lab report) and commit them, which republishes the page.
+# ads.json (all-accounts archive), lab.json (VFO lab report) and creative.json (section 7) and commit them, which republishes the page.
 # Also runs when Make drops a new raw pull or the builders or tags change.
 on:
   schedule:
@@ -13,6 +13,9 @@ on:
       - 'tools/ads/build_lab.py'
       - 'tools/ads/daily_to_raw.py'
       - 'tools/ads/tags_manual.json'
+      - 'tools/ads/build_creative.py'
+      - 'tools/ads/creative_tags.json'
+      - 'tools/ads/creative_transcripts.json'
   workflow_dispatch:
 
 permissions:
@@ -31,13 +34,14 @@ jobs:
           curl -fsSL https://kalajar2000.github.io/lumeo-scorecards/daily.json -o /tmp/daily.json
           curl -fsSL https://kalajar2000.github.io/lumeo-scorecards/media.json -o tools/ads/raw/media.json || echo '{}' > tools/ads/raw/media.json
           python3 tools/ads/daily_to_raw.py /tmp/daily.json tools/ads/raw/media.json
-      - name: Build ads.json and lab.json
+      - name: Build ads.json, lab.json and creative.json
         run: |
           python3 tools/ads/build.py ads.json
           python3 tools/ads/build_lab.py lab.json
+          python3 tools/ads/build_creative.py creative.json
       - name: Commit if changed
         run: |
-          git add ads.json lab.json tools/ads/raw/vfo_daily.json
+          git add ads.json lab.json creative.json tools/ads/raw/vfo_daily.json
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
