@@ -1,7 +1,8 @@
 name: Rebuild ads data
 
 # Every day: download the scorecards' VFO daily data (refreshed each morning by Make), then rebuild
-# ads.json (all-accounts archive), lab.json (VFO lab report) and creative.json (section 7) and commit them, which republishes the page.
+# ads.json (all-accounts archive), lab.json (VFO lab report), creative.json (section 7) and hooks.json (each hook's opening frame
+# and first words, for any new hook) and commit them, which republishes the page.
 # Also runs when Make drops a new raw pull or the builders or tags change.
 on:
   schedule:
@@ -16,6 +17,7 @@ on:
       - 'tools/ads/build_creative.py'
       - 'tools/ads/creative_tags.json'
       - 'tools/ads/creative_transcripts.json'
+      - 'tools/ads/hook_media.py'
   workflow_dispatch:
 
 permissions:
@@ -39,9 +41,20 @@ jobs:
           python3 tools/ads/build.py ads.json
           python3 tools/ads/build_lab.py lab.json
           python3 tools/ads/build_creative.py creative.json
+      - name: Cache the speech model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-en
+      - name: Opening frame and first words for new hooks
+        continue-on-error: true
+        run: |
+          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          pip install -q faster-whisper rapidocr-onnxruntime
+          python3 tools/ads/hook_media.py 120
       - name: Commit if changed
         run: |
-          git add ads.json lab.json creative.json tools/ads/raw/vfo_daily.json
+          git add ads.json lab.json creative.json hooks.json thumbs tools/ads/hook_media.json tools/ads/raw/vfo_daily.json
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -159,3 +159,32 @@ small.muted,.muted{color:var(--muted)}
 #crtbl td small{font-size:12.5px;line-height:1.35}
 #crtbl td:nth-child(3){min-width:260px}
 #crtbl td:nth-child(4){min-width:220px;max-width:360px;white-space:normal}
+
+/* Hooks shown as a picture and in words */
+.hk,.cc{display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:start;text-align:left}
+.hkimg{width:72px;height:96px;object-fit:cover;border-radius:6px;background:var(--panel2);display:block;font-size:10px}
+div.hkimg{display:grid;place-items:center;text-align:center;padding:4px}
+.hkw{display:flex;flex-direction:column;gap:3px;min-width:0;font-size:13px;line-height:1.35}
+.hkw q{font-style:italic;color:var(--ink,inherit)}
+.hkw .ost{color:var(--muted);font-size:12px}
+.hkname{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+#hooktbl td.hkcell{min-width:260px;max-width:380px}
+.detail td.hkcell{min-width:240px}
+.htcards{display:flex;gap:10px;overflow-x:auto;padding:8px 0 2px;grid-column:2}
+.htc{flex:0 0 250px;background:var(--panel2);border-radius:8px;padding:8px}
+.htc-h{font-size:12px;margin-bottom:6px}
+.ccstrip{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:6px 0 10px}
+.cc{background:var(--panel2);border-radius:8px;padding:8px}
+.cc-h{font-size:12px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.cc-h b{font-family:var(--f-mono)}
+.cref{font:inherit;font-family:var(--f-mono);font-size:.92em;color:inherit;background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:0 4px;cursor:pointer;text-decoration:underline dotted}
+.cref:hover,.cref:focus-visible{border-color:var(--silver3)}
+.dot[data-k]{cursor:pointer}
+.cthumb{width:40px;height:52px;object-fit:cover;border-radius:4px;float:left;margin-right:8px}
+.hkpop{position:absolute;z-index:50;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.hkpop .cc{background:none;padding:0;grid-template-columns:120px 1fr}
+.hkpop .hkimg{width:120px;height:160px}
+@media (max-width:640px){.htcards{grid-column:1}.htc{flex-basis:220px}#hooktbl td.hkcell{min-width:220px}}
+.hk,.hk *,.cc,.cc *{white-space:normal;overflow-wrap:anywhere}
+#hooktbl td.hkcell{width:340px}
+.hkw b{font-family:var(--f-body);font-size:inherit;color:var(--ink)}
