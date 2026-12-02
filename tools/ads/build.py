@@ -8,6 +8,8 @@ Inputs (in tools/ads):
 Output: ads.json
 """
 import json, re, glob, collections, datetime, sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from credit_names import set_credit, _person
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 AUTO_ANCHOR = '2026-11-24'
@@ -140,11 +142,24 @@ def adset_tags(name):
     if m and AS_FORMAT.get(m.group(1)): t['format'] = AS_FORMAT[m.group(1)]
     m = re.search(r'/PE-([a-z0-9]+)', name or '')
     if m and AS_AVATAR.get(m.group(1)): t['avatar'] = AS_AVATAR[m.group(1)]
-    m = re.search(r'CS-([A-Za-z]+)', name or ''); 
-    if m: t['cs'] = m.group(1).title()
-    m = re.search(r'ED-([A-Za-z]+)', name or '')
-    if m: t['editor'] = m.group(1).title()
     return t
+
+_PK = None
+def load_picks():
+    """Saved CS / editor picks (scorecards picks.json, fetched by the workflow to raw/picks.json) and the ad -> credit key map."""
+    global _PK
+    if _PK is None:
+        root = os.path.dirname(os.path.dirname(HERE))
+        try: picks = json.load(open(os.path.join(HERE, 'raw', 'picks.json')))
+        except Exception: picks = {}
+        try: cmap = json.load(open(os.path.join(root, 'credit_map.json'))).get('map', {})
+        except Exception: cmap = {}
+        _PK = (picks, cmap)
+    return _PK
+
+def _real(v):
+    v = (v or '').strip()
+    return '' if v.lower() in ('', 'other', 'creator', 'none', '-') else v
 
 def load_adsets():
     out = {}
@@ -157,7 +172,7 @@ def enrich(c, manual, queue, cu):
     k = c['key']; tag = dict(angle=None, avatar=None, format=None, desc='', src=[], cs='', editor='', concept='')
     q = queue.get(k)
     if q:
-        tag['concept'] = q['concept']; tag['cs'] = q['cs']; tag['editor'] = q['editor']
+        tag['concept'] = q['concept']
         tag['src'].append('Brief Queue ' + q['tab'])
     t = cu.get(k)
     if t:
@@ -167,15 +182,34 @@ def enrich(c, manual, queue, cu):
                 if a: tag['angle'] = a; break
         if t.get('avatar'): tag['avatar'] = t['avatar']
         if t.get('format'): tag['format'] = t['format'].split(',')[0].strip()
-        tag['cs'] = tag['cs'] or (t.get('cs') or '').title(); tag['editor'] = tag['editor'] or (t.get('editor') or '')
+        tag['cs'] = (t.get('cs') or '').title(); tag['editor'] = (t.get('editor') or '')
         tag['src'].append('ClickUp')
     at = c.get('adset_tags') or {}
     if at:
         used = False
         for f in ('angle', 'format', 'avatar'):
             if at.get(f) and not tag[f]: tag[f] = at[f]; used = True
-        tag['cs'] = tag['cs'] or at.get('cs', ''); tag['editor'] = tag['editor'] or at.get('editor', '')
         if used: tag['src'].append('Ad set name')
+    # CS / editor (Santi, 2 Dec): ClickUp first, then a saved pick, then the CS- / ED- part of the ad set name,
+    # and the Brief Queue sheet only when none of those says.
+    picks, cmap = load_picks()
+    for n in c['names']:
+        pk = dict(picks.get(n) or {}); pk.update({f: v for f, v in (picks.get(cmap.get(n, n)) or {}).items() if _real(v)})
+        if not tag['cs'] and _real(pk.get('cs')): tag['cs'] = _real(pk['cs'])
+        if not tag['editor'] and _real(pk.get('ed')): tag['editor'] = _real(pk['ed'])
+    for aset, _ in (c.get('adsets') or collections.Counter()).most_common():
+        cs, ed = set_credit(aset)
+        if not cs and not ed: continue
+        if not tag['cs'] and cs: tag['cs'] = cs
+        if not tag['editor'] and ed and ed != 'none': tag['editor'] = ed
+        break
+    if q:
+        if not tag['cs']: tag['cs'] = q['cs']
+        if not tag['editor']: tag['editor'] = q['editor']
+    # one spelling per person (Daly, not dalydee / Daly Dee; techkidd; Richard, not Rich); NA = no editor
+    for f in ('cs', 'editor'):
+        v = _person(re.sub(r'\s+dee$', '', tag[f] or '', flags=re.I)) if tag[f] else ''
+        tag[f] = '' if v == 'none' else v
     names = [re.split(r'_Lumeo', n)[0] for n in c['names']]
     text = ' '.join([(q or {}).get('text', ''), ' '.join(names)])
     if not tag['angle']:

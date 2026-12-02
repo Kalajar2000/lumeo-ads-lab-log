@@ -8,7 +8,8 @@ const PICKS_API = 'https://api.github.com/repos/Kalajar2000/lumeo-scorecards/con
 const CS = [['Joel','Joel'],['Victor','Victor'],['Alex','Alex'],['Richard','Richard'],['Santi','Santi']];
 const ED = [['Hamid','Hamid'],['Daly','Daly'],['techkidd','TechKidd'],['Eren','Eren'],['Joe','Joe']];
 const KNOWN = Object.fromEntries([...CS, ...ED].map(([v]) => [v.toLowerCase(), v]));
-KNOWN['dalydee'] = 'Daly';
+KNOWN['dalydee'] = 'Daly'; KNOWN['none'] = 'none'; KNOWN['techkid'] = 'techkidd'; KNOWN['rich'] = 'Richard';
+const label = v => v === 'none' ? 'No editor' : v === 'techkidd' ? 'TechKidd' : v;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const money = v => v >= 1000 ? '$' + (v/1000).toFixed(v >= 10000 ? 0 : 1) + 'K' : '$' + Math.round(v);
@@ -27,14 +28,15 @@ async function loadPicks() {
 }
 PICKS = (await loadPicks()) || {};
 
-/* Credit shown for a row: ClickUp first (the scorecard uses it first too), then the saved pick for its key, then an old pick by ad name. */
+/* Credit shown for a row: ClickUp first, then a saved pick (its key, then an old pick by ad name), then what the ad set name says. Same order as the scorecard. */
 function credit(row) {
-  const k = PICKS[row.key] || {}, a = PICKS[row.ad] || {}, cu = row.cu || {};
+  const k = PICKS[row.key] || {}, a = PICKS[row.ad] || {}, cu = row.cu || {}, sn = row.sn || {};
   const out = {};
   for (const [f, cf] of [['cs','cs'], ['ed','ed']]) {
     if (norm(cu[cf])) out[f] = {v: norm(cu[cf]), from: 'clickup'};
     else if (norm(k[f])) out[f] = {v: norm(k[f]), from: 'pick'};
     else if (norm(a[f])) out[f] = {v: norm(a[f]), from: 'pick'};
+    else if (norm(sn[f])) out[f] = {v: norm(sn[f]), from: 'set'};
     else out[f] = {v: '', from: ''};
   }
   return out;
@@ -73,15 +75,17 @@ function picker(row, f, c) {
   const cur = c[f];
   if (cur.from === 'clickup') {
     const url = row.cu && row.cu.url;
-    return `<span class="cu">${esc(cur.v)} <a href="${esc(url)}" target="_blank" rel="noopener" title="Credit comes from the ClickUp task. Change it there.">ClickUp</a></span>`;
+    return `<span class="cu">${esc(label(cur.v))} <a href="${esc(url)}" target="_blank" rel="noopener" title="Credit comes from the ClickUp task. Change it there.">ClickUp</a></span>`;
   }
   const list = f === 'cs' ? [CS, ED] : [ED, CS], labels = f === 'cs' ? ['Creative strategists', 'Editors'] : ['Editors', 'Creative strategists'];
-  const known = [...CS, ...ED].some(([v]) => v === cur.v);
-  let h = `<select data-key="${esc(row.key)}" data-f="${f}" aria-label="${f === 'cs' ? 'CS' : 'Editor'} for ${esc(row.ad)}" class="${cur.v ? '' : 'empty'}">`;
+  const known = [...CS, ...ED].some(([v]) => v === cur.v) || cur.v === 'none';
+  let h = `<select data-key="${esc(row.key)}" data-f="${f}" aria-label="${f === 'cs' ? 'CS' : 'Editor'} for ${esc(row.ad)}" class="${cur.v ? '' : 'empty'}" title="${cur.from === 'set' ? 'From the ad set name. Pick to change it.' : ''}">`;
   h += `<option value="">Pick…</option>`;
   list.forEach((grp, i) => { h += `<optgroup label="${labels[i]}">` + grp.map(([v, l]) => `<option value="${esc(v)}"${v === cur.v ? ' selected' : ''}>${esc(l)}</option>`).join('') + `</optgroup>`; });
+  if (f === 'ed') h += `<option value="none"${cur.v === 'none' ? ' selected' : ''}>No editor (static)</option>`;
   if (cur.v && !known) h += `<option value="${esc(cur.v)}" selected>${esc(cur.v)}</option>`;
   h += `<option value="__other">Other (type a name)</option></select>`;
+  if (cur.from === 'set') h += `<div class="from">from ad set name</div>`;
   return h;
 }
 function rowHtml(r) {
@@ -133,7 +137,7 @@ function save(key, f, value) {
   const row = ROWS.find(r => r.key === key);
   const c = row ? credit(row) : {cs:{v:''}, ed:{v:''}};
   // keep the other field: from this key's pick, or an old pick by ad name
-  const cur = {cs: c.cs.from === 'pick' ? c.cs.v : '', ed: c.ed.from === 'pick' ? c.ed.v : ''};
+  const cur = {cs: ['pick', 'set'].includes(c.cs.from) ? c.cs.v : '', ed: ['pick', 'set'].includes(c.ed.from) ? c.ed.v : ''};
   cur[f] = value;
   PICKS[key] = {}; if (cur.cs) PICKS[key].cs = cur.cs; if (cur.ed) PICKS[key].ed = cur.ed;
   RECENT[key] = {time: Date.now(), pick: PICKS[key]};

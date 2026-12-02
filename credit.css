@@ -45,3 +45,4 @@ td select.empty{border-color:var(--gold3);color:var(--gold1)}
 .how summary{cursor:pointer;color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(30px);opacity:0;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 16px;transition:.2s;max-width:calc(100% - 32px);pointer-events:none}
 .toast.on{opacity:1;transform:translateX(-50%)}
+.from{font-size:11px;color:var(--muted);margin-top:2px}
