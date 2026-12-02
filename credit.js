@@ -29,6 +29,7 @@ async function loadPicks() {
   catch (e) { try { return await (await fetch('/lumeo-scorecards/picks.json?t=' + Date.now())).json(); } catch (e2) { return null; } }
 }
 PICKS = (await loadPicks()) || {};
+let SERVER = PICKS;   // picks.json as the server last returned it; saves are worked out from this, not from the optimistic copy
 
 /* Credit shown for a row: ClickUp first, then a saved pick (its key, then an old pick by ad name), then what the ad set name says. Same order as the scorecard. */
 function credit(row) {
@@ -156,7 +157,8 @@ function save(kind, key, f, value, what) {
   render();
   toast(`Saving ${what}…`);
   queue = queue.then(async () => {
-    const res = kind === 'v' ? await PS.setVerdict(prev, key, value) : await PS.setField(prev, key, f, value);
+    const res = kind === 'v' ? await PS.setVerdict(SERVER, key, value) : await PS.setField(SERVER, key, f, value);
+    if (res.picks) SERVER = res.picks;
     lastSave = Date.now();
     if (res.ok) {
       if (res.picks) PICKS = res.picks; else PICKS = PS.local(PICKS, kind, key, f, value);
@@ -164,7 +166,7 @@ function save(kind, key, f, value, what) {
       toast(`Saved for everyone: ${what} · ${kind === 'v' ? (value || 'back to auto') : (f === 'cs' ? 'CS ' : 'Editor ') + (value ? label(value) : '–')}`);
       return;
     }
-    PICKS = res.picks || prev; render();
+    PICKS = SERVER; render();
     toast(`NOT saved: ${what}. ${res.error} Try again in a minute.`, 9000);
   });
 }
@@ -253,10 +255,11 @@ $('#bApply').addEventListener('click', async () => {
     const before = PICKS;
     PICKS = j.kind === 'v' ? PS.local(PICKS, 'v', j.key, null, j.value) : PS.local(PICKS, 'c', j.key, j.vals);
     render();
-    const res = j.kind === 'v' ? await PS.setVerdict(before, j.key, j.value) : await PS.setCredit(before, j.key, j.vals);
+    const res = j.kind === 'v' ? await PS.setVerdict(SERVER, j.key, j.value) : await PS.setCredit(SERVER, j.key, j.vals);
+    if (res.picks) SERVER = res.picks;
     lastSave = Date.now();
     if (res.ok) { if (res.picks) PICKS = res.picks; }
-    else { PICKS = res.picks || before; failed.push(j.key.replace(/^set:/, '')); }
+    else { PICKS = SERVER; failed.push(j.key.replace(/^set:/, '')); }
     done++; render();
   }
   busy = false;
@@ -272,7 +275,7 @@ setInterval(async () => {
   if (document.hidden || document.activeElement && document.activeElement.matches('td select, td input')) return;
   if (Date.now() - lastSave < 90000) return;   // GitHub can lag a few seconds behind my own save
   const p = await loadPicks(); if (!p || Date.now() - lastSave < 90000) return;
-  PICKS = p; render();
+  PICKS = SERVER = p; render();
 }, 120000);
 
 render();
