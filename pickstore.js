@@ -73,20 +73,53 @@
     }
     return {ok: false, error: last};
   }
+  /* Many picks in one webhook call: ad = "~batch~" + JSON [[ad, cs, ed], ...]. Make applies all or none and commits once,
+     so a bulk save costs one run instead of one per pick. Kept under ~3,000 characters per call. */
+  async function callBatch(steps) {
+    const wait = lastEnd + 2500 - Date.now(); if (wait > 0) await sleep(wait);
+    try {
+      let last = 'The save service did not answer.';
+      for (let i = 0; i < 5; i++) {
+        if (i) await sleep(1200 * 2 ** (i - 1) + Math.random() * 800);
+        try {
+          const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 25000);
+          const r = await fetch(HOOK + '?' + new URLSearchParams({ad: '~batch~' + JSON.stringify(steps), cs: '', ed: ''}), {signal: ctl.signal, cache: 'no-store'});
+          clearTimeout(tm);
+          const j = await r.json().catch(() => null);
+          if (j && j.ok === false && /^bad /.test(j.error || '')) return {ok: false, error: 'The save service refused it (' + j.error + ').'};
+          if (r.ok && j && j.ok && j.picks) {
+            const fine = steps.every(([ad, cs, ed]) => { const got = j.picks[ad]; return (!cs && !ed) ? !got : got && (got.cs || '') === cs && (got.ed || '') === ed; });
+            if (fine) return {ok: true, picks: j.picks};
+            last = 'The save did not stick.';
+          } else last = j && j.error ? 'Error: ' + j.error : 'The save service did not answer (' + r.status + ').';
+        } catch (e) { /* timeout or network: retry */ }
+      }
+      return {ok: false, error: last};
+    } finally { lastEnd = Date.now(); }
+  }
   async function run(steps) {
-    let picks = null;
-    for (let i = 0; i < steps.length; i++) {
-      const [ad, cs, ed] = steps[i];
-      const r = await call(ad, cs, ed);
-      if (!r.ok) return {ok: false, error: r.error, picks};
+    const last = new Map(); for (const st of steps) { last.delete(st[0]); last.set(st[0], st); }   // same key twice: the later one wins
+    steps = [...last.values()];
+    if (steps.length === 1) { const [ad, cs, ed] = steps[0]; return call(ad, cs, ed); }
+    let picks = null, chunk = [], size = 0;
+    const flush = async () => {
+      if (!chunk.length) return {ok: true};
+      const r = await callBatch(chunk); chunk = []; size = 0;
       if (r.picks) picks = r.picks;
+      return r;
+    };
+    for (const st of steps) {
+      const len = encodeURIComponent(JSON.stringify(st)).length + 3;
+      if (chunk.length && size + len > 3000) { const r = await flush(); if (!r.ok) return {ok: false, error: r.error, picks}; }
+      chunk.push(st); size += len;
     }
+    const r = await flush(); if (!r.ok) return {ok: false, error: r.error, picks};
     return {ok: true, picks};
   }
 
   /* Save CS and/or editor for a credit key in as few calls as possible. vals = {cs?, ed?}: a team name, any typed name,
      "none" (no editor) or '' (clear). A field left out is not touched. Two team names go in one call. */
-  function setCredit(picks, key, vals) {
+  function planCredit(picks, key, vals) {
     const n = (picks || {})[key] || {}, o = ov(picks), steps = [];
     const nat = {cs: NATIVE.cs.includes(n.cs) ? n.cs : '', ed: NATIVE.ed.includes(n.ed) ? n.ed : ''};
     const want = Object.assign({}, nat), keepOv = {};
@@ -98,19 +131,22 @@
     }
     if (want.cs !== (n.cs || '') || want.ed !== (n.ed || '')) steps.push([key, want.cs, want.ed]);
     for (const f of ['cs', 'ed']) if (f in vals) for (const k of o.keys[f][key] || []) if (k !== keepOv[f]) steps.push([k, '', '']);
-    if (!steps.length) return Promise.resolve({ok: true, picks: null});
-    return run(steps);
+    return steps;
   }
+  const go = steps => steps.length ? run(steps) : Promise.resolve({ok: true, picks: null});
+  const setCredit = (picks, key, vals) => go(planCredit(picks, key, vals));
   const setField = (picks, key, f, value) => setCredit(picks, key, {[f]: value});
   /* Save the verdict for an ad by hand. '' = back to the computed verdict. */
-  function setVerdict(picks, ad, value) {
+  function planVerdict(picks, ad, value) {
     value = VERDICTS.includes(value) ? value : '';
     const steps = [];
     if (value && !(picks || {})[`~v~${ad}~${value}`]) steps.push([`~v~${ad}~${value}`, MARK, '']);
     for (const k of ov(picks).keys.v[ad] || []) if (k !== `~v~${ad}~${value}`) steps.push([k, '', '']);
-    if (!steps.length) return Promise.resolve({ok: true, picks: null});
-    return run(steps);
+    return steps;
   }
+  const setVerdict = (picks, ad, value) => go(planVerdict(picks, ad, value));
+  /* Bulk: many credit / verdict changes saved together (one webhook call per ~3,000 characters). */
+  const saveSteps = go;
   /* Apply a save to a local copy right away, so the page shows it before the server answers.
      kind 'v': key = ad name, value = verdict. kind 'f': key = credit key, f = 'cs'/'ed', value. kind 'c': vals = {cs?, ed?}. */
   function local(picks, kind, key, f, value) {
@@ -133,5 +169,5 @@
     return p;
   }
 
-  g.PickStore = {NATIVE, VERDICTS, parse, get, verdict, setField, setCredit, setVerdict, local};
+  g.PickStore = {NATIVE, VERDICTS, parse, get, verdict, setField, setCredit, setVerdict, planCredit, planVerdict, saveSteps, local};
 })(window);

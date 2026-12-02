@@ -246,25 +246,25 @@ $('#bApply').addEventListener('click', async () => {
   }
   if (!jobs.length) { toast(locked ? 'Nothing to change (ClickUp credit is locked).' : 'Nothing to change: those ads already have that.'); return; }
   busy = true; renderBulk();
-  let done = 0, failed = [];
-  const t0 = Date.now();
-  lastSave = Date.now();
+  // every change is worked out from the server copy and sent together: one Make run per ~3,000 characters, not one per ad
+  const steps = [];
   for (const j of jobs) {
-    const left = jobs.length - done, eta = Math.ceil(left * 3 / 60);
-    $('#bProg').textContent = `Saving ${done + 1} of ${jobs.length}…` + (left > 10 ? ` about ${eta} min left, keep this tab open` : '');
-    const before = PICKS;
+    steps.push(...(j.kind === 'v' ? PS.planVerdict(SERVER, j.key, j.value) : PS.planCredit(SERVER, j.key, j.vals)));
     PICKS = j.kind === 'v' ? PS.local(PICKS, 'v', j.key, null, j.value) : PS.local(PICKS, 'c', j.key, j.vals);
-    render();
-    const res = j.kind === 'v' ? await PS.setVerdict(SERVER, j.key, j.value) : await PS.setCredit(SERVER, j.key, j.vals);
-    if (res.picks) SERVER = res.picks;
-    lastSave = Date.now();
-    if (res.ok) { if (res.picks) PICKS = res.picks; }
-    else { PICKS = SERVER; failed.push(j.key.replace(/^set:/, '')); }
-    done++; render();
   }
+  render();
+  $('#bProg').textContent = `Saving ${jobs.length} change${jobs.length === 1 ? '' : 's'}…`;
+  lastSave = Date.now();
+  const res = await PS.saveSteps(steps);
+  if (res.picks) SERVER = res.picks;
+  lastSave = Date.now();
+  const failed = res.ok ? [] : jobs.map(j => j.key.replace(/^set:/, ''));
+  PICKS = res.ok ? (res.picks || PICKS) : SERVER;
   busy = false;
   const ok = jobs.length - failed.length;
-  $('#bProg').textContent = `${ok} of ${jobs.length} saved for everyone` + (locked ? ` · ${locked} ClickUp fields left alone` : '') + (failed.length ? ` · NOT saved: ${failed.slice(0, 5).join(', ')}${failed.length > 5 ? '…' : ''}. Press Apply again to retry.` : '');
+  $('#bProg').textContent = res.ok
+    ? `${ok} of ${jobs.length} saved for everyone` + (locked ? ` · ${locked} ClickUp fields left alone` : '')
+    : `NOT saved (${res.error}) Press Apply again to retry.` + (locked ? ` · ${locked} ClickUp fields left alone` : '');
   if (!failed.length) SEL.clear();
   render();
   toast(failed.length ? `NOT saved: ${failed.length} of ${jobs.length}. Press Apply again to retry.` : `Saved for everyone: ${ok} change${ok === 1 ? '' : 's'}.`, failed.length ? 9000 : 3500);
