@@ -5,7 +5,9 @@
 (async () => {
 const PICK_HOOK = 'https://hook.us2.make.com/0gz3b5w3gedfdh2ubx3ijd1v16r70j2m';
 const PICKS_API = 'https://api.github.com/repos/Kalajar2000/lumeo-scorecards/contents/picks.json?ref=main';
-const CS = [['Joel','Joel'],['Victor','Victor'],['Alex','Alex'],['Richard','Richard'],['Santi','Santi']];
+/* The save webhook only accepts these names (CS for CS, editors for editor), so the dropdowns offer only them.
+   Other names (Santi, Joel as editor, ED-NA) can still show up from ClickUp or the ad set name, read only. */
+const CS = [['Joel','Joel'],['Victor','Victor'],['Alex','Alex'],['Richard','Richard']];
 const ED = [['Hamid','Hamid'],['Daly','Daly'],['techkidd','TechKidd'],['Eren','Eren'],['Joe','Joe']];
 const KNOWN = Object.fromEntries([...CS, ...ED].map(([v]) => [v.toLowerCase(), v]));
 KNOWN['dalydee'] = 'Daly'; KNOWN['none'] = 'none'; KNOWN['techkid'] = 'techkidd'; KNOWN['rich'] = 'Richard';
@@ -16,7 +18,7 @@ const money = v => v >= 1000 ? '$' + (v/1000).toFixed(v >= 10000 ? 0 : 1) + 'K' 
 const real = v => v && !/^(other|creator|-|–)$/i.test(String(v).trim()) ? String(v).trim() : '';
 const norm = v => { v = real(v); return v ? (KNOWN[v.toLowerCase()] || v) : ''; };
 const fmtD = d => d ? new Date(d + 'T00:00:00Z').toLocaleDateString(undefined, {month:'short', day:'numeric', timeZone:'UTC'}) : '';
-const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 2600); };
+const toast = (m, ms) => { const t = $('#toast'); t.textContent = m; t.classList.toggle('bad', /^NOT saved/.test(m)); t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), ms || 2600); };
 
 let C, PICKS = {};
 try { C = await (await fetch('credit.json?t=' + Date.now())).json(); }
@@ -77,14 +79,14 @@ function picker(row, f, c) {
     const url = row.cu && row.cu.url;
     return `<span class="cu">${esc(label(cur.v))} <a href="${esc(url)}" target="_blank" rel="noopener" title="Credit comes from the ClickUp task. Change it there.">ClickUp</a></span>`;
   }
-  const list = f === 'cs' ? [CS, ED] : [ED, CS], labels = f === 'cs' ? ['Creative strategists', 'Editors'] : ['Editors', 'Creative strategists'];
+  const list = f === 'cs' ? [CS] : [ED], labels = f === 'cs' ? ['Creative strategists'] : ['Editors'];
   const known = [...CS, ...ED].some(([v]) => v === cur.v) || cur.v === 'none';
   let h = `<select data-key="${esc(row.key)}" data-f="${f}" aria-label="${f === 'cs' ? 'CS' : 'Editor'} for ${esc(row.ad)}" class="${cur.v ? '' : 'empty'}" title="${cur.from === 'set' ? 'From the ad set name. Pick to change it.' : ''}">`;
   h += `<option value="">Pick…</option>`;
   list.forEach((grp, i) => { h += `<optgroup label="${labels[i]}">` + grp.map(([v, l]) => `<option value="${esc(v)}"${v === cur.v ? ' selected' : ''}>${esc(l)}</option>`).join('') + `</optgroup>`; });
-  if (f === 'ed') h += `<option value="none"${cur.v === 'none' ? ' selected' : ''}>No editor (static)</option>`;
-  if (cur.v && !known) h += `<option value="${esc(cur.v)}" selected>${esc(cur.v)}</option>`;
-  h += `<option value="__other">Other (type a name)</option></select>`;
+  if (cur.v && !known) h += `<option value="${esc(cur.v)}" selected disabled>${esc(label(cur.v))}</option>`;
+  if (cur.v === 'none') h += `<option value="none" selected disabled>No editor</option>`;
+  h += `</select>`;
   if (cur.from === 'set') h += `<div class="from">from ad set name</div>`;
   return h;
 }
@@ -144,30 +146,48 @@ function save(key, f, value) {
   render();
   const label = key.replace(/^set:/, '');
   toast(`Saving ${label}…`);
+  // only names the webhook accepts go out; a name it would refuse (from the ad set name) is left off, and still shows from the ad set
+  const ok = (f2, v) => (f2 === 'cs' ? CS : ED).some(([x]) => x === v);
+  const send = {cs: ok('cs', cur.cs) ? cur.cs : '', ed: ok('ed', cur.ed) ? cur.ed : ''};
   queue = queue.then(async () => {
-    try {
-      const r = await fetch(PICK_HOOK + '?' + new URLSearchParams({ad: key, cs: cur.cs || '', ed: cur.ed || ''}));
-      const j = await r.json().catch(() => ({ok: r.ok}));
-      if (!r.ok || j.ok === false) throw new Error(j.error || r.status);
-      toast(`Saved for everyone: ${label} · CS ${cur.cs || '–'} · Editor ${cur.ed || '–'}`);
-    } catch (err) {
-      PICKS[key] = prev; delete RECENT[key]; render();
-      toast(`Could not save ${label}. Try again.`);
-    }
+    const res = await sendPick(key, send);
+    if (res === true) { toast(`Saved for everyone: ${label} · CS ${send.cs || '–'} · Editor ${label2(send.ed)}`); return; }
+    PICKS[key] = prev; delete RECENT[key]; render();
+    toast(`NOT saved: ${label}. ${res}`, 9000);
   });
+}
+const label2 = v => v ? label(v) : '–';
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+/* Send one pick. The webhook answers {ok, error, picks}. Retries (up to 5 tries, backing off) when the call fails, times out
+   or two saves hit GitHub at the same moment; checks the returned picks.json really holds the new value. A refused name is not retried. */
+async function sendPick(key, send) {
+  let last = 'Check your connection and try again.';
+  for (let i = 0; i < 5; i++) {
+    if (i) await sleep(1200 * 2 ** (i - 1) + Math.random() * 800);
+    try {
+      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 25000);
+      const r = await fetch(PICK_HOOK + '?' + new URLSearchParams({ad: key, cs: send.cs, ed: send.ed}), {signal: ctl.signal, cache: 'no-store'});
+      clearTimeout(tm);
+      const j = await r.json().catch(() => null);
+      if (j && j.ok === false && /^bad /.test(j.error || '')) return 'That name is not on the team list.';
+      if (r.ok && j && j.ok) {
+        const got = (j.picks || {})[key] || {};
+        if ((got.cs || '') === send.cs && (got.ed || '') === send.ed) { if (j.picks) mergeFromServer(j.picks); return true; }
+        if (!j.picks) return true;
+        last = 'The save did not stick.';
+      } else last = (j && j.error) ? 'Error: ' + j.error : 'The save service did not answer (' + r.status + ').';
+    } catch (e) { last = 'The save service did not answer.'; }
+  }
+  return last + ' Try again in a minute.';
+}
+/* The webhook returns the whole picks.json after a save: use it to pick up everyone else's latest changes too. */
+function mergeFromServer(p) {
+  for (const [k, x] of Object.entries(RECENT)) { if (Date.now() - x.time < 300000 && !(k in p)) p[k] = x.pick; }
+  PICKS = p; render();
 }
 $('#t tbody').addEventListener('change', e => {
   const el = e.target;
   if (el.matches('select[data-key]')) {
-    if (el.value === '__other') {
-      const inp = document.createElement('input');
-      inp.type = 'text'; inp.placeholder = 'Type a name, press Enter'; inp.dataset.key = el.dataset.key; inp.dataset.f = el.dataset.f;
-      el.replaceWith(inp); inp.focus();
-      const done = () => { if (inp._done) return; inp._done = true; const v = inp.value.trim(); if (v) save(inp.dataset.key, inp.dataset.f, norm(v)); else render(); };
-      inp.addEventListener('keydown', ev => { if (ev.key === 'Enter') done(); if (ev.key === 'Escape') { inp._done = true; render(); } });
-      inp.addEventListener('blur', done);
-      return;
-    }
     save(el.dataset.key, el.dataset.f, el.value);
   }
 });

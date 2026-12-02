@@ -31,7 +31,7 @@
     <label>Status <select id="fOn"><option value="">All</option><option value="on">On</option><option value="off">Off</option></select></label>
     <label>Credit <select id="fCred"><option value="">All</option><option value="missing">Missing CS or editor</option><option value="done">Fully credited</option></select></label>
     <label>Verdict <select id="fVer"><option value="">All</option><option>Breakthrough</option><option>Spend Winner</option><option>KPI Winner</option><option>Loser</option><option>Too early</option></select></label>
-    <label>Spend <select id="fMin"><option value="0">All</option><option value="100" selected>$100+</option><option value="1000">$1K+</option><option value="5000">$5K+</option></select></label>
+    <label>Spend <select id="fMin"><option value="0">All</option><option value="100">$100+</option><option value="1000">$1K+</option><option value="5000">$5K+</option></select></label>
   </section>
 
   <p class="count" id="count"></p>
@@ -58,6 +58,7 @@
     <ul>
       <li>Ads, spend and ROAS come from the VFO account, refreshed every morning. Only VFO, the live account.</li>
       <li>On/off is the ad's status in Meta right now.</li>
+      <li>If a save fails you get a red message and the pick goes back to what it was, so what you see is what is saved.</li>
       <li>Credit is saved by ad set. Ads that only ran in mixed ad sets (scaling or zombie sets with many concepts) are credited one by one.</li>
       <li>Where the credit comes from, in order: the ClickUp task for that DCT, then a pick saved here, then the CS- and ED- part of the ad set name. ClickUp credit is locked here; change it in ClickUp. Credit from the ad set name says so under the dropdown, and you can still change it.</li>
       <li>Verdicts use the team rules: share of the whole VFO account's weekly spend and the 1.1 ROAS KPI. Breakthrough = 10%+ of spend at 1.1+ ROAS while the account grew 10%+. Spend Winner = 10%+ of spend. KPI Winner = under 10% but 1.1+ ROAS with 3+ purchases. Loser = neither. Too early = under $100 spent.</li>
