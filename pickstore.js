@@ -2,18 +2,21 @@
    Same file in both repos: keep them identical.
 
    Store = lumeo-scorecards picks.json, written by the Make webhook "Lumeo: Scorecard save CS/Editor pick", which commits it.
-   That webhook only accepts team names in its cs / ed fields (CS: Joel Victor Alex Richard Other; editor: Hamid Daly techkidd
+   That webhook only accepts team names in its cs / ed fields (CS: Joel Victor Alex Richard; editor: Hamid Daly techkidd
    Eren Joe), but it takes any text in the key. So anything else is written into the key and saves just the same:
 
      "<key>": {cs, ed}                     a normal pick (key = "set:<ad set name>" or the ad name)
-     "~cs~<key>~<any name>": {cs:"Other"}  CS for that key, any text (beats the normal pick)
-     "~ed~<key>~<any name>": {cs:"Other"}  editor for that key, any text; "none" = no editor
-     "~v~<ad name>~<verdict>": {cs:"Other"} verdict set by hand for that ad (beats the computed one everywhere)
+     "~cs~<key>~<any name>": {cs:"Joel"}   CS for that key, any text (beats the normal pick)
+     "~ed~<key>~<any name>": {cs:"Joel"}   editor for that key, any text; "none" = no editor
+     "~v~<ad name>~<verdict>": {cs:"Joel"} verdict set by hand for that ad (beats the computed one everywhere)
+
+   The {cs:"Joel"} on those keys is only a placeholder (the webhook needs one accepted name to write a key). Nothing reads it.
 
    A save of both fields empty deletes a key, which is how an old value is cleared. */
 (function (g) {
   const HOOK = 'https://hook.us2.make.com/0gz3b5w3gedfdh2ubx3ijd1v16r70j2m';
   const NATIVE = {cs: ['Joel', 'Victor', 'Alex', 'Richard'], ed: ['Hamid', 'Daly', 'techkidd', 'Eren', 'Joe']};
+  const MARK = 'Joel';   // placeholder value for the ~ keys, see above
   const VERDICTS = ['Breakthrough', 'Spend Winner', 'KPI Winner', 'Loser', 'Too early'];
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const clean = v => String(v ?? '').replace(/~/g, '-').replace(/\s+/g, ' ').trim();
@@ -78,12 +81,12 @@
   function setField(picks, key, f, value) {
     value = clean(value);
     const other = f === 'cs' ? 'ed' : 'cs', n = (picks || {})[key] || {}, o = ov(picks);
-    const keep = v => (NATIVE[other].includes(v) || (other === 'cs' && v === 'Other')) ? v : '';
+    const keep = v => NATIVE[other].includes(v) ? v : '';
     const pair = (fv) => f === 'cs' ? [key, fv, keep(n.ed || '')] : [key, keep(n.cs || ''), fv];
     const steps = [];
     if (value && NATIVE[f].includes(value)) steps.push(pair(value));
     else {
-      if (value) steps.push([`~${f}~${key}~${value}`, 'Other', '']);
+      if (value) steps.push([`~${f}~${key}~${value}`, MARK, '']);
       if (n[f]) steps.push(pair(''));
     }
     for (const k of o.keys[f][key] || []) if (k !== `~${f}~${key}~${value}`) steps.push([k, '', '']);
@@ -94,7 +97,7 @@
   function setVerdict(picks, ad, value) {
     value = VERDICTS.includes(value) ? value : '';
     const steps = [];
-    if (value) steps.push([`~v~${ad}~${value}`, 'Other', '']);
+    if (value) steps.push([`~v~${ad}~${value}`, MARK, '']);
     for (const k of ov(picks).keys.v[ad] || []) if (k !== `~v~${ad}~${value}`) steps.push([k, '', '']);
     if (!steps.length) return Promise.resolve({ok: true, picks: null});
     return run(steps);
@@ -104,14 +107,14 @@
     const p = Object.assign({}, picks);
     if (kind === 'v') {
       for (const k of ov(picks).keys.v[key] || []) delete p[k];
-      if (value) p[`~v~${key}~${value}`] = {cs: 'Other'};
+      if (value) p[`~v~${key}~${value}`] = {cs: MARK};
       return p;
     }
     value = clean(value);
     for (const k of ov(picks).keys[f][key] || []) delete p[k];
     const n = Object.assign({}, p[key] || {});
     if (value && NATIVE[f].includes(value)) n[f] = value;
-    else { delete n[f]; if (value) p[`~${f}~${key}~${value}`] = {cs: 'Other'}; }
+    else { delete n[f]; if (value) p[`~${f}~${key}~${value}`] = {cs: MARK}; }
     if (n.cs || n.ed) p[key] = n; else delete p[key];
     return p;
   }
