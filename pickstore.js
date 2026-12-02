@@ -46,7 +46,13 @@
   const verdict = (picks, ad) => ov(picks).v[ad] || '';
 
   /* One webhook call with retries (two saves at once can collide on GitHub). Checks the returned picks.json. */
+  let lastEnd = 0;   // GitHub needs a moment after a commit before the next one reads the new file version, otherwise
+                     // back-to-back saves collide in Make (409 "does not match"). Every call waits until 2.5s after the last one.
   async function call(ad, cs, ed) {
+    const wait = lastEnd + 2500 - Date.now(); if (wait > 0) await sleep(wait);
+    try { return await call1(ad, cs, ed); } finally { lastEnd = Date.now(); }
+  }
+  async function call1(ad, cs, ed) {
     let last = 'The save service did not answer.';
     for (let i = 0; i < 5; i++) {
       if (i) await sleep(1200 * 2 ** (i - 1) + Math.random() * 800);
@@ -70,9 +76,6 @@
   async function run(steps) {
     let picks = null;
     for (let i = 0; i < steps.length; i++) {
-      // GitHub needs a moment after a commit before the next one reads the new file version; back-to-back saves
-      // otherwise collide in Make (409 "does not match"). Make retries are not possible from here, so space them out.
-      if (i) await sleep(2500);
       const [ad, cs, ed] = steps[i];
       const r = await call(ad, cs, ed);
       if (!r.ok) return {ok: false, error: r.error, picks};
@@ -81,32 +84,35 @@
     return {ok: true, picks};
   }
 
-  /* Save one field (cs or ed) for a credit key. value: a team name, any typed name, "none" (no editor) or '' (clear). */
-  function setField(picks, key, f, value) {
-    value = clean(value);
-    const other = f === 'cs' ? 'ed' : 'cs', n = (picks || {})[key] || {}, o = ov(picks);
-    const keep = v => NATIVE[other].includes(v) ? v : '';
-    const pair = (fv) => f === 'cs' ? [key, fv, keep(n.ed || '')] : [key, keep(n.cs || ''), fv];
-    const steps = [];
-    if (value && NATIVE[f].includes(value)) steps.push(pair(value));
-    else {
-      if (value) steps.push([`~${f}~${key}~${value}`, MARK, '']);
-      if (n[f]) steps.push(pair(''));
+  /* Save CS and/or editor for a credit key in as few calls as possible. vals = {cs?, ed?}: a team name, any typed name,
+     "none" (no editor) or '' (clear). A field left out is not touched. Two team names go in one call. */
+  function setCredit(picks, key, vals) {
+    const n = (picks || {})[key] || {}, o = ov(picks), steps = [];
+    const nat = {cs: NATIVE.cs.includes(n.cs) ? n.cs : '', ed: NATIVE.ed.includes(n.ed) ? n.ed : ''};
+    const want = Object.assign({}, nat), keepOv = {};
+    for (const f of ['cs', 'ed']) {
+      if (!(f in vals)) continue;
+      const v = clean(vals[f]);
+      if (v && NATIVE[f].includes(v)) want[f] = v;
+      else { want[f] = ''; if (v) { keepOv[f] = `~${f}~${key}~${v}`; if (!(picks || {})[keepOv[f]]) steps.push([keepOv[f], MARK, '']); } }
     }
-    for (const k of o.keys[f][key] || []) if (k !== `~${f}~${key}~${value}`) steps.push([k, '', '']);
+    if (want.cs !== (n.cs || '') || want.ed !== (n.ed || '')) steps.push([key, want.cs, want.ed]);
+    for (const f of ['cs', 'ed']) if (f in vals) for (const k of o.keys[f][key] || []) if (k !== keepOv[f]) steps.push([k, '', '']);
     if (!steps.length) return Promise.resolve({ok: true, picks: null});
     return run(steps);
   }
+  const setField = (picks, key, f, value) => setCredit(picks, key, {[f]: value});
   /* Save the verdict for an ad by hand. '' = back to the computed verdict. */
   function setVerdict(picks, ad, value) {
     value = VERDICTS.includes(value) ? value : '';
     const steps = [];
-    if (value) steps.push([`~v~${ad}~${value}`, MARK, '']);
+    if (value && !(picks || {})[`~v~${ad}~${value}`]) steps.push([`~v~${ad}~${value}`, MARK, '']);
     for (const k of ov(picks).keys.v[ad] || []) if (k !== `~v~${ad}~${value}`) steps.push([k, '', '']);
     if (!steps.length) return Promise.resolve({ok: true, picks: null});
     return run(steps);
   }
-  /* Apply a save to a local copy right away, so the page shows it before the server answers. */
+  /* Apply a save to a local copy right away, so the page shows it before the server answers.
+     kind 'v': key = ad name, value = verdict. kind 'f': key = credit key, f = 'cs'/'ed', value. kind 'c': vals = {cs?, ed?}. */
   function local(picks, kind, key, f, value) {
     const p = Object.assign({}, picks);
     if (kind === 'v') {
@@ -114,14 +120,18 @@
       if (value) p[`~v~${key}~${value}`] = {cs: MARK};
       return p;
     }
-    value = clean(value);
-    for (const k of ov(picks).keys[f][key] || []) delete p[k];
+    const vals = kind === 'c' ? f : {[f]: value}, o = ov(picks);
     const n = Object.assign({}, p[key] || {});
-    if (value && NATIVE[f].includes(value)) n[f] = value;
-    else { delete n[f]; if (value) p[`~${f}~${key}~${value}`] = {cs: MARK}; }
+    for (const fl of ['cs', 'ed']) {
+      if (!(fl in vals)) continue;
+      const v = clean(vals[fl]);
+      for (const k of o.keys[fl][key] || []) delete p[k];
+      if (v && NATIVE[fl].includes(v)) n[fl] = v;
+      else { delete n[fl]; if (v) p[`~${fl}~${key}~${v}`] = {cs: MARK}; }
+    }
     if (n.cs || n.ed) p[key] = n; else delete p[key];
     return p;
   }
 
-  g.PickStore = {NATIVE, VERDICTS, parse, get, verdict, setField, setVerdict, local};
+  g.PickStore = {NATIVE, VERDICTS, parse, get, verdict, setField, setCredit, setVerdict, local};
 })(window);

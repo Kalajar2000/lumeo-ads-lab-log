@@ -51,3 +51,12 @@ select.vsel{border:0;font:inherit;font-size:12px;font-weight:600;padding:3px 8px
 select.vsel option{background:var(--panel2);color:var(--ink)}
 td input.other{width:160px}
 td .vsel+.from{max-width:150px}
+
+th.ck,td.ck{width:34px;text-align:center;cursor:default}
+th.ck input,td.ck input{width:16px;height:16px;cursor:pointer;accent-color:var(--gold2)}
+tr.sel td{background:rgba(245,197,66,.06)}
+section.bulk{position:sticky;top:8px;z-index:5;display:flex;flex-direction:row;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 14px;background:var(--panel2);border:1px solid var(--gold3);border-radius:12px}
+.bulk label{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:14px}
+.bulk select,.bulk input{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.bulk input{width:140px}
+.bprog{color:var(--muted);font-size:13px}
