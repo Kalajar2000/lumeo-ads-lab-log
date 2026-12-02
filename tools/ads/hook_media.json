@@ -43,10 +43,10 @@
 "thumb": "thumbs/120248334627680132.jpg"
 },
 "120248335198050132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#282",
 "name": "DCT#282-H1",
-"tries": 1
+"tries": 2
 },
 "120248335198800132": {
 "at": "2026-11-29",
@@ -63,6 +63,18 @@
 "said": "",
 "text": "I Accidentally Shot 6ft Ropes at S2 I didn't choke down 9 pills a day I didn't edge myself for hours of water Volume I didn't abstain for weeks",
 "thumb": "thumbs/120248335198920132.jpg"
+},
+"120248335199320132": {
+"at": "2026-12-02",
+"key": "#237",
+"name": "DCT#237-H2",
+"tries": 1
+},
+"120248335199430132": {
+"at": "2026-12-02",
+"key": "#237",
+"name": "DCT#237-H3",
+"tries": 1
 },
 "120248335202640132": {
 "at": "2026-11-29",
@@ -85,16 +97,16 @@
 "thumb": "thumbs/120248335202640132.jpg"
 },
 "120248335369120132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#164",
 "name": "164-H1",
-"tries": 2
+"tries": 3
 },
 "120248345729910132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#164",
 "name": "164-H2",
-"tries": 2
+"tries": 3
 },
 "120248345736130132": {
 "at": "2026-12-01",
@@ -182,16 +194,16 @@
 "thumb": "thumbs/120248345875630132.jpg"
 },
 "120248345914200132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#163",
 "name": "163-H2",
-"tries": 2
+"tries": 3
 },
 "120248345914210132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#163",
 "name": "163-H1",
-"tries": 2
+"tries": 3
 },
 "120248347185660132": {
 "at": "2026-11-29",
@@ -255,16 +267,16 @@
 "tries": 3
 },
 "120248349964300132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#331",
 "name": "DCT 331 V3",
-"tries": 2
+"tries": 3
 },
 "120248349964320132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#331",
 "name": "DCT 331 V2",
-"tries": 2
+"tries": 3
 },
 "120248349964330132": {
 "at": "2026-11-30",
@@ -334,22 +346,22 @@
 "tries": 3
 },
 "120248350837830132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#363",
 "name": "363",
-"tries": 1
+"tries": 2
 },
 "120248351109130132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#8",
 "name": "DCT 008 V1",
-"tries": 1
+"tries": 2
 },
 "120248351110110132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#8",
 "name": "DCT 008 V2",
-"tries": 1
+"tries": 2
 },
 "120248351110880132": {
 "at": "2026-11-29",
@@ -382,16 +394,16 @@
 "thumb": "thumbs/120248351110880132.jpg"
 },
 "120248351114550132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "SAN-010",
 "name": "SAN_W37_DCT010_FourSigns_V1",
-"tries": 1
+"tries": 2
 },
 "120248351114860132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "SAN-010",
 "name": "SAN_W37_DCT010_FourSigns_V2",
-"tries": 1
+"tries": 2
 },
 "120248351115200132": {
 "at": "2026-11-29",
@@ -679,16 +691,16 @@
 "thumb": "thumbs/120248360626670132.jpg"
 },
 "120248360626800132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#323",
 "name": "DCT#323-H3",
-"tries": 2
+"tries": 3
 },
 "120248360627100132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#323",
 "name": "DCT#323-H1",
-"tries": 2
+"tries": 3
 },
 "120248360627350132": {
 "at": "2026-11-30",
@@ -811,10 +823,10 @@
 "thumb": "thumbs/120248397098130132.jpg"
 },
 "120248397098150132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#363",
 "name": "DCT#363-H2",
-"tries": 1
+"tries": 2
 },
 "120248397099190132": {
 "at": "2026-11-30",
@@ -896,10 +908,10 @@
 "thumb": "thumbs/120248397379240132.jpg"
 },
 "120248397465850132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "SAN-016",
 "name": "SAN_W38_DCT016_Refusal_V25 - Dont be an idiot",
-"tries": 2
+"tries": 3
 },
 "120248397465920132": {
 "at": "2026-11-29",
@@ -921,11 +933,17 @@
 "name": "SAN_W38_DCT020_Screenshot_V7b - Text message - clearer",
 "tries": 3
 },
+"120248397466260132": {
+"at": "2026-12-02",
+"key": "SAN-021",
+"name": "SAN_W38_DCT021_Forum_V17 - Google search",
+"tries": 1
+},
 "120248397466350132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "SAN-016",
 "name": "SAN_W38_DCT016_Refusal_V32b - Tier list - bottles",
-"tries": 2
+"tries": 3
 },
 "120248397466520132": {
 "at": "2026-12-01",
@@ -979,6 +997,18 @@
 "text": "Spill Test",
 "thumb": "thumbs/120248397467510132.jpg"
 },
+"120248397469450132": {
+"at": "2026-12-02",
+"key": "SAN-060",
+"name": "SAN_W38_DCT060_Monkey_V1",
+"tries": 1
+},
+"120248397475080132": {
+"at": "2026-12-02",
+"key": "SAN-060",
+"name": "SAN_W38_DCT060_Monkey_V3",
+"tries": 1
+},
 "120248397475230132": {
 "at": "2026-11-29",
 "key": "SAN-060",
@@ -1005,16 +1035,16 @@
 "thumb": "thumbs/120248397475230132.jpg"
 },
 "120248399020590132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "Creator: GaryJohnston",
 "name": "GaryJohnston_Lumeo®ErosGummies_20260928_trybe=e94c3990",
-"tries": 2
+"tries": 3
 },
 "120248399020610132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "Creator: GaryJohnston",
 "name": "GaryJohnston_Lumeo®ErosGummies_20260928_trybe=3a336593",
-"tries": 2
+"tries": 3
 },
 "120248399020660132": {
 "at": "2026-12-01",
@@ -1078,10 +1108,10 @@
 "thumb": "thumbs/120248399599000132.jpg"
 },
 "120248399599010132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#241",
 "name": "ad 241 v2",
-"tries": 2
+"tries": 3
 },
 "120248399599040132": {
 "at": "2026-12-01",
@@ -1358,10 +1388,10 @@
 "tries": 3
 },
 "120248462677600132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#356",
 "name": "DCT#356-H1",
-"tries": 1
+"tries": 2
 },
 "120248462678940132": {
 "at": "2026-11-29",
@@ -1451,10 +1481,10 @@
 "thumb": "thumbs/120248462681040132.jpg"
 },
 "120248480824470132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#356",
 "name": "356",
-"tries": 1
+"tries": 2
 },
 "120248480824500132": {
 "at": "2026-11-30",
@@ -1650,11 +1680,23 @@
 "text": "Results may vary.",
 "thumb": "thumbs/120248488850180132.jpg"
 },
+"120248488850660132": {
+"at": "2026-12-02",
+"key": "SAN-044",
+"name": "SAN_W39_DCT044_V2",
+"tries": 1
+},
+"120248488850700132": {
+"at": "2026-12-02",
+"key": "SAN-044",
+"name": "SAN_W39_DCT044_V1",
+"tries": 1
+},
 "120248488850890132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "SAN-043",
 "name": "SAN_W39_DCT043_V3",
-"tries": 2
+"tries": 3
 },
 "120248488850990132": {
 "at": "2026-11-29",
@@ -1708,10 +1750,10 @@
 "thumb": "thumbs/120248488851010132.jpg"
 },
 "120248488851060132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "SAN-043",
 "name": "SAN_W39_DCT043_V1",
-"tries": 2
+"tries": 3
 },
 "120248488851330132": {
 "at": "2026-12-01",
@@ -1720,10 +1762,10 @@
 "tries": 3
 },
 "120248488851360132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "SAN-047",
 "name": "SAN_W39_DCT047_V1",
-"tries": 2
+"tries": 3
 },
 "120248488851880132": {
 "at": "2026-11-29",
@@ -1785,10 +1827,10 @@
 "thumb": "thumbs/120248495525790132.jpg"
 },
 "120248495525810132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#383",
 "name": "DCT#383-H2",
-"tries": 1
+"tries": 2
 },
 "120248495525840132": {
 "at": "2026-11-29",
@@ -1808,10 +1850,10 @@
 "thumb": "thumbs/120248495526020132.jpg"
 },
 "120248495526030132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#386",
 "name": "DCT#386-H3",
-"tries": 1
+"tries": 2
 },
 "120248495526070132": {
 "at": "2026-11-29",
@@ -1839,10 +1881,10 @@
 "thumb": "thumbs/120248495526210132.jpg"
 },
 "120248495526250132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#386",
 "name": "DCT#386-H6",
-"tries": 1
+"tries": 2
 },
 "120248495526320132": {
 "at": "2026-11-29",
@@ -1862,10 +1904,10 @@
 "thumb": "thumbs/120248495526340132.jpg"
 },
 "120248495526400132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#384",
 "name": "DCT#384-H4",
-"tries": 2
+"tries": 3
 },
 "120248495526480132": {
 "at": "2026-11-30",
@@ -1938,10 +1980,10 @@
 "thumb": "thumbs/120248495527170132.jpg"
 },
 "120248495527200132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#389",
 "name": "DCT#389-H3",
-"tries": 2
+"tries": 3
 },
 "120248495527220132": {
 "at": "2026-11-30",
@@ -1998,10 +2040,10 @@
 "thumb": "thumbs/120248495527420132.jpg"
 },
 "120248495527540132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#389",
 "name": "DCT#389-H2",
-"tries": 2
+"tries": 3
 },
 "120248496822980132": {
 "at": "2026-11-30",
@@ -2229,10 +2271,10 @@
 "thumb": "thumbs/120248514908790132.jpg"
 },
 "120248514908810132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "Creator: FrederickWingate",
 "name": "FrederickWingate_Lumeo®ErosGummies_20261003_trybe=c34da5d7",
-"tries": 2
+"tries": 3
 },
 "120248514908830132": {
 "at": "2026-11-30",
@@ -2288,10 +2330,10 @@
 "tries": 3
 },
 "120248514908880132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "Creator: MarcusBruzzese",
 "name": "MarcusBruzzese_Lumeo®ErosGummies_20261003_trybe=55d4a400",
-"tries": 2
+"tries": 3
 },
 "120248525396450132": {
 "at": "2026-11-29",
@@ -2405,16 +2447,16 @@
 "thumb": "thumbs/120248525709010132.jpg"
 },
 "120248525709040132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#393",
 "name": "DCT#393-H1",
-"tries": 1
+"tries": 2
 },
 "120248525709140132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#393",
 "name": "DCT#393-H2",
-"tries": 1
+"tries": 2
 },
 "120248526290610132": {
 "at": "2026-11-29",
@@ -2424,11 +2466,23 @@
 "text": "",
 "thumb": "thumbs/120248526290610132.jpg"
 },
+"120248526290860132": {
+"at": "2026-12-02",
+"key": "ALEX-001",
+"name": "Alex_DCT#001_V3_H3",
+"tries": 1
+},
+"120248526291010132": {
+"at": "2026-12-02",
+"key": "ALEX-001",
+"name": "Alex_DCT#001_V3_H2",
+"tries": 1
+},
 "120248541443350132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#99",
 "name": "99rev2",
-"tries": 2
+"tries": 3
 },
 "120248541444600132": {
 "at": "2026-11-29",
@@ -2451,10 +2505,10 @@
 "thumb": "thumbs/120248541444600132.jpg"
 },
 "120248541444690132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#99",
 "name": "99relast",
-"tries": 2
+"tries": 3
 },
 "120248541454830132": {
 "at": "2026-12-01",
@@ -2797,10 +2851,10 @@
 "tries": 3
 },
 "120248573706760132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#383",
 "name": "383",
-"tries": 1
+"tries": 2
 },
 "120248573706860132": {
 "at": "2026-11-29",
@@ -2927,10 +2981,10 @@
 "thumb": "thumbs/120248591990900132.jpg"
 },
 "120248592058030132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "Creator: LeoOrtiz",
 "name": "LeoOrtiz_Lumeo®Men'sTasteGummies_20261012_trybe=404ed193",
-"tries": 2
+"tries": 3
 },
 "120248592065880132": {
 "at": "2026-11-30",
@@ -2945,16 +2999,16 @@
 "tries": 3
 },
 "120248592187900132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "Creator: AdamDick",
 "name": "AdamDick_Lumeo®ErosGummies_20261012_trybe=a11881b9",
-"tries": 1
+"tries": 2
 },
 "120248605293480132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#411",
 "name": "DCT#411-H2",
-"tries": 2
+"tries": 3
 },
 "120248605293810132": {
 "at": "2026-11-29",
@@ -2987,10 +3041,10 @@
 "thumb": "thumbs/120248605293810132.jpg"
 },
 "120248605293910132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#412",
 "name": "DCT#412-H3",
-"tries": 1
+"tries": 2
 },
 "120248605294460132": {
 "at": "2026-11-29",
@@ -3008,10 +3062,10 @@
 "thumb": "thumbs/120248605294460132.jpg"
 },
 "120248605295680132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#412",
 "name": "DCT#412-H2",
-"tries": 1
+"tries": 2
 },
 "120248605295720132": {
 "at": "2026-12-01",
@@ -3098,10 +3152,10 @@
 "thumb": "thumbs/120248616315340132.jpg"
 },
 "120248616315400132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#379",
 "name": "DCT#379-V3",
-"tries": 1
+"tries": 2
 },
 "120248616317250132": {
 "at": "2026-12-01",
@@ -3159,10 +3213,10 @@
 "thumb": "thumbs/120248616331080132.jpg"
 },
 "120248622204030132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "Creator: AdamDick",
 "name": "AdamDick_Lumeo®ErosGummies_20261014_trybe=db0c32a4",
-"tries": 1
+"tries": 2
 },
 "120248622487020132": {
 "at": "2026-11-29",
@@ -3173,16 +3227,16 @@
 "thumb": "thumbs/120248622487020132.jpg"
 },
 "120248622487090132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#413",
 "name": "DCT#413-H1",
-"tries": 1
+"tries": 2
 },
 "120248622487160132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#413",
 "name": "DCT#413-H3",
-"tries": 1
+"tries": 2
 },
 "120248622487210132": {
 "at": "2026-12-01",
@@ -3221,10 +3275,10 @@
 "thumb": "thumbs/120248622487310132.jpg"
 },
 "120248622487370132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#415",
 "name": "DCT#415-H3",
-"tries": 2
+"tries": 3
 },
 "120248622487390132": {
 "at": "2026-11-30",
@@ -3368,6 +3422,12 @@
 "text": "Maximilianisfrustrated thathedribbles 3-4dropswhen heejaculates...",
 "thumb": "thumbs/120248641073240132.jpg"
 },
+"120248653630660132": {
+"at": "2026-12-02",
+"key": "ALEX-007",
+"name": "Alex_DCT#007_V2_H2",
+"tries": 1
+},
 "120248653630740132": {
 "at": "2026-12-01",
 "key": "#419",
@@ -3376,6 +3436,12 @@
 "said": "",
 "text": "",
 "thumb": "thumbs/120248653630740132.jpg"
+},
+"120248653631080132": {
+"at": "2026-12-02",
+"key": "ALEX-007",
+"name": "Alex_DCT#007_V2_H3",
+"tries": 1
 },
 "120248653631150132": {
 "at": "2026-11-29",
@@ -3386,10 +3452,10 @@
 "thumb": "thumbs/120248653631150132.jpg"
 },
 "120248661955680132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#403",
 "name": "DCT#403-V1",
-"tries": 2
+"tries": 3
 },
 "120248661955800132": {
 "at": "2026-11-29",
@@ -3606,16 +3672,16 @@
 "thumb": "thumbs/120248662355380132.jpg"
 },
 "120248664973690132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#399",
 "name": "DCT#399-V4",
-"tries": 1
+"tries": 2
 },
 "120248664974750132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#399",
 "name": "DCT#399-V3",
-"tries": 1
+"tries": 2
 },
 "120248667376140132": {
 "at": "2026-11-29",
@@ -3752,16 +3818,16 @@
 "thumb": "thumbs/120248675334340132.jpg"
 },
 "120248675334450132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "SAN-311",
 "name": "SAN_W36_DCT311_SpillTest_V1",
-"tries": 2
+"tries": 3
 },
 "120248675334950132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "SAN-311",
 "name": "SAN_W36_DCT311_SpillTest_V3",
-"tries": 2
+"tries": 3
 },
 "120248675335190132": {
 "at": "2026-11-29",
@@ -3794,22 +3860,22 @@
 "thumb": "thumbs/120248675335190132.jpg"
 },
 "120248675335340132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "SAN-035",
 "name": "SAN_W39_DCT035_WhatChangesFirst_V1",
-"tries": 1
+"tries": 2
 },
 "120248675335420132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "SAN-035",
 "name": "SAN_W39_DCT035_WhatChangesFirst_V2",
-"tries": 1
+"tries": 2
 },
 "120248675337820132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "SAN-071",
 "name": "SAN_W41_DCT071_VasectomyBoard_V3",
-"tries": 1
+"tries": 2
 },
 "120248675338360132": {
 "at": "2026-11-29",
@@ -3832,10 +3898,10 @@
 "thumb": "thumbs/120248675338360132.jpg"
 },
 "120248675340610132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "SAN-074",
 "name": "SAN_W41_DCT074_VasectomySkeleton_V1",
-"tries": 2
+"tries": 3
 },
 "120248675340890132": {
 "at": "2026-11-29",
@@ -3868,16 +3934,16 @@
 "thumb": "thumbs/120248675340890132.jpg"
 },
 "120248675340930132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "SAN-071",
 "name": "SAN_W41_DCT071_VasectomyBoard_V1",
-"tries": 1
+"tries": 2
 },
 "120248675341200132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "SAN-074",
 "name": "SAN_W41_DCT074_VasectomySkeleton_V3",
-"tries": 2
+"tries": 3
 },
 "120248695343610132": {
 "at": "2026-12-01",
@@ -3952,10 +4018,10 @@
 "thumb": "thumbs/120248702743890132.jpg"
 },
 "120248702748350132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#125",
 "name": "125V1",
-"tries": 1
+"tries": 2
 },
 "120248702749060132": {
 "at": "2026-11-29",
@@ -4100,10 +4166,10 @@
 "thumb": "thumbs/120248702964440132.jpg"
 },
 "120248709981640132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#443",
 "name": "DCT#443-H1",
-"tries": 2
+"tries": 3
 },
 "120248709981840132": {
 "at": "2026-12-01",
@@ -4487,6 +4553,15 @@
 "text": "LAST CALL. UPTO56%OFFENDSATMIDNIGHT Aftertonight it'sfullprice.Fourweeksfromnowyou'dhavenoticedthedifference. Volume 30DeySupply 9O-Day Money-Back Guarantee",
 "thumb": "thumbs/120248842469150132.jpg"
 },
+"120248842470240132": {
+"at": "2026-12-02",
+"key": "VS-012",
+"kind": "image",
+"name": "CS-victor [DCT#012-H4]",
+"said": "",
+"text": "ITSOLDOUTLASTTIME. Up to56%offwhile it lasts·Free shipping SOLD OUT ance BACKIN SROS STOCK",
+"thumb": "thumbs/120248842470240132.jpg"
+},
 "120248842470510132": {
 "at": "2026-11-30",
 "key": "VS-011",
@@ -4504,6 +4579,15 @@
 "text": "SELLING FAST. Volume LOWSTOCK Almost gone at this price 3 Month Supply $121.99 $279.99 Up to 56% off : Free shipping",
 "thumb": "thumbs/120248842470570132.jpg"
 },
+"120248842470750132": {
+"at": "2026-12-02",
+"key": "VS-012",
+"kind": "image",
+"name": "CS-victor [DCT#012-H3]",
+"said": "",
+"text": "WHEN THESE AREGONE,THESALEISOVER. 7.SCsGummles LASTBOXES 56%0FF Free shipping · 90-Day Money-Back Guarantee",
+"thumb": "thumbs/120248842470750132.jpg"
+},
 "120248844454480132": {
 "at": "2026-11-29",
 "key": "#4",
@@ -4520,6 +4604,15 @@
 "text": "‘I really feel like THAT GUY I can shoot 6ft ropes 7253+5-Star Reviews",
 "thumb": "thumbs/120248844454560132.jpg"
 },
+"120248844454640132": {
+"at": "2026-12-02",
+"key": "#5",
+"kind": "image",
+"name": "5",
+"said": "",
+"text": "Painting her with 4 thick ropes made feeI PRIMAL -Lukas 7253+5-StarReviews",
+"thumb": "thumbs/120248844454640132.jpg"
+},
 "120248844454680132": {
 "at": "2026-11-29",
 "key": "#3",
@@ -4527,6 +4620,15 @@
 "said": "",
 "text": "‘\" I really felt like THAT GUY I shot 6ft Dribbles to ropes in 3 weeks (oryour money back)",
 "thumb": "thumbs/120248844454680132.jpg"
+},
+"120248844454800132": {
+"at": "2026-12-02",
+"key": "#6",
+"kind": "image",
+"name": "6",
+"said": "",
+"text": "Her jaw dropped when she saw ropes. I felt like THAT GUY -Lukas",
+"thumb": "thumbs/120248844454800132.jpg"
 },
 "120248844458940132": {
 "at": "2026-11-29",
@@ -4749,10 +4851,10 @@
 "thumb": "thumbs/120248872893800132.jpg"
 },
 "120248872893910132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#429",
 "name": "DCT#429-H6",
-"tries": 2
+"tries": 3
 },
 "120248872893920132": {
 "at": "2026-11-30",
@@ -4838,16 +4940,16 @@
 "thumb": "thumbs/120248872894050132.jpg"
 },
 "120248872894110132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#241",
 "name": "241",
-"tries": 2
+"tries": 3
 },
 "120248872894280132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#420",
 "name": "DCT#420-H3",
-"tries": 1
+"tries": 2
 },
 "120248872894350132": {
 "at": "2026-11-29",
@@ -4870,10 +4972,10 @@
 "thumb": "thumbs/120248872894350132.jpg"
 },
 "120248872894570132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#429",
 "name": "ad 429 v3",
-"tries": 2
+"tries": 3
 },
 "120248872894810132": {
 "at": "2026-11-30",
@@ -4947,10 +5049,10 @@
 "thumb": "thumbs/120248872912570132.jpg"
 },
 "120248872912580132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#282",
 "name": "282",
-"tries": 1
+"tries": 2
 },
 "120248872912620132": {
 "at": "2026-11-30",
@@ -5102,10 +5204,10 @@
 "thumb": "thumbs/120248872912810132.jpg"
 },
 "120248872912840132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#444",
 "name": "DCT#444-H1",
-"tries": 1
+"tries": 2
 },
 "120248872912850132": {
 "at": "2026-11-29",
@@ -5222,10 +5324,10 @@
 "thumb": "thumbs/120248872913190132.jpg"
 },
 "120248872913230132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#439",
 "name": "DCT#439-H1",
-"tries": 2
+"tries": 3
 },
 "120248872913250132": {
 "at": "2026-11-30",
@@ -5244,11 +5346,20 @@
 "text": "\"She Literally Said \"Woooow\" I was never exactly disappointed with my loads before, but lately it's way more of that holy shit,where did THAT comefrom?factor. - Frank, 39 Volume Shoot 6ft ropes or your money back.",
 "thumb": "thumbs/120248872913280132.jpg"
 },
+"120248872913290132": {
+"at": "2026-12-02",
+"key": "#146",
+"kind": "image",
+"name": "146",
+"said": "",
+"text": "Her: \"my ex's load was so much bigger\" Her:",
+"thumb": "thumbs/120248872913290132.jpg"
+},
 "120248872913310132": {
-"at": "2026-12-01",
+"at": "2026-12-02",
 "key": "#441",
 "name": "DCT#441-H2",
-"tries": 2
+"tries": 3
 },
 "120248872913320132": {
 "at": "2026-11-30",
@@ -5596,6 +5707,15 @@
 "text": "",
 "thumb": "thumbs/120248947648930132.jpg"
 },
+"120248947649040132": {
+"at": "2026-12-02",
+"key": "ALEX-013",
+"kind": "image",
+"name": "Alex_DCT#013_V2_H2",
+"said": "",
+"text": "Divorce andFamily Law",
+"thumb": "thumbs/120248947649040132.jpg"
+},
 "120248947649080132": {
 "at": "2026-12-01",
 "key": "ALEX-012",
@@ -5631,6 +5751,15 @@
 "text": "",
 "thumb": "thumbs/120248947649810132.jpg"
 },
+"120248947650150132": {
+"at": "2026-12-02",
+"key": "ALEX-016",
+"kind": "image",
+"name": "Alex_DCT#016_V2_H2",
+"said": "",
+"text": "",
+"thumb": "thumbs/120248947650150132.jpg"
+},
 "120248947650230132": {
 "at": "2026-11-30",
 "key": "ALEX-017",
@@ -5648,6 +5777,15 @@
 "said": "",
 "text": "00:14:32",
 "thumb": "thumbs/120248947650250132.jpg"
+},
+"120248947650360132": {
+"at": "2026-12-02",
+"key": "ALEX-016",
+"kind": "image",
+"name": "Alex_DCT#016_V3_H2",
+"said": "",
+"text": "",
+"thumb": "thumbs/120248947650360132.jpg"
 },
 "120248947650610132": {
 "at": "2026-11-30",
@@ -5757,6 +5895,15 @@
 "said": "",
 "text": "DRIBBLESTO6FT ROPESIN3WEEKS WEEK1 Tank Empty. Dribbles. WEEK2 Tank Refilling. WEEK3 6ft Ropes Incoming. Natural Urologist 90-DayRisk Ingredients Formulated Free Trial",
 "thumb": "thumbs/120248961821070132.jpg"
+},
+"120248972276560132": {
+"at": "2026-12-02",
+"key": "BFCM-002",
+"kind": "image",
+"name": "BFCM#002-H3",
+"said": "",
+"text": "SHE SAID SANTA CAME EARLY\" 4.8/5FR0M7,500+ REVIEWS HOLIDAYSALE 56%0FF",
+"thumb": "thumbs/120248972276560132.jpg"
 },
 "120248972276940132": {
 "at": "2026-12-01",
@@ -5956,6 +6103,31 @@
 "text": "your balls fast",
 "thumb": "thumbs/120248980283780132.jpg"
 },
+"120248980606630132": {
+"at": "2026-12-02",
+"key": "Creator: ChristopherPorcellini",
+"kind": "video",
+"name": "ChristopherPorcellini_Lumeo®ErosGummies_20261107_trybe=585c83cd",
+"said": "You and your body pervy tight",
+"segs": [
+[
+0.11,
+1.71,
+"You and your body pervy tight"
+]
+],
+"text": "I guess the hype died downbecausethisisdirt cheaprn",
+"thumb": "thumbs/120248980606630132.jpg"
+},
+"120248980606840132": {
+"at": "2026-12-02",
+"key": "Creator: ChristopherPorcellini",
+"kind": "video",
+"name": "ChristopherPorcellini_Lumeo®ErosGummies_20261107_trybe=7119d1ea",
+"said": "",
+"text": "TRIPLEDISCOUNT CHECKCOUPONS",
+"thumb": "thumbs/120248980606840132.jpg"
+},
 "120248980607460132": {
 "at": "2026-11-29",
 "key": "Creator: ChristopherPorcellini",
@@ -5975,6 +6147,37 @@
 ],
 "text": "LIMITEDSTOCK",
 "thumb": "thumbs/120248980607460132.jpg"
+},
+"120248980624010132": {
+"at": "2026-12-02",
+"key": "Creator: TannerKutterer",
+"kind": "video",
+"name": "TannerKutterer_Lumeo®ErosGummies_20261107_trybe=afe3f99c",
+"said": "Shooting larger loads is what these gummies do and I have a problem with that.",
+"segs": [
+[
+0.0,
+2.32,
+"Shooting larger loads is what these gummies do"
+],
+[
+2.32,
+3.68,
+"and I have a problem with that."
+],
+[
+3.68,
+4.88,
+"That's just the beginning."
+],
+[
+4.88,
+8.2,
+"Harder erections, better stamina, and more arousal."
+]
+],
+"text": "Shooting larger loads is what",
+"thumb": "thumbs/120248980624010132.jpg"
 },
 "120248993658110132": {
 "at": "2026-11-30",
@@ -6017,6 +6220,22 @@
 ],
 "text": "Why are women obsessed with a man whocanshoot6footropes?",
 "thumb": "thumbs/120248993748020132.jpg"
+},
+"120249010703990132": {
+"at": "2026-12-02",
+"key": "#490",
+"kind": "video",
+"name": "490V1",
+"said": "If you're a girl who loves cum and your man can't satisfy you with enough, listen to me for 10 seconds.",
+"segs": [
+[
+0.0,
+6.0,
+"If you're a girl who loves cum and your man can't satisfy you with enough, listen to me for 10 seconds."
+]
+],
+"text": "If he can't satisfy you with enough c*m, listen up... girl wholoves",
+"thumb": "thumbs/120249010703990132.jpg"
 },
 "120249010714060132": {
 "at": "2026-11-29",
@@ -6653,6 +6872,15 @@
 "text": "BLACK FRIDAY SALE 56%OFF 4-5R0PES (or your money back) WEEK1 Tank Empty. Dribbles. WEEK2 Tank Refilling. WEEK3 6ft ropes. Natural Urologist 90-Day Risk Free Trial Ingredients Formulated",
 "thumb": "thumbs/120249109510520132.jpg"
 },
+"120249109510550132": {
+"at": "2026-12-02",
+"key": "#155",
+"kind": "image",
+"name": "155",
+"said": "",
+"text": "BLACK FRIDAY - S6% OFF Shooting ropes makes me feel like THAT guy... Abstains none of that Chugs water Shoots 6ft ropes Edges Still dribbles",
+"thumb": "thumbs/120249109510550132.jpg"
+},
 "120249109510730132": {
 "at": "2026-11-29",
 "key": "#497",
@@ -6993,6 +7221,15 @@
 "said": "",
 "text": "WITHINMINUTES Sweet pineapple hits your but O calories. AFTER7DAYS Watery loads disappear. Instead of weak orgasms that are over in 3 sec, it lasts 10 seconds with 5 intense contractions. You're shooting 4-5 thick ropes",
 "thumb": "thumbs/120249115845270132.jpg"
+},
+"120249128406810132": {
+"at": "2026-12-02",
+"key": "#551",
+"kind": "image",
+"name": "DCT#551-H2",
+"said": "",
+"text": "",
+"thumb": "thumbs/120249128406810132.jpg"
 },
 "120249128407230132": {
 "at": "2026-11-29",
@@ -7432,6 +7669,15 @@
 "text": "FRIDAY SALE SHOOT 6FTROPES + FREESHIPPING",
 "thumb": "thumbs/120249191237140132.jpg"
 },
+"120249191237280132": {
+"at": "2026-12-02",
+"key": "BFCM-002",
+"kind": "image",
+"name": "BFCM#002-H2",
+"said": "",
+"text": "EARLYBLACK FRIDAYSALE HOLYSH*T THAT'SALOT OFC*M... 56%OFF + 9O-DAY GUARANTEE",
+"thumb": "thumbs/120249191237280132.jpg"
+},
 "120249191237810132": {
 "at": "2026-11-29",
 "key": "BFCM-005",
@@ -7516,6 +7762,15 @@
 "text": "BLACKFRIDAY ALERT Have you heard? is having their BIGGEST SALE OF THE YEAR!!! that turn dribbles into ropes!!! trylumeo.com",
 "thumb": "thumbs/120249191241080132.jpg"
 },
+"120249191241550132": {
+"at": "2026-12-02",
+"key": "BFCM-018",
+"kind": "image",
+"name": "BFCM#018-H3",
+"said": "",
+"text": "Ladies... buy this for your man!!! 56% OFF s0 shoots 6ft t ropes!!! trylumeo.com",
+"thumb": "thumbs/120249191241550132.jpg"
+},
 "120249191241600132": {
 "at": "2026-11-29",
 "key": "BFCM-020",
@@ -7523,6 +7778,33 @@
 "said": "",
 "text": "BIGGER LOADS. BLACK FRIDAY SMALLER PRICE. Volume ERIDAYIBLACKFRIDAY",
 "thumb": "thumbs/120249191241600132.jpg"
+},
+"120249191241720132": {
+"at": "2026-12-02",
+"key": "BFCM-020",
+"kind": "image",
+"name": "BFCM#020-H3",
+"said": "",
+"text": "6FT ROPES BLACK FRIDAY RIDAY FOR$39?! 56% OFF",
+"thumb": "thumbs/120249191241720132.jpg"
+},
+"120249191241740132": {
+"at": "2026-12-02",
+"key": "BFCM-018",
+"kind": "image",
+"name": "BFCM#018-H2",
+"said": "",
+"text": "Guys... just dropped 56%OFF!!! to turn dribbles into 6ft ropes!!! 山山山 trylumeo.com",
+"thumb": "thumbs/120249191241740132.jpg"
+},
+"120249191242190132": {
+"at": "2026-12-02",
+"key": "BFCM-020",
+"kind": "image",
+"name": "BFCM#020-H1",
+"said": "",
+"text": "WEWILLNEVER BLACK FRIDAY DOTHISAGAIN! 6FTROPESORYOURMONEYBACK",
+"thumb": "thumbs/120249191242190132.jpg"
 },
 "120249191242220132": {
 "at": "2026-11-30",
@@ -7630,6 +7912,104 @@
 ],
 "text": "If you'regoingsoft",
 "thumb": "thumbs/120249192745770132.jpg"
+},
+"120249192854640132": {
+"at": "2026-12-02",
+"key": "#487",
+"kind": "video",
+"name": "487V2(new)",
+"said": "I cheated on my husband with my patient because he could shoot six-foot ropes.",
+"segs": [
+[
+0.0,
+3.5,
+"I cheated on my husband with my patient because he could shoot six-foot ropes."
+],
+[
+3.5,
+7.44,
+"I feel like a horrible person, but I need to explain what actually happened."
+],
+[
+7.44,
+7.94,
+"I was twenty-"
+]
+],
+"text": "MYHUSBAND WITH",
+"thumb": "thumbs/120249192854640132.jpg"
+},
+"120249192854670132": {
+"at": "2026-12-02",
+"key": "#487",
+"kind": "video",
+"name": "487V1(new)betterheadlineQF",
+"said": "I cheated on my husband with my patient because of his huge cum shot.",
+"segs": [
+[
+0.0,
+1.8,
+"I cheated on my husband with my patient"
+],
+[
+1.8,
+3.44,
+"because of his huge cum shot."
+],
+[
+3.44,
+5.1,
+"I feel like a horrible person,"
+],
+[
+5.1,
+7.08,
+"but I need to explain what actually happened."
+],
+[
+7.08,
+7.92,
+"I was 28."
+]
+],
+"text": "I cheated on my husband with a man that could shoot 6ft ropes... MYHUSBANDWITH",
+"thumb": "thumbs/120249192854670132.jpg"
+},
+"120249192854680132": {
+"at": "2026-12-02",
+"key": "#487",
+"kind": "video",
+"name": "487V1(new)betterheadline",
+"said": "I cheated on my husband with my patient because of his huge cum shot.",
+"segs": [
+[
+0.0,
+1.8,
+"I cheated on my husband with my patient"
+],
+[
+1.8,
+3.44,
+"because of his huge cum shot."
+],
+[
+3.44,
+5.1,
+"I feel like a horrible person,"
+],
+[
+5.1,
+7.08,
+"but I need to explain what actually happened."
+],
+[
+7.08,
+7.92,
+"I was 28."
+]
+],
+"text": "I cheated on my husband with a man that could shoot 6ft ropes... MYHUSBANDWITH",
+"thumb": "thumbs/120249192854680132.jpg"
 },
 "120249193315800132": {
 "at": "2026-11-29",
@@ -8568,6 +8948,22 @@
 "text": "cannot feel anything when",
 "thumb": "thumbs/120249267222200132.jpg"
 },
+"120249267575950132": {
+"at": "2026-12-02",
+"key": "#556",
+"kind": "video",
+"name": "556V2(rj)",
+"said": "Why were half the women in America fantasizing about a man named Piotr North? It wasn't his looks, and it definitely wasn't his charm.",
+"segs": [
+[
+0.0,
+8.0,
+"Why were half the women in America fantasizing about a man named Piotr North? It wasn't his looks, and it definitely wasn't his charm."
+]
+],
+"text": "Why were women in America obsessed with this man?",
+"thumb": "thumbs/120249267575950132.jpg"
+},
 "120249267861860132": {
 "at": "2026-11-30",
 "key": "#585",
@@ -8744,6 +9140,110 @@
 "text": "NOBODYWANTS TOADMITTHIS",
 "thumb": "thumbs/120249268607100132.jpg"
 },
+"120249268609070132": {
+"at": "2026-12-02",
+"key": "Creator: Rickeidrakannady",
+"kind": "video",
+"name": "Rickeidrakannady _Lumeo®ErosGummies_20261126_trybe=585bede9",
+"said": "No one talks about missing your man when he's sitting right here beside you because sometimes girl you don't need another",
+"segs": [
+[
+0.0,
+7.92,
+"No one talks about missing your man when he's sitting right here beside you because sometimes girl you don't need another"
+]
+],
+"text": "NO ONE TALKSABOUT MISSING",
+"thumb": "thumbs/120249268609070132.jpg"
+},
+"120249268614390132": {
+"at": "2026-12-02",
+"key": "Creator: Rickeidrakannady",
+"kind": "video",
+"name": "Rickeidrakannady _Lumeo®ErosGummies_20261126_trybe=6f585ba2",
+"said": "Here is the part of Instancy that nobody puts inside the cute videos, the conversation.",
+"segs": [
+[
+0.0,
+6.08,
+"Here is the part of Instancy that nobody puts inside the cute videos, the conversation."
+],
+[
+6.08,
+8.0,
+"It is so easy."
+]
+],
+"text": "INTIMACYTHAT NOBODY PUTS INSIDE",
+"thumb": "thumbs/120249268614390132.jpg"
+},
+"120249268615490132": {
+"at": "2026-12-02",
+"key": "Creator: TannerKutterer",
+"kind": "video",
+"name": "TannerKutterer_Lumeo®ErosGummies_20261126_trybe=f62c1a0f",
+"said": "You're telling me they make gummies for guys who wanna shoot ropes?",
+"segs": [
+[
+0.0,
+1.58,
+"You're telling me they make gummies"
+],
+[
+1.58,
+3.3,
+"for guys who wanna shoot ropes?"
+],
+[
+3.3,
+4.78,
+"Where the hell have these been all my life?"
+],
+[
+4.78,
+8.0,
+"They're formulated to support libido, bigger loads."
+]
+],
+"text": "make",
+"thumb": "thumbs/120249268615490132.jpg"
+},
+"120249268625040132": {
+"at": "2026-12-02",
+"key": "Creator: TannerKutterer",
+"kind": "video",
+"name": "TannerKutterer_Lumeo®ErosGummies_20261126_trybe=8d37887a",
+"said": "Apparently we don't need to eat an entire pineapple to get the job done.",
+"segs": [
+[
+0.0,
+2.88,
+"Apparently we don't need to eat an entire pineapple"
+],
+[
+2.88,
+3.9,
+"to get the job done."
+],
+[
+3.9,
+5.4,
+"If you know what I'm talking about, you know."
+],
+[
+5.4,
+7.6,
+"Started taking these aluminum arrow scummies."
+],
+[
+7.6,
+8.44,
+"Not only that,"
+]
+],
+"text": "we don'tneed",
+"thumb": "thumbs/120249268625040132.jpg"
+},
 "120249279292270132": {
 "at": "2026-11-29",
 "key": "#8",
@@ -8832,5 +9332,205 @@
 "said": "",
 "text": "BLACK FRIDAY SALE TAKECAREOFYOUR P*NIS Shoot6ft Thicker, ropes whiterspurts Stronger Improves orgasms 90DAYGUARANTEE 56%OFF F+FREE SHIPPING",
 "thumb": "thumbs/120249287265390132.jpg"
+},
+"120249320916820132": {
+"at": "2026-12-02",
+"key": "#601",
+"kind": "image",
+"name": "DCT#601-H2",
+"said": "",
+"text": "SHE SAID GIRTH MATTERSMORE. THIS. SO WE MADE",
+"thumb": "thumbs/120249320916820132.jpg"
+},
+"120249320916840132": {
+"at": "2026-12-02",
+"key": "#601",
+"kind": "image",
+"name": "DCT#601-H3",
+"said": "",
+"text": "WANTMORE GIRTH? START HERE.",
+"thumb": "thumbs/120249320916840132.jpg"
+},
+"120249320917020132": {
+"at": "2026-12-02",
+"key": "#603",
+"kind": "image",
+"name": "DCT#603-H1",
+"said": "",
+"text": "GROW 1.8 INCHES IN GIRTH UNDERTHE BELT OR WE REFUND YOU.90DAYS. NO QUESTIONSASKED.",
+"thumb": "thumbs/120249320917020132.jpg"
+},
+"120249320917120132": {
+"at": "2026-12-02",
+"key": "#601",
+"kind": "image",
+"name": "DCT#601-H1",
+"said": "",
+"text": "THEONLYGUMMY YOUNEEDFORMORE",
+"thumb": "thumbs/120249320917120132.jpg"
+},
+"120249320917340132": {
+"at": "2026-12-02",
+"key": "#603",
+"kind": "image",
+"name": "DCT#603-H2",
+"said": "",
+"text": "GROW 1.8INCHES IN GIRTH UNDER THEBELT ORWE REFUND YOU. 90 DAYS. NO QUESTIONSASKED.",
+"thumb": "thumbs/120249320917340132.jpg"
+},
+"120249320917400132": {
+"at": "2026-12-02",
+"key": "#603",
+"kind": "image",
+"name": "DCT#603-H3",
+"said": "",
+"text": "TRIEDEVERYTHINGFOR ADD +1.8INCHES IN GIRTH UNDERTHEBELT OR IT'S FREE 90-DAYMONEY-BACKGUARANTEE Tasto",
+"thumb": "thumbs/120249320917400132.jpg"
+},
+"120249328338570132": {
+"at": "2026-12-02",
+"key": "#599",
+"kind": "video",
+"name": "599v4.2",
+"said": "This is how she'll react the second your pants come off if you take these gummies for 30 days.",
+"segs": [
+[
+0.0,
+5.28,
+"This is how she'll react the second your pants come off if you take these gummies for 30 days."
+],
+[
+5.28,
+8.0,
+"Day one, you chew two gummies that taste like sweet-"
+]
+],
+"text": "Thisishowshe'llreactthe secondyourpantscome off",
+"thumb": "thumbs/120249328338570132.jpg"
+},
+"120249328341320132": {
+"at": "2026-12-02",
+"key": "#599",
+"kind": "video",
+"name": "599v4.1",
+"said": "This is how she walks to the bathroom after sex when you take these gummies for 30 days",
+"segs": [
+[
+0.0,
+5.0,
+"This is how she walks to the bathroom after sex when you take these gummies for 30 days"
+],
+[
+5.0,
+6.0,
+"straight."
+],
+[
+6.0,
+7.0,
+"Day 1."
+],
+[
+7.0,
+8.0,
+"You chew two gummies that taste like s-"
+]
+],
+"text": "This is how she'll walk to the bathroom aftersex",
+"thumb": "thumbs/120249328341320132.jpg"
+},
+"120249328410570132": {
+"at": "2026-12-02",
+"key": "#599",
+"kind": "video",
+"name": "599V3",
+"said": "There's a gummy that makes you hard on command again, and it's not the blue pill. Day one. You chew two gummies that taste like sweet pineapple.",
+"segs": [
+[
+0.0,
+8.0,
+"There's a gummy that makes you hard on command again, and it's not the blue pill. Day one. You chew two gummies that taste like sweet pineapple."
+]
+],
+"text": "there'sagummythat makesyou hard on EROSGum",
+"thumb": "thumbs/120249328410570132.jpg"
+},
+"120249334007400132": {
+"at": "2026-12-02",
+"key": "#578",
+"kind": "video",
+"name": "DCT#578-H2",
+"said": "Some of their pictures, I'm like, where is that come from?",
+"segs": [
+[
+0.0,
+3.08,
+"Some of their pictures, I'm like, where is that come from?"
+],
+[
+3.08,
+4.28,
+"That looks like a bird life."
+],
+[
+4.28,
+6.76,
+"If she's been with bigger guys and you want her to feel stretched"
+],
+[
+6.76,
+8.0,
+"every time you put it in, take."
+]
+],
+"text": "pen'ses",
+"thumb": "thumbs/120249334007400132.jpg"
+},
+"120249334007410132": {
+"at": "2026-12-02",
+"key": "#578",
+"kind": "video",
+"name": "DCT#578-H1",
+"said": "Y'all ever just clapping cheeks and you deadass don't feel anything?",
+"segs": [
+[
+0.0,
+3.26,
+"Y'all ever just clapping cheeks and you deadass don't feel anything?"
+],
+[
+3.26,
+7.04,
+"That was me, bitch. And then when I deadass turned around, I was like,"
+],
+[
+7.04,
+8.04,
+"What the fuck? That's a mi-"
+]
+],
+"text": "Wehad s3x but 1 couldn'tfeel his JUST CLAPPING CHEEKS",
+"thumb": "thumbs/120249334007410132.jpg"
+},
+"120249334007430132": {
+"at": "2026-12-02",
+"key": "#578",
+"kind": "video",
+"name": "DCT#578-H3",
+"said": "2.7?",
+"segs": [
+[
+2.45,
+3.45,
+"2.7?"
+],
+[
+3.45,
+7.98,
+"What am I going to do with this?"
+]
+],
+"text": "Replytokyle'scomment",
+"thumb": "thumbs/120249334007430132.jpg"
 }
 }
