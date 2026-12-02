@@ -48,6 +48,8 @@ const verdictOf = r => PS.verdict(PICKS, r.ad) || r.verdict;
 
 /* ---------- filters, sort, render ---------- */
 let sortK = 'spend', asc = false, limit = 150;
+const SEL = new Set();   // selected ad names, for bulk credit
+let CUR = [];            // the current filtered + sorted list
 const ROWS = C.rows;
 function filtered() {
   const q = $('#q').value.trim().toLowerCase(), on = $('#fOn').value, cr = $('#fCred').value, ver = $('#fVer').value, min = +$('#fMin').value;
@@ -106,7 +108,8 @@ function rowHtml(r) {
   const roasCls = r.roas >= 1.1 ? 'roas-good' : r.roas >= 0.9 ? 'roas-mid' : 'roas-low';
   const scope = r.key.startsWith('set:') ? (r.n > 1 ? ` <em>· credit for all ${r.n} ads in this set</em>` : '') : (r.mixed ? ' <em>· mixed set, credited per ad</em>' : '');
   const set = r.set ? esc(r.set) : 'ad set not pulled yet';
-  return `<tr data-key="${esc(r.key)}">
+  return `<tr data-key="${esc(r.key)}"${SEL.has(r.ad) ? ' class="sel"' : ''}>
+    <td class="ck"><input type="checkbox" data-sel="${esc(r.ad)}"${SEL.has(r.ad) ? ' checked' : ''} aria-label="Select ${esc(r.ad)}"></td>
     <td><div class="adcell">${r.thumb ? `<img src="${esc(r.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph'}))">` : '<div class="ph"></div>'}
       <div><div class="adname">${esc(r.ad)}</div><div class="setname">${set}${scope}</div></div></div></td>
     <td class="r">${money(r.spend)}</td>
@@ -130,14 +133,16 @@ function renderKpis() {
 }
 function render() {
   const list = sorted(filtered());
-  $('#t tbody').innerHTML = list.slice(0, limit).map(rowHtml).join('') || `<tr><td colspan="8" class="off">No ads match.</td></tr>`;
+  $('#t tbody').innerHTML = list.slice(0, limit).map(rowHtml).join('') || `<tr><td colspan="9" class="off">No ads match.</td></tr>`;
+  CUR = list;
+  renderBulk();
   $('#count').textContent = `${list.length.toLocaleString()} ads match · showing ${Math.min(limit, list.length).toLocaleString()}`;
   $('#more').hidden = list.length <= limit;
   document.querySelectorAll('th').forEach(th => { th.classList.toggle('sorted', th.dataset.k === sortK); th.classList.toggle('asc', th.dataset.k === sortK && asc); });
   renderKpis();
 }
 ['#q', '#fOn', '#fCred', '#fVer', '#fMin'].forEach(s => $(s).addEventListener('input', () => { limit = 150; render(); }));
-document.querySelectorAll('th').forEach(th => th.addEventListener('click', () => {
+document.querySelectorAll('th[data-k]').forEach(th => th.addEventListener('click', () => {
   const k = th.dataset.k; if (sortK === k) asc = !asc; else { sortK = k; asc = ['ad', 'cs', 'ed', 'verdict', 'on'].includes(k); } render();
 }));
 $('#more').addEventListener('click', () => { limit += 300; render(); });
@@ -188,6 +193,78 @@ $('#t tbody').addEventListener('keydown', e => {
 });
 $('#t tbody').addEventListener('focusout', e => {
   const el = e.target; if (el.matches('input.other') && !el.disabled) setTimeout(() => { if (document.activeElement !== el && !el.disabled) { const v = el.value.trim(); if (v) { el.disabled = true; save('f', el.dataset.key, el.dataset.f, norm(v) || v, short(el.dataset.key)); } else render(); } }, 150);
+});
+
+/* ---------- bulk: tick ads, then set CS / editor / verdict for all of them ---------- */
+const KEEP = '__keep';
+const optHtml = (team, f) => `<option value="${KEEP}">Leave as is</option>` + team.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('') +
+  (f === 'ed' ? `<option value="none">No editor</option>` : '') + `<option value="">Clear</option><option value="__other">Other (type a name)…</option>`;
+$('#bCs').innerHTML = optHtml(CS, 'cs');
+$('#bEd').innerHTML = optHtml(ED, 'ed');
+$('#bV').innerHTML = `<option value="${KEEP}">Leave as is</option><option value="">Back to auto</option>` + PS.VERDICTS.map(v => `<option>${esc(v)}</option>`).join('');
+[['#bCs', '#bCsTxt'], ['#bEd', '#bEdTxt']].forEach(([s1, t]) => $(s1).addEventListener('change', () => { $(t).hidden = $(s1).value !== '__other'; if (!$(t).hidden) $(t).focus(); }));
+let busy = false;
+function renderBulk() {
+  const n = SEL.size;
+  $('#bulk').hidden = n === 0 && !busy;
+  $('#bulkN').textContent = `${n.toLocaleString()} ad${n === 1 ? '' : 's'} selected`;
+  const all = $('#ckAll'), inF = CUR.filter(r => SEL.has(r.ad)).length;
+  all.checked = CUR.length > 0 && inF === CUR.length; all.indeterminate = inF > 0 && inF < CUR.length;
+  $('#bApply').disabled = busy; $('#bClear').disabled = busy;
+}
+$('#ckAll').addEventListener('change', e => { CUR.forEach(r => e.target.checked ? SEL.add(r.ad) : SEL.delete(r.ad)); render(); });
+let lastIdx = -1;
+$('#t tbody').addEventListener('click', e => {
+  const el = e.target; if (!el.matches('input[data-sel]')) return;
+  const idx = CUR.findIndex(r => r.ad === el.dataset.sel);
+  if (e.shiftKey && lastIdx >= 0 && idx >= 0) { const [a, b] = [Math.min(lastIdx, idx), Math.max(lastIdx, idx)]; for (let i = a; i <= b; i++) el.checked ? SEL.add(CUR[i].ad) : SEL.delete(CUR[i].ad); }
+  else el.checked ? SEL.add(el.dataset.sel) : SEL.delete(el.dataset.sel);
+  lastIdx = idx; render();
+});
+$('#bClear').addEventListener('click', () => { SEL.clear(); $('#bProg').textContent = ''; render(); });
+const pickVal = (s1, t) => { const v = $(s1).value; if (v === KEEP) return null; if (v === '__other') { const x = $(t).value.trim(); return x ? (norm(x) || x) : null; } return v; };
+$('#bApply').addEventListener('click', async () => {
+  const cs = pickVal('#bCs', '#bCsTxt'), ed = pickVal('#bEd', '#bEdTxt'), v = $('#bV').value === KEEP ? null : $('#bV').value;
+  if (cs === null && ed === null && v === null) { toast('Pick a CS, editor or verdict first.'); return; }
+  const rows = ROWS.filter(r => SEL.has(r.ad));
+  // one save per credit key (ads in the same ad set share it); ClickUp credit is locked, so those fields are skipped
+  const jobs = [], byKey = {}; let locked = 0;
+  for (const r of rows) {
+    if (cs !== null || ed !== null) {
+      const c = credit(r), vals = byKey[r.key] || (byKey[r.key] = {});
+      if (cs !== null) { if (c.cs.from === 'clickup') locked++; else vals.cs = cs; }
+      if (ed !== null) { if (c.ed.from === 'clickup') locked++; else vals.ed = ed; }
+    }
+    if (v !== null && (PS.verdict(PICKS, r.ad) || '') !== v) jobs.push({kind: 'v', key: r.ad, value: v});
+  }
+  for (const [key, vals] of Object.entries(byKey)) {
+    // skip keys already at the wanted values
+    const same = Object.entries(vals).every(([f, x]) => norm(PS.get(PICKS, key, f)) === norm(x) && (x !== 'none' || PS.get(PICKS, key, f) === 'none'));
+    if (Object.keys(vals).length && !same) jobs.unshift({kind: 'c', key, vals});
+  }
+  if (!jobs.length) { toast(locked ? 'Nothing to change (ClickUp credit is locked).' : 'Nothing to change: those ads already have that.'); return; }
+  busy = true; renderBulk();
+  let done = 0, failed = [];
+  const t0 = Date.now();
+  lastSave = Date.now();
+  for (const j of jobs) {
+    const left = jobs.length - done, eta = Math.ceil(left * 3 / 60);
+    $('#bProg').textContent = `Saving ${done + 1} of ${jobs.length}…` + (left > 10 ? ` about ${eta} min left, keep this tab open` : '');
+    const before = PICKS;
+    PICKS = j.kind === 'v' ? PS.local(PICKS, 'v', j.key, null, j.value) : PS.local(PICKS, 'c', j.key, j.vals);
+    render();
+    const res = j.kind === 'v' ? await PS.setVerdict(before, j.key, j.value) : await PS.setCredit(before, j.key, j.vals);
+    lastSave = Date.now();
+    if (res.ok) { if (res.picks) PICKS = res.picks; }
+    else { PICKS = res.picks || before; failed.push(j.key.replace(/^set:/, '')); }
+    done++; render();
+  }
+  busy = false;
+  const ok = jobs.length - failed.length;
+  $('#bProg').textContent = `${ok} of ${jobs.length} saved for everyone` + (locked ? ` · ${locked} ClickUp fields left alone` : '') + (failed.length ? ` · NOT saved: ${failed.slice(0, 5).join(', ')}${failed.length > 5 ? '…' : ''}. Press Apply again to retry.` : '');
+  if (!failed.length) SEL.clear();
+  render();
+  toast(failed.length ? `NOT saved: ${failed.length} of ${jobs.length}. Press Apply again to retry.` : `Saved for everyone: ${ok} change${ok === 1 ? '' : 's'}.`, failed.length ? 9000 : 3500);
 });
 
 /* Pick up other people's changes every 2 minutes while the tab is open. */
