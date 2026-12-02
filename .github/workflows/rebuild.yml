@@ -2,7 +2,7 @@ name: Rebuild ads data
 
 # Every day: download the scorecards' VFO daily data (refreshed each morning by Make), then rebuild
 # ads.json (all-accounts archive), lab.json (VFO lab report), creative.json (section 7) and hooks.json (each hook's opening frame
-# and first words, for any new hook) and commit them, which republishes the page.
+# and first words, for any new hook) and credit.json (credit.html, the VFO credit list) and commit them, which republishes the page.
 # Also runs when Make drops a new raw pull or the builders or tags change.
 on:
   schedule:
@@ -18,6 +18,7 @@ on:
       - 'tools/ads/creative_tags.json'
       - 'tools/ads/creative_transcripts.json'
       - 'tools/ads/hook_media.py'
+      - 'tools/ads/build_credit.py'
   workflow_dispatch:
 
 permissions:
@@ -35,12 +36,14 @@ jobs:
         run: |
           curl -fsSL https://kalajar2000.github.io/lumeo-scorecards/daily.json -o /tmp/daily.json
           curl -fsSL https://kalajar2000.github.io/lumeo-scorecards/media.json -o tools/ads/raw/media.json || echo '{}' > tools/ads/raw/media.json
+          curl -fsSL https://kalajar2000.github.io/lumeo-scorecards/data.json -o /tmp/data.json || echo '{}' > /tmp/data.json
           python3 tools/ads/daily_to_raw.py /tmp/daily.json tools/ads/raw/media.json
-      - name: Build ads.json, lab.json and creative.json
+      - name: Build ads.json, lab.json, creative.json and credit.json (VFO credit list)
         run: |
           python3 tools/ads/build.py ads.json
           python3 tools/ads/build_lab.py lab.json
           python3 tools/ads/build_creative.py creative.json
+          python3 tools/ads/build_credit.py /tmp/daily.json tools/ads/raw/media.json /tmp/data.json credit.json
       - name: Cache the speech model
         uses: actions/cache@v4
         with:
@@ -54,7 +57,7 @@ jobs:
           python3 tools/ads/hook_media.py 120
       - name: Commit if changed
         run: |
-          git add ads.json lab.json creative.json hooks.json thumbs tools/ads/hook_media.json tools/ads/raw/vfo_daily.json
+          git add ads.json lab.json creative.json credit.json credit_map.json hooks.json thumbs tools/ads/hook_media.json tools/ads/raw/vfo_daily.json
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

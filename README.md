@@ -16,3 +16,12 @@ Live: https://kalajar2000.github.io/lumeo-ads-lab-log/ (VFO lab report). All thr
 - The "What the lab says" and "What to test next" sections in `index.html` are written by hand and dated. The charts refresh on their own.
 
 Weekly scorecards live separately: https://kalajar2000.github.io/lumeo-scorecards/
+
+## VFO credit list (credit.html)
+
+Every VFO ad in one table: spend, ROAS, live since, on/off, CS, editor and verdict. Anyone with the link picks the CS and editor and it saves for everyone at once. Link: https://kalajar2000.github.io/lumeo-ads-lab-log/credit.html
+
+- `credit.json` and `credit_map.json` are rebuilt every day by `tools/ads/build_credit.py` in the "Rebuild ads data" workflow, from the scorecards' daily.json, media.json (on/off) and data.json (ClickUp credit), plus the ad set names in `tools/ads/raw/names_vfo.json` and `auto_*.json`.
+- Picks are stored in the scorecards' `picks.json` through the same Make webhook the scorecard cards use, so credit made on either page shows on both. Key = `set:<ad set name>` (credit for every ad in that ad set) or the exact ad name for ads that only ran in mixed ad sets (many concepts in one set).
+- ClickUp credit wins where a unique ClickUp task exists for the DCT (same rule as the scorecard), and the page shows it read only.
+- Ad set names come from the Meta pulls on the 1st and 15th, so ads launched since the last pull show "ad set not pulled yet" and are credited by ad name until then.

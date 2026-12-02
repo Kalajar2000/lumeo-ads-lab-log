@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Build credit.json for the VFO credit list (credit.html): one row per VFO ad, so the team can credit CS and editor.
+
+Inputs
+  daily.json   scorecards' VFO spend per ad name per day (refreshed every morning by Make)
+  media.json   scorecards' ad id, on/off (`active` = ACTIVE ads with that name), thumbnail and preview per ad name
+  data.json    scorecards' ClickUp tasks (CS / editor per DCT), shown as a hint when nobody picked yet
+  raw/names_vfo.json + raw/auto_*.json   ad id -> ad set name (Meta pulls; the auto pull runs on the 1st and 15th)
+
+Credit key (what a pick is saved under in the scorecards' picks.json)
+  Credit goes by ad set, because the ad set carries the proper name. An ad's home ad set is the ad set where it spent most
+  among ad sets that hold only one concept (one DCT number). Its key is "set:<ad set name>", so every ad in that set shares
+  the credit. Ads that only ever ran in mixed ad sets (zombie / scaling sets with many concepts) are keyed by their ad name.
+
+Verdict per ad, IDGAF rules (same numbers as build.py verdict()), pool = the whole VFO account by Monday week.
+
+Usage: build_credit.py <daily.json> <media.json> <data.json> <out credit.json>   (also writes credit_map.json next to it)
+"""
+import json, os, sys, glob, re, datetime, collections
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+BAR, SHARE, GROWTH, MIN_WEEK, MIN_TEST, KPI_MIN_PUR = 1.1, 0.10, 0.10, 500, 100, 3
+
+def parse_dct(n):
+    n = str(n)
+    for p in (r'DCT\s*#?\s*(\d{1,4})', r'^\s*V(\d{1,4})_W\d', r'^\s*Lumeo\s+(\d{2,4})\b', r'^\s*(?:batch\s*#?\s*|ad\s+)?(\d{1,4})(?!\d)'):
+        m = re.search(p, n, re.I)
+        if m: return int(m.group(1))
+    return None
+
+def concept(n):
+    d = parse_dct(n)
+    return d if d is not None else 'name:' + n.strip().lower()
+
+def monday(d):
+    t = datetime.date.fromisoformat(d)
+    return (t - datetime.timedelta(days=t.weekday())).isoformat()
+
+def verdict(weeks, acct_weeks, tot):
+    """weeks: {monday: [spend, rev]} for one ad. acct_weeks: {monday: spend} for the whole VFO account."""
+    info = dict(peak_share=0.0, peak_week=None, bt_week=None)
+    if tot['s'] < MIN_TEST: return 'Too early', info
+    ws = sorted(weeks)
+    lw = ws[0]; lsp = weeks[lw][0]
+    prev_lw = (datetime.date.fromisoformat(lw) - datetime.timedelta(days=7)).isoformat()
+    share_weeks = 0
+    for wk in ws:
+        sp, rev = weeks[wk]
+        pool = acct_weeks.get(wk, 0)
+        if pool <= 0 or sp < MIN_WEEK: continue
+        sh = sp / pool
+        if sh > info['peak_share']: info['peak_share'], info['peak_week'] = sh, wk
+        if sh < SHARE: continue
+        share_weeks += 1
+        prev = acct_weeks.get(prev_lw, 0)
+        if prev > 0: ref, ok = prev, (wk == lw or sp > lsp)
+        else: ref, ok = acct_weeks.get(lw, 0), (wk > lw and sp > lsp)
+        if ok and rev / sp >= BAR and ref > 0 and pool >= ref * (1 + GROWTH) and not info['bt_week']:
+            info['bt_week'] = wk
+    if info['bt_week']: return 'Breakthrough', info
+    if share_weeks: return 'Spend Winner', info
+    if tot['s'] and tot['r'] / tot['s'] >= BAR and tot['p'] >= KPI_MIN_PUR: return 'KPI Winner', info
+    return 'Loser', info
+
+def main():
+    daily = json.load(open(sys.argv[1]))
+    media = json.load(open(sys.argv[2])) if os.path.exists(sys.argv[2]) else {}
+    data = json.load(open(sys.argv[3])) if os.path.exists(sys.argv[3]) else {}
+    out = sys.argv[4]
+    names = daily['ads']
+
+    # spend per ad name per day / week, and the account pool per week
+    tot = collections.defaultdict(lambda: dict(s=0.0, r=0.0, p=0))
+    weeks = collections.defaultdict(lambda: collections.defaultdict(lambda: [0.0, 0.0]))
+    first, last = {}, {}
+    acct_weeks = collections.defaultdict(float)
+    for d, recs in daily['days'].items():
+        wk = monday(d)
+        for r in recs:
+            n = names[r[0]]; sp, rev, pur = r[1], r[2], r[3]
+            acct_weeks[wk] += sp
+            if 'Engagement' in n: continue
+            t = tot[n]; t['s'] += sp; t['r'] += rev; t['p'] += pur
+            w = weeks[n][wk]; w[0] += sp; w[1] += rev
+            if sp > 0:
+                first[n] = min(first.get(n, d), d); last[n] = max(last.get(n, d), d)
+
+    # ad set per ad name (spend-weighted), and the concepts in each ad set
+    set_spend = collections.defaultdict(collections.Counter)   # ad name -> {ad set: spend}
+    set_concepts = collections.defaultdict(set)                 # ad set -> concepts
+    set_names = collections.defaultdict(set)                    # ad set -> ad names
+    early = {}
+    for f in [os.path.join(HERE, 'raw', 'names_vfo.json')] + sorted(glob.glob(os.path.join(HERE, 'raw', 'auto_*.json'))):
+        if not os.path.exists(f): continue
+        for r in json.load(open(f)):
+            if len(r) < 11 or not r[9]: continue
+            n, s = r[1], r[9]
+            set_spend[n][s] += r[3] or 0
+            set_concepts[s].add(concept(n)); set_names[s].add(n)
+            if (r[3] or 0) > 0: early[n] = min(early.get(n, r[2][:10]), r[2][:10])
+
+    # ClickUp hint: unique task per DCT
+    tasks = collections.defaultdict(list)
+    for t in data.get('tasks') or []:
+        if t.get('dct'): tasks[t['dct']].append(t)
+
+    rows, keymap = [], {}
+    for n in sorted(tot, key=lambda x: -tot[x]['s']):
+        t = tot[n]
+        sets = set_spend.get(n, {})
+        pure = [(sp, s) for s, sp in sets.items() if len(set_concepts[s]) == 1]
+        any_set = max(((sp, s) for s, sp in sets.items()), default=(0, None))[1]
+        home = max(pure, default=(0, None))[1]
+        key = 'set:' + home if home else n
+        keymap[n] = key
+        v, info = verdict(weeks[n], acct_weeks, t)
+        m = media.get(n) or {}
+        since = min([x for x in (first.get(n), early.get(n)) if x], default=None)
+        dct = parse_dct(n); hint = None
+        if dct and len(tasks.get(dct, [])) == 1:
+            tk = tasks[dct][0]
+            ok = dct >= 1000
+            if not ok and tk.get('created') and since:
+                ok = since >= (datetime.datetime.fromtimestamp(int(tk['created']) / 1000, datetime.timezone.utc).date() - datetime.timedelta(days=3)).isoformat()
+            if ok and (tk.get('cs') or tk.get('editor')):
+                hint = {'cs': tk.get('cs') or '', 'ed': tk.get('editor') or '', 'url': tk.get('url') or ''}
+        rows.append({
+            'ad': n, 'set': home or any_set or '', 'key': key, 'mixed': not home and bool(any_set),
+            'spend': round(t['s'], 2), 'rev': round(t['r'], 2), 'pur': t['p'],
+            'roas': round(t['r'] / t['s'], 2) if t['s'] else 0,
+            'since': since, 'last': last.get(n), 'on': (m.get('active') or 0) > 0 if 'active' in m else None,
+            'verdict': v, 'peak': round(info['peak_share'], 3),
+            'thumb': (m.get('thumb') or m.get('thumb_src') or '') if t['s'] >= 100 else '',
+            'cu': hint,
+        })
+    # how many ads share each key, so the page can say "credit for the whole ad set (3 ads)"
+    cnt = collections.Counter(keymap.values())
+    for r in rows: r['n'] = cnt[r['key']]
+    res = {'generated_at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+           'through': daily.get('through'), 'since': min(daily['days']),
+           'account_spend': round(sum(acct_weeks.values()), 2), 'rows': rows, 'map': keymap}
+    json.dump(res, open(out, 'w'), separators=(',', ':'))
+    # small ad name -> credit key map for the scorecard (lumeo-scorecards app.js reads it)
+    json.dump({'generated_at': res['generated_at'], 'map': {k: v for k, v in keymap.items() if v != k}},
+              open(os.path.join(os.path.dirname(os.path.abspath(out)), 'credit_map.json'), 'w'), separators=(',', ':'))
+    vc = collections.Counter(r['verdict'] for r in rows)
+    print(out, len(rows), 'ads', sum(1 for r in rows if r['key'].startswith('set:')), 'keyed by ad set', dict(vc))
+
+if __name__ == '__main__':
+    main()

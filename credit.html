@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VFO ad credits</title>
+<meta name="description" content="Every VFO ad with spend, ROAS, status and verdict. Pick the CS and editor for each one; it saves for everyone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="credit.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">Lumeo · VFO ad account</div>
+      <h1>Who made each ad</h1>
+      <p class="sub">Pick the CS and the editor for every ad. It saves for everyone the moment you pick, and feeds the scorecards. Credit goes by ad set, so every ad in the same ad set gets the same credit.</p>
+    </div>
+    <nav class="hnav">
+      <a class="btn sm ghost" href="https://kalajar2000.github.io/lumeo-scorecards/">Scorecards</a>
+      <a class="btn sm ghost" href="./">Ad lab</a>
+    </nav>
+  </header>
+
+  <div class="kpis" id="kpis"></div>
+
+  <section class="tools" aria-label="Search and filters">
+    <input id="q" type="search" placeholder="Search ad, ad set or person" autocomplete="off">
+    <label>Status <select id="fOn"><option value="">All</option><option value="on">On</option><option value="off">Off</option></select></label>
+    <label>Credit <select id="fCred"><option value="">All</option><option value="missing">Missing CS or editor</option><option value="done">Fully credited</option></select></label>
+    <label>Verdict <select id="fVer"><option value="">All</option><option>Breakthrough</option><option>Spend Winner</option><option>KPI Winner</option><option>Loser</option><option>Too early</option></select></label>
+    <label>Spend <select id="fMin"><option value="0">All</option><option value="100" selected>$100+</option><option value="1000">$1K+</option><option value="5000">$5K+</option></select></label>
+  </section>
+
+  <p class="count" id="count"></p>
+
+  <div class="tablebox">
+    <table id="t">
+      <thead><tr>
+        <th data-k="ad">Ad / ad set</th>
+        <th data-k="spend" class="r">Spend</th>
+        <th data-k="roas" class="r">ROAS</th>
+        <th data-k="since">Live since</th>
+        <th data-k="on">On/off</th>
+        <th data-k="cs">CS</th>
+        <th data-k="ed">Editor</th>
+        <th data-k="verdict">Verdict</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <button class="btn sm" id="more" hidden>Show more</button>
+
+  <details class="how">
+    <summary>How this page works</summary>
+    <ul>
+      <li>Ads, spend and ROAS come from the VFO account, refreshed every morning. Only VFO, the live account.</li>
+      <li>On/off is the ad's status in Meta right now.</li>
+      <li>Credit is saved by ad set. Ads that only ran in mixed ad sets (scaling or zombie sets with many concepts) are credited one by one.</li>
+      <li>If ClickUp already has the CS and editor for that DCT, the page shows it and the scorecard uses it.</li>
+      <li>Verdicts use the team rules: share of the whole VFO account's weekly spend and the 1.1 ROAS KPI. Breakthrough = 10%+ of spend at 1.1+ ROAS while the account grew 10%+. Spend Winner = 10%+ of spend. KPI Winner = under 10% but 1.1+ ROAS with 3+ purchases. Loser = neither. Too early = under $100 spent.</li>
+    </ul>
+  </details>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="credit.js"></script>
+</body>
+</html>
