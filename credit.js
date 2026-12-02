@@ -5,13 +5,13 @@
 (async () => {
 const PICK_HOOK = 'https://hook.us2.make.com/0gz3b5w3gedfdh2ubx3ijd1v16r70j2m';
 const PICKS_API = 'https://api.github.com/repos/Kalajar2000/lumeo-scorecards/contents/picks.json?ref=main';
-/* The save webhook only accepts these names (CS for CS, editors for editor), so the dropdowns offer only them.
-   Other names (Santi, Joel as editor, ED-NA) can still show up from ClickUp or the ad set name, read only. */
+/* Team names in the dropdowns. Any other name can be typed with "Other (type a name)"; pickstore.js saves it too. */
 const CS = [['Joel','Joel'],['Victor','Victor'],['Alex','Alex'],['Richard','Richard']];
 const ED = [['Hamid','Hamid'],['Daly','Daly'],['techkidd','TechKidd'],['Eren','Eren'],['Joe','Joe']];
 const KNOWN = Object.fromEntries([...CS, ...ED].map(([v]) => [v.toLowerCase(), v]));
 KNOWN['dalydee'] = 'Daly'; KNOWN['none'] = 'none'; KNOWN['techkid'] = 'techkidd'; KNOWN['rich'] = 'Richard';
 const label = v => v === 'none' ? 'No editor' : v === 'techkidd' ? 'TechKidd' : v;
+const PS = window.PickStore;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const money = v => v >= 1000 ? '$' + (v/1000).toFixed(v >= 10000 ? 0 : 1) + 'K' : '$' + Math.round(v);
@@ -32,17 +32,19 @@ PICKS = (await loadPicks()) || {};
 
 /* Credit shown for a row: ClickUp first, then a saved pick (its key, then an old pick by ad name), then what the ad set name says. Same order as the scorecard. */
 function credit(row) {
-  const k = PICKS[row.key] || {}, a = PICKS[row.ad] || {}, cu = row.cu || {}, sn = row.sn || {};
+  const cu = row.cu || {}, sn = row.sn || {};
   const out = {};
-  for (const [f, cf] of [['cs','cs'], ['ed','ed']]) {
-    if (norm(cu[cf])) out[f] = {v: norm(cu[cf]), from: 'clickup'};
-    else if (norm(k[f])) out[f] = {v: norm(k[f]), from: 'pick'};
-    else if (norm(a[f])) out[f] = {v: norm(a[f]), from: 'pick'};
+  for (const f of ['cs', 'ed']) {
+    const pk = norm(PS.get(PICKS, row.key, f, row.ad));
+    if (norm(cu[f])) out[f] = {v: norm(cu[f]), from: 'clickup'};
+    else if (pk) out[f] = {v: pk, from: 'pick'};
     else if (norm(sn[f])) out[f] = {v: norm(sn[f]), from: 'set'};
     else out[f] = {v: '', from: ''};
   }
   return out;
 }
+/* Verdict shown: one set by hand on this page wins over the computed one. */
+const verdictOf = r => PS.verdict(PICKS, r.ad) || r.verdict;
 
 /* ---------- filters, sort, render ---------- */
 let sortK = 'spend', asc = false, limit = 150;
@@ -53,7 +55,7 @@ function filtered() {
     if (r.spend < min) return false;
     if (on === 'on' && !r.on) return false;
     if (on === 'off' && r.on) return false;
-    if (ver && r.verdict !== ver) return false;
+    if (ver && verdictOf(r) !== ver) return false;
     const c = credit(r);
     if (cr === 'missing' && c.cs.v && c.ed.v) return false;
     if (cr === 'done' && !(c.cs.v && c.ed.v)) return false;
@@ -64,7 +66,7 @@ function filtered() {
 const VORDER = {'Breakthrough':0, 'Spend Winner':1, 'KPI Winner':2, 'Loser':3, 'Too early':4};
 function sortVal(r) {
   if (sortK === 'cs' || sortK === 'ed') return (credit(r)[sortK].v || '￿').toLowerCase();
-  if (sortK === 'verdict') return VORDER[r.verdict] ?? 9;
+  if (sortK === 'verdict') return VORDER[verdictOf(r)] ?? 9;
   if (sortK === 'on') return r.on ? 0 : 1;
   if (sortK === 'ad') return r.ad.toLowerCase();
   if (sortK === 'since') return r.since || '';
@@ -79,15 +81,24 @@ function picker(row, f, c) {
     const url = row.cu && row.cu.url;
     return `<span class="cu">${esc(label(cur.v))} <a href="${esc(url)}" target="_blank" rel="noopener" title="Credit comes from the ClickUp task. Change it there.">ClickUp</a></span>`;
   }
-  const list = f === 'cs' ? [CS] : [ED], labels = f === 'cs' ? ['Creative strategists'] : ['Editors'];
-  const known = [...CS, ...ED].some(([v]) => v === cur.v) || cur.v === 'none';
+  const team = f === 'cs' ? CS : ED;
+  const known = team.some(([v]) => v === cur.v) || (f === 'ed' && cur.v === 'none');
   let h = `<select data-key="${esc(row.key)}" data-f="${f}" aria-label="${f === 'cs' ? 'CS' : 'Editor'} for ${esc(row.ad)}" class="${cur.v ? '' : 'empty'}" title="${cur.from === 'set' ? 'From the ad set name. Pick to change it.' : ''}">`;
   h += `<option value="">Pick…</option>`;
-  list.forEach((grp, i) => { h += `<optgroup label="${labels[i]}">` + grp.map(([v, l]) => `<option value="${esc(v)}"${v === cur.v ? ' selected' : ''}>${esc(l)}</option>`).join('') + `</optgroup>`; });
-  if (cur.v && !known) h += `<option value="${esc(cur.v)}" selected disabled>${esc(label(cur.v))}</option>`;
-  if (cur.v === 'none') h += `<option value="none" selected disabled>No editor</option>`;
-  h += `</select>`;
+  h += team.map(([v, l]) => `<option value="${esc(v)}"${v === cur.v ? ' selected' : ''}>${esc(l)}</option>`).join('');
+  if (f === 'ed') h += `<option value="none"${cur.v === 'none' ? ' selected' : ''}>No editor</option>`;
+  if (cur.v && !known) h += `<option value="${esc(cur.v)}" selected>${esc(label(cur.v))}</option>`;
+  h += `<option value="__other">Other (type a name)…</option></select>`;
   if (cur.from === 'set') h += `<div class="from">from ad set name</div>`;
+  return h;
+}
+function verdictCell(r) {
+  const man = PS.verdict(PICKS, r.ad), v = man || r.verdict;
+  let h = `<select class="vsel v v-${v.replace(/\s/g, '')}" data-ad="${esc(r.ad)}" aria-label="Verdict for ${esc(r.ad)}" title="${r.peak ? 'Peak share of VFO weekly spend ' + Math.round(r.peak * 100) + '%. ' : ''}Pick a verdict to set it by hand for everyone.">`;
+  h += `<option value="">${man ? 'Back to auto (' + esc(r.verdict) + ')' : esc(r.verdict)}</option>`;
+  h += PS.VERDICTS.map(x => `<option value="${esc(x)}"${x === man ? ' selected' : ''}>${esc(x)}</option>`).join('');
+  h += `</select>`;
+  if (man) h += `<div class="from">set by hand (auto: ${esc(r.verdict)})</div>`;
   return h;
 }
 function rowHtml(r) {
@@ -104,7 +115,7 @@ function rowHtml(r) {
     <td>${r.on == null ? '<span class="off">?</span>' : r.on ? '<span class="on">On</span>' : '<span class="off">Off</span>'}</td>
     <td>${picker(r, 'cs', c)}</td>
     <td>${picker(r, 'ed', c)}</td>
-    <td><span class="v v-${r.verdict.replace(/\s/g, '')}" title="${r.peak ? 'Peak share of VFO weekly spend ' + Math.round(r.peak * 100) + '%' : ''}">${esc(r.verdict)}</span></td>
+    <td>${verdictCell(r)}</td>
   </tr>`;
 }
 function renderKpis() {
@@ -131,72 +142,59 @@ document.querySelectorAll('th').forEach(th => th.addEventListener('click', () =>
 }));
 $('#more').addEventListener('click', () => { limit += 300; render(); });
 
-/* ---------- saving ---------- */
-let queue = Promise.resolve();
-const RECENT = {};   // key -> {time, pick}: my own saves, kept over the 2-minute refresh until GitHub catches up
-function save(key, f, value) {
-  const prev = Object.assign({}, PICKS[key] || {});
-  const row = ROWS.find(r => r.key === key);
-  const c = row ? credit(row) : {cs:{v:''}, ed:{v:''}};
-  // keep the other field: from this key's pick, or an old pick by ad name
-  const cur = {cs: ['pick', 'set'].includes(c.cs.from) ? c.cs.v : '', ed: ['pick', 'set'].includes(c.ed.from) ? c.ed.v : ''};
-  cur[f] = value;
-  PICKS[key] = {}; if (cur.cs) PICKS[key].cs = cur.cs; if (cur.ed) PICKS[key].ed = cur.ed;
-  RECENT[key] = {time: Date.now(), pick: PICKS[key]};
+/* ---------- saving (pickstore.js: any name, "no editor" and hand-set verdicts all save) ---------- */
+let queue = Promise.resolve(), lastSave = 0;
+function save(kind, key, f, value, what) {
+  const prev = PICKS;
+  PICKS = PS.local(PICKS, kind, key, f, value);
+  lastSave = Date.now();
   render();
-  const label = key.replace(/^set:/, '');
-  toast(`Saving ${label}…`);
-  // only names the webhook accepts go out; a name it would refuse (from the ad set name) is left off, and still shows from the ad set
-  const ok = (f2, v) => (f2 === 'cs' ? CS : ED).some(([x]) => x === v);
-  const send = {cs: ok('cs', cur.cs) ? cur.cs : '', ed: ok('ed', cur.ed) ? cur.ed : ''};
+  toast(`Saving ${what}…`);
   queue = queue.then(async () => {
-    const res = await sendPick(key, send);
-    if (res === true) { toast(`Saved for everyone: ${label} · CS ${send.cs || '–'} · Editor ${label2(send.ed)}`); return; }
-    PICKS[key] = prev; delete RECENT[key]; render();
-    toast(`NOT saved: ${label}. ${res}`, 9000);
+    const res = kind === 'v' ? await PS.setVerdict(prev, key, value) : await PS.setField(prev, key, f, value);
+    lastSave = Date.now();
+    if (res.ok) {
+      if (res.picks) PICKS = res.picks; else PICKS = PS.local(PICKS, kind, key, f, value);
+      render();
+      toast(`Saved for everyone: ${what} · ${kind === 'v' ? (value || 'back to auto') : (f === 'cs' ? 'CS ' : 'Editor ') + (value ? label(value) : '–')}`);
+      return;
+    }
+    PICKS = res.picks || prev; render();
+    toast(`NOT saved: ${what}. ${res.error} Try again in a minute.`, 9000);
   });
 }
-const label2 = v => v ? label(v) : '–';
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-/* Send one pick. The webhook answers {ok, error, picks}. Retries (up to 5 tries, backing off) when the call fails, times out
-   or two saves hit GitHub at the same moment; checks the returned picks.json really holds the new value. A refused name is not retried. */
-async function sendPick(key, send) {
-  let last = 'Check your connection and try again.';
-  for (let i = 0; i < 5; i++) {
-    if (i) await sleep(1200 * 2 ** (i - 1) + Math.random() * 800);
-    try {
-      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 25000);
-      const r = await fetch(PICK_HOOK + '?' + new URLSearchParams({ad: key, cs: send.cs, ed: send.ed}), {signal: ctl.signal, cache: 'no-store'});
-      clearTimeout(tm);
-      const j = await r.json().catch(() => null);
-      if (j && j.ok === false && /^bad /.test(j.error || '')) return 'That name is not on the team list.';
-      if (r.ok && j && j.ok) {
-        const got = (j.picks || {})[key] || {};
-        if ((got.cs || '') === send.cs && (got.ed || '') === send.ed) { if (j.picks) mergeFromServer(j.picks); return true; }
-        if (!j.picks) return true;
-        last = 'The save did not stick.';
-      } else last = (j && j.error) ? 'Error: ' + j.error : 'The save service did not answer (' + r.status + ').';
-    } catch (e) { last = 'The save service did not answer.'; }
-  }
-  return last + ' Try again in a minute.';
-}
-/* The webhook returns the whole picks.json after a save: use it to pick up everyone else's latest changes too. */
-function mergeFromServer(p) {
-  for (const [k, x] of Object.entries(RECENT)) { if (Date.now() - x.time < 300000 && !(k in p)) p[k] = x.pick; }
-  PICKS = p; render();
-}
+const short = key => key.replace(/^set:/, '');
 $('#t tbody').addEventListener('change', e => {
   const el = e.target;
   if (el.matches('select[data-key]')) {
-    save(el.dataset.key, el.dataset.f, el.value);
+    if (el.value === '__other') {
+      const inp = Object.assign(document.createElement('input'), {type: 'text', placeholder: 'Type a name, Enter to save', className: 'other'});
+      inp.dataset.key = el.dataset.key; inp.dataset.f = el.dataset.f;
+      el.replaceWith(inp); inp.focus();
+      return;
+    }
+    save('f', el.dataset.key, el.dataset.f, el.value, short(el.dataset.key));
+  } else if (el.matches('select[data-ad]')) {
+    save('v', el.dataset.ad, null, el.value, el.dataset.ad);
   }
+});
+$('#t tbody').addEventListener('keydown', e => {
+  const el = e.target; if (!el.matches('input.other')) return;
+  if (e.key === 'Escape') { render(); return; }
+  if (e.key !== 'Enter') return;
+  const v = el.value.trim(); if (!v) { render(); return; }
+  el.disabled = true;
+  save('f', el.dataset.key, el.dataset.f, norm(v) || v, short(el.dataset.key));
+});
+$('#t tbody').addEventListener('focusout', e => {
+  const el = e.target; if (el.matches('input.other') && !el.disabled) setTimeout(() => { if (document.activeElement !== el && !el.disabled) { const v = el.value.trim(); if (v) { el.disabled = true; save('f', el.dataset.key, el.dataset.f, norm(v) || v, short(el.dataset.key)); } else render(); } }, 150);
 });
 
 /* Pick up other people's changes every 2 minutes while the tab is open. */
 setInterval(async () => {
   if (document.hidden || document.activeElement && document.activeElement.matches('td select, td input')) return;
-  const p = await loadPicks(); if (!p) return;
-  for (const [k, x] of Object.entries(RECENT)) { if (Date.now() - x.time < 300000) p[k] = x.pick; else delete RECENT[k]; }
+  if (Date.now() - lastSave < 90000) return;   // GitHub can lag a few seconds behind my own save
+  const p = await loadPicks(); if (!p || Date.now() - lastSave < 90000) return;
   PICKS = p; render();
 }, 120000);
 

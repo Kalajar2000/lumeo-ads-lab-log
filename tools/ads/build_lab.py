@@ -13,6 +13,7 @@ import json, os, sys, re, collections, datetime
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import build
+from credit_names import manual_verdict
 from build import concept_key, verdict, enrich, adset_tags, week_of, load_queue, load_clickup, load_adsets
 
 WORK_MIN = 500   # a week counts as "working" at $500+ spend and ROAS at or above the KPI
@@ -169,6 +170,9 @@ def main():
         c['roas'] = c['rev'] / c['spend'] if c['spend'] else 0
         c['weeks'] = {('VFO', w): (v[0], v[1]) for w, v in c['wk'].items()}
         v, info = verdict(c, camp_weeks)
+        v_auto = v
+        mv = manual_verdict(build.load_picks()[2], [n for n, _ in c['names'].most_common()])
+        if mv: v = mv   # set by hand on the credit list
         hooks = [n for n, _ in c['names'].most_common(12)]
         at = {}
         for aset, _ in c['adsets'].most_common():
@@ -193,7 +197,7 @@ def main():
             purchases=int(c['purchases']), cpa=round(c['spend'] / c['purchases'], 2) if c['purchases'] else None,
             **vid(c['imp'], c['v3'], c['tp'], c['spend']), imp=int(c['imp']),
             share=round(c['spend'] / total, 4) if total else 0, ads=c['ads'], variants=len(c['names']),
-            first=c['first'][:10], last=c['last'][:10], verdict=v,
+            first=c['first'][:10], last=c['last'][:10], verdict=v, verdict_auto=v_auto,
             peak_share=round(info['peak_share'], 4), peak_week=info['peak_week'], share_weeks=info['share_weeks'],
             bt_week=info['bt_week'], bt_roas=info['bt_roas'],
             angle=t.get('angle') or 'untagged', avatar=t.get('avatar') or 'untagged', format=fmt,
