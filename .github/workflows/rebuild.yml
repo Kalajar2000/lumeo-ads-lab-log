@@ -8,6 +8,7 @@ on:
   schedule:
     - cron: '30 11 * * *'
   push:
+    branches: [main]   # not on work branches: there it only builds data nobody uses and can fail on push races
     paths:
       - 'tools/ads/raw/**'
       - 'tools/ads/build.py'

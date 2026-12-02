@@ -69,7 +69,11 @@
   }
   async function run(steps) {
     let picks = null;
-    for (const [ad, cs, ed] of steps) {
+    for (let i = 0; i < steps.length; i++) {
+      // GitHub needs a moment after a commit before the next one reads the new file version; back-to-back saves
+      // otherwise collide in Make (409 "does not match"). Make retries are not possible from here, so space them out.
+      if (i) await sleep(2500);
+      const [ad, cs, ed] = steps[i];
       const r = await call(ad, cs, ed);
       if (!r.ok) return {ok: false, error: r.error, picks};
       if (r.picks) picks = r.picks;
