@@ -9,7 +9,7 @@ Output: ads.json
 """
 import json, re, glob, collections, datetime, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from credit_names import set_credit, _person
+from credit_names import set_credit, _person, overrides, manual_verdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 AUTO_ANCHOR = '2026-11-24'
@@ -154,7 +154,7 @@ def load_picks():
         except Exception: picks = {}
         try: cmap = json.load(open(os.path.join(root, 'credit_map.json'))).get('map', {})
         except Exception: cmap = {}
-        _PK = (picks, cmap)
+        _PK = (picks, cmap, overrides(picks))
     return _PK
 
 def _real(v):
@@ -192,9 +192,14 @@ def enrich(c, manual, queue, cu):
         if used: tag['src'].append('Ad set name')
     # CS / editor (Santi, 2 Dec): ClickUp first, then a saved pick, then the CS- / ED- part of the ad set name,
     # and the Brief Queue sheet only when none of those says.
-    picks, cmap = load_picks()
+    picks, cmap, ov = load_picks()
     for n in c['names']:
         pk = dict(picks.get(n) or {}); pk.update({f: v for f, v in (picks.get(cmap.get(n, n)) or {}).items() if _real(v)})
+        for f in ('cs', 'ed'):   # any name typed on the credit list ("none" = no editor) beats the normal pick
+            v = ov[f].get(cmap.get(n, n)) or ov[f].get(n)
+            if v and not tag['cs' if f == 'cs' else 'editor']:
+                if v.lower() == 'none': tag['cs' if f == 'cs' else 'editor'] = 'none'
+                else: pk[f] = v
         if not tag['cs'] and _real(pk.get('cs')): tag['cs'] = _real(pk['cs'])
         if not tag['editor'] and _real(pk.get('ed')): tag['editor'] = _real(pk['ed'])
     for aset, _ in (c.get('adsets') or collections.Counter()).most_common():
@@ -343,6 +348,9 @@ def main():
     for c in concepts.values():
         c['roas'] = c['rev'] / c['spend'] if c['spend'] else 0
         c['verdict'], c['vinfo'] = verdict(c, camp_weeks)
+        mv = manual_verdict(load_picks()[2], [n for n, _ in c['names'].most_common()])
+        c['verdict_auto'] = c['verdict']
+        if mv: c['verdict'] = mv   # set by hand on the credit list
         hooks = [n for n, _ in c['names'].most_common(12)]
         at = {}
         for aset, _ in c['adsets'].most_common():
@@ -355,7 +363,7 @@ def main():
             hook_rate=round(c['v3'] / c['imp'], 4) if c['imp'] and c['v3'] else None,
             share=round(c['spend'] / total, 4) if total else 0,
             ads=c['ads'], variants=len(c['names']), names=hooks, first=c['first'], last=c['last'],
-            accounts=sorted(c['accts']), verdict=c['verdict'],
+            accounts=sorted(c['accts']), verdict=c['verdict'], verdict_auto=c['verdict_auto'],
             peak_share=round(c['vinfo']['peak_share'], 4), peak_week=c['vinfo']['peak_week'], share_weeks=c['vinfo']['share_weeks'], bt_week=c['vinfo']['bt_week'], bt_roas=c['vinfo']['bt_roas'], kpi=c['vinfo']['kpi'],
             angle=t.get('angle') or 'untagged', avatar=t.get('avatar') or 'untagged', format=t.get('format') or 'untagged',
             desc=t.get('desc', ''), tag_src=t.get('src', ''), cs=t.get('cs', ''), editor=t.get('editor', ''), concept=t.get('concept', ''),

@@ -47,3 +47,7 @@ td select.empty{border-color:var(--gold3);color:var(--gold1)}
 .toast.on{opacity:1;transform:translateX(-50%)}
 .from{font-size:11px;color:var(--muted);margin-top:2px}
 .toast.bad{border-color:var(--low);color:#fff;background:#4a1f1b}
+select.vsel{border:0;font:inherit;font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;cursor:pointer;width:auto}
+select.vsel option{background:var(--panel2);color:var(--ink)}
+td input.other{width:160px}
+td .vsel+.from{max-width:150px}

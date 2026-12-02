@@ -30,3 +30,29 @@ def set_credit(name):
 def set_dct(name):
     m = re.search(r'DCT\s*#?\s*(\d{1,4})', name or '', re.I)
     return int(m.group(1)) if m else None
+
+def overrides(picks):
+    """Names and verdicts written into picks.json keys (see pickstore.js): "~cs~<key>~<name>", "~ed~<key>~<name>",
+    "~v~<ad name>~<verdict>". The Make save webhook only accepts team names in its fields, so any other name goes in the key.
+    -> {'cs': {key: name}, 'ed': {key: name}, 'v': {ad name: verdict}}"""
+    out = {'cs': {}, 'ed': {}, 'v': {}}
+    for k in picks or {}:
+        m = re.match(r'^~(cs|ed|v)~(.*)~([^~]*)$', k)
+        if m: out[m.group(1)][m.group(2)] = m.group(3)
+    return out
+
+PY_VERDICT = {'Breakthrough': 'breakthrough', 'Spend Winner': 'spend-winner', 'KPI Winner': 'kpi-winner', 'Loser': 'loser', 'Too early': 'untested'}
+
+def manual_verdict(ov, names, py=True):
+    """Verdict set by hand for any of these ad names (biggest first), '' if none. Names match with " - Copy" dropped.
+    py=True returns build.py's labels (spend-winner, ...); False the page labels (Spend Winner, ...)."""
+    v = _manual(ov, names)
+    return PY_VERDICT.get(v, '') if py else (v if v in PY_VERDICT else '')
+
+def _manual(ov, names):
+    norm = lambda n: re.sub(r'\s*-\s*Copy.*$', '', n or '').strip()
+    by = {norm(a): v for a, v in (ov.get('v') or {}).items()}
+    for n in names:
+        if n in ov.get('v', {}): return ov['v'][n]
+        if norm(n) in by: return by[norm(n)]
+    return ''
