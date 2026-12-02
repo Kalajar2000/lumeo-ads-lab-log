@@ -1,0 +1,47 @@
+/* VFO credit list. Reuses tokens from style.css. */
+.hnav{display:flex;gap:8px;flex-wrap:wrap}
+.btn.ghost{background:transparent}
+.sub{color:var(--muted);max-width:760px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+.kpi b{display:block;font-family:var(--f-display);font-weight:800;font-size:30px;line-height:1.05}
+.kpi span{font-size:13px;color:var(--muted)}
+.bar{height:6px;background:var(--panel2);border-radius:3px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold1),var(--gold2))}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+section.tools{display:flex;flex-direction:row;flex-wrap:wrap;gap:10px;align-items:center;padding:0;background:none;border:0}
+.tools label{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:14px}
+.tools input,.tools select,td select,td input{font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+#q{flex:1 1 240px;min-width:0}
+.count{color:var(--muted);font-size:14px;margin:-18px 0 -18px}
+
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:980px;font-size:14px}
+th{position:sticky;top:0;background:var(--panel2);text-align:left;font-family:var(--f-display);font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:13px;color:var(--muted);padding:10px;cursor:pointer;white-space:nowrap;user-select:none}
+th.sorted{color:var(--gold2)}
+th.sorted::after{content:" ↓"} th.sorted.asc::after{content:" ↑"}
+td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:middle}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.adcell{display:flex;gap:10px;align-items:center;min-width:260px;max-width:420px}
+.adcell img{width:40px;height:40px;object-fit:cover;border-radius:6px;background:var(--panel2);flex:none}
+.adcell .ph{width:40px;height:40px;border-radius:6px;background:var(--panel2);flex:none}
+.adname{font-weight:600;word-break:break-word}
+.setname{color:var(--muted);font-size:12px;word-break:break-word}
+.setname em{font-style:normal;color:var(--gold2)}
+.on{color:var(--good);font-weight:600} .off{color:var(--muted)}
+.roas-good{color:var(--good)} .roas-mid{color:var(--mid)} .roas-low{color:var(--low)}
+td select,td input{width:140px;padding:6px 8px}
+td select.empty{border-color:var(--gold3);color:var(--gold1)}
+.cu{font-size:13px} .cu a{color:var(--muted)}
+.v{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;background:var(--panel2);color:var(--muted)}
+.v-Breakthrough{background:linear-gradient(90deg,var(--gold1),var(--gold2));color:#1d1405}
+.v-Spend.Winner,.v-SpendWinner{background:var(--silver2);color:#111}
+.v-KPIWinner{background:#1f4d33;color:var(--good)}
+.v-Loser{background:#4a1f1b;color:var(--low)}
+.saving{opacity:.6}
+#more{align-self:center}
+.how{color:var(--muted);font-size:14px}
+.how summary{cursor:pointer;color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(30px);opacity:0;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 16px;transition:.2s;max-width:calc(100% - 32px);pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
