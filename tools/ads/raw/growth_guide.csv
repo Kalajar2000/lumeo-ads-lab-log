@@ -1,638 +1,697 @@
-DCT #,AUTHOR
-1,Joel
-19,Richard
-20,Richard
-21,Joel
-21,Joel
-22,Joel
-22,Joel
-23,Joel
-23,Joel
-24,Joel
-24,Richard
-25,Joel
-25,Richard
-26,Joel
-26,Richard
-27,Joel
-27,Joel
-28,Joel
-28,Joel
-29,Joel
-29,Joel (+Marcos)
-30,Joel
-30,Richard
-31,Joel
-31,Richard
-32,Joel
-32,Richard
-33,Joel
-33,Joel (+Marcos)
-34,Joel
-34,Joel (+Marcos)
-35,Joel
-35,Richard
-36,Joel
-36,Suleiman
-37,Joel
-37,Suleiman
-38,Suleiman
-39,Joel
-40,Joel
-41,Joel
-42,Joel
-43,Joel
-44,Joel
-45,Joel
-46,Joel
-47,Joel
-48,Joel
-49,Joel
-50,Richard
-51,Joel
-52,Richard
-53,Richard
-54,Joel
-55,Suleiman (+Daly)
-56,Suleiman (+Daly)
-57,Joel
-64,Joel
-65,Richard
-66,Joel
-66,Suleiman (+Daly)
-67,Joel
-67,Joel
-68,Joel
-68,Joel
-69,Joel
-69,Joel
-70,Joel
-70,Joel
-71,Joel
-71,Richard
-72,Richard
-73,Richard
-74,Richard
-87,Richard
-88,Joel
-89,Joel
-90,Joel
-91,Joel
-92,Joel
-93,Joel
-94,Joel
-95,Joel
-96,Joel
-97,Joel
-98,Joel
-99,Richard 
-100,Joel
-100,Richard 
-101,Joel
-101,Richard 
-102,Joel
-102,Joel
-103,Joel
-103,Joel
-104,Joel
-104,Joel
-105,Joel
-105,Joel
-106,Joel
-106,Joel
-107,Joel
-107,Joel
-108,Joel
-108,Joel
-109,Joel
-109,Joel
-110,Joel
-110,Richard 
-111,Joel
-111,Joel
-112,Joel
-113,Joel
-114,Joel
-115,Joel
-116,Richard
-117,Richard
-118,Richard 
-119,Suleiman (+Daly)
-120,Suleiman (+Daly)
-121,Suleiman (+Daly)
-122,Suleiman (+Daly)
-123,Suleiman (+Techkidd)
-124,Suleiman (+Techkidd)
-125,Richard + Ibad
-140,Richard + Ibaad
-141,Richard + TechKid
-145,Suleiman
-146,Suleiman
-147,Suleiman
-147,Suleiman
-148,Suleiman
-148,Suleiman
-149,Suleiman
-149,Suleiman
-150,Suleiman
-150,Suleiman
-151,Suleiman
-151,Suleiman
-152,Richard + Ibaad
-152,Suleiman
-153,Richard + TechKid
-153,Suleiman
-154,Richard 
-154,Joel
-155,Joel
-156,Joel
-157,Joel
-158,Richard 
-158,Richard 
-159,Richard 
-159,Suleiman 
-160,Joel
-161,Suleiman
-162,Joel
-163,Suleiman
-164,Joel
-165,Suleiman
-166,Suleiman 
-167,Suleiman
-168,Suleiman
-171,Richard 
-172,Richard 
-173,Joel
-173,Richard 
-174,Joel
-175,Joel
-176,Joel
-177,Joel
-178,Joel
-179,Joel
-180,Joel
-180,Suleiman 
-181,Joel
-181,Suleiman 
-182,Joel
-182,Suleiman
-183,Joel
-184,Joel
-183,Suleiman
-184,Joel
-185,Joel
-184,Suleiman
-185,Richard 
-185,Suleiman
-186,Richard 
-186,Suleiman
-187,Richard 
-187,Suleiman
-188,Richard
-189,Richard 
-190,Richard
-191,Richard
-192,Richard
-193,Joel
-199,Richard + Ibaad
-200,Joel
-201,Joel
-202,Joel
-203,Joel
-204,Joel
-204,Suleiman
-205,Joel
-205,Richard
-206,Joel
-206,Ricahrd
-207,Joel
-207,Richard
-208,Joel
-208,Suleiman 
-209,Richard + TechKid
-210,Richard + Hamid
-211,Suleiman + Daly
-212,Suleiman + Daly
-213,Suleiman + Daly
-214,Suleiman +Techkidd
-215,Richard 
-216,Richard
-217,Richard
-218,Richard
-219,Ricahrd
-220,Richard
-221,Suleiman
-223,Richard 
-224,Richard 
-228,Richard 
-229,Richard 
-230,Joel
-230,Richard
-231,Joel
-231,Richard
-232,Joel
-232,Richard
-233,Richard
-234,Richard
-235,Richard 
-236,Richard 
-237,Richard 
-237,Suleiman
-238,Richard
-238,Suleiman
-239,Richard
-239,Suleiman
-239,Richard + TechKid
-240,Joel
-240,Richard_Hamid
-241,Joel
-241,Centi_Techkid
-242,Joel
-242,Richard + daly
-243,Joel
-243,Richard
-244,Joel
-244,Richard
-245,Richard
-246,Richard 
-247,Richard 
-248,Richard
-249,Richard 
-251,Richard
-252,Richard
-253,Richard
-254,Richard
-255,Richard
-256,Richard
-257,Richard
-265,Richard
-266,Richard
-267,Joel
-267,Richard
-268,Joel
-268,Richard
-269,Joel
-269,Richard
-270,Joel
-270,Richard
-271,Joel
-271,Richard
-272,Joel
-272,Richard
-273,Joel
-273,Richard
-274,Richard
-275,Richard
-276,Richard 
-277,Richard
-277,Richard+techkid
-278,Joel
-279,Joel
-280,Joel
-281,Joel
-282,Richard 
-283,Richard
-284,Richard 
-285,Richard _ Hamid
-286,Richard
-287,Richard
-288,Richard
-289,Joel
-290,Joel
-291,Joel
-292,Joel
-299,Richard + Techkid
-300,Richard+Daly
-301,Joel
-301,Richard
-302,Joel
-302,Richard
-303,Joel
-303,Richard
-304,Joel
-304,Richard
-305,Joel
-305,Richard
-306,Richard
-307,Joel
-308,Joel
-309,Joel
-310,Richard
-311,Richard
-312,Richard
-319,Richard
-320,Joel
-321,Joel
-321,Joel
-322,Joel
-323,Joel
-324,Joel
-324,Richard+hamid
-325,Joel
-326,Joel
-327,Joel
-327,Richard
-328,Joel
-328,Richard 
-329,Joel
-330,Joel
-332,Richard
-333,Richard
-334,Joel
-334,Richard 
-335,Joel
-335,Richard
-336,Joel
-336,Richard
-337,Richard
-338,Richard + TechKid
-339,Richard
-340,Richard
-341,Richard
-342,Richard
-343,Richard
-344,Richard
-345,Richard
-346,Richard
-347,Richard
-348,Richard
-349,Joel
-350,Joel
-351,Richard + techkid
-351,Joel
-352,Joel
-353,Joel
-354,Richard + TechKid
-355,Joel + Daly
-356,Joel + Daly
-357,Joel + Daly
-358,Joel + Hamid
-359,Joel + Hamid
-360,Joel + Hamid
-361,Joel + Techkid
-362,Joel + Techkid
-355,Richard + Techkid
-356,Richard + Techkid
-357,276(HeadlineIT)
-358,Joel
-359,Joel
-360,Joel
-361,Joel
-362,Joel
-363,Joel
-364,Joel
-365,Joel
-366,Joel
-367,Richard + Techkid
-368,Richard + Techkid
-369,Richard + techkid
-370,Richard + Hamid
-371,Richard + techkid
-372,Richard 
-373,Joel + Daly
-374,Joel + Daly
-375,Joel + Daly
-376,Joel + Daly
-377,Joel + Daly
-378,Joel + Hamid
-379,Joel + Hamid
-380,Richard 
-381,Richard
-382,Richard
-383,Joel
-384,Joel
-385,Joel
-386,Joel
-387,Joel
-388,Joel
-389,Joel
-390,Joel
-391,Joel
-392,Richard
-393,Joel
-394,Richard
-395,Joel
-396,Richard
-397,Richard 
-398,Richard
-399,Richard
-400,Richard
-401,Richard
-402,Richard
-403,Tekhan
-404,Richard
-405,Richard
-406,Richard
-407,Richard
-408,Richard
-409,Richard
-410,Joel
-411,Joel
-412,Joel
-413,Joel
-414,Joel
-415,Joel
-416,Joel
-417,Joel
-418,Richard + techkid
-419,Joel
-420,Joel + Daly
-421,Joel + Daly
-422,Joel + Daly
-423,Joel + Daly
-424,Joel + Daly
-425,Ricahrd 
-426,Richard
-427,Richard + techkid
-428,Richard + techkid
-429,Joel + Hamid
-430,Joel + Hamid
-431,Richard
-432,Richard
-433,Richard
-434,Joel
-435,Joel
-436,Joel
-437,Joel
-438,Joel
-439,Joel
-440,Joel
-441,Joel
-442,Joel
-443,Joel
-444,Joel
-445,Richard 
-446,Richard + hamid
-447,Richard 
-448,Richard 
-449,Richard 
-450,Richard 
-451,Ricahrd 
-452,Richard
-453,Joel + Daly
-454,Joel + Daly
-455,Joel + Daly
-456,Joel + Daly
-457,Joel + Daly
-458,Joel + Hamid
-459,Joel + Hamid
-460,Joel + Hamid
-461,Joel + Hamid
-462,Richard + daly 
-463,Richard + daly 
-464,Richard + hamid
-465,Joel
-466,Joel
-467,Joel
-468,Joel
-469,Joel
-470,Joel
-471,Richard 
-472,Richard 
-473,Richard 
-474,Richard 
-475,Richard
-476,Richard
-477,Joel + Daly
-478,Joel + Daly
-479,Joel + Daly
-480,Joel + Daly
-481,Joel + Daly
-482,Joel + Hamid
-483,Joel + Hamid
-484,Joel + Hamid
-485,Joel + Hamid
-486,Richard +daly
-487,Richard+daly
-488,Richard+techkid
-489,Richard+techkid
-490,Richard + Hamid
-491,Richard+hamid
-492,Richard+hamid
-493,Richard + techkid
-494,Richard 
-495,Richard
-496,Richard
-497,Richard
-498,Richard
-499,Richard
-500,Joel
-501,Joel
-502,Joel
-503,Joel
-504,Joel
-505,Joel
-506,Joel
-507,Joel
-508,Joel
-509,Joel
-510,Joel
-511,Richard
-512,Richard 
-513,Richard
-514,Richard
-515,Richard
-516,Richard
-517,Joel
-518,Joel
-519,Joel
-520,Joel
-521,Joel
-522,Joel
-523,Joel
-524,Joel
-525,Joel
-526,Joel
-527,Joel
-528,Joel
-529,Joel
-530,Joel
-531,Joel
-532,Joel
-533,Joel
-534,Joel
-535,Joel
-536,Joel
-537,Joel
-538,Joel
-539,Joel
-540,Joel
-541,Joel
-542,Joel
-543,Joel
-544,Joel
-545,Joel
-546,Richard
-547,Joel
-548,Joel
-549,Joel
-550,Joel
-551,Joel
-552,Richard
-553,Richard
-554,Richard
-555,Richard
-556,Richard+techkid
-557,Richard
-558,Richard
-559,Richard
-560,Richard
-561,Richard
-562,Ricahrd 
-563,Joel
-564,Joel
-565,Joel
-566,Joel
-567,Joel
-568,Richard
-569,Richard
-570,Richard
-571,Joel + Daly
-572,Joel + Daly
-573,Joel + Techkid
-574,Joel + Techkid
-575,Richard
-576,Richard + daly 
-577,Joel
-578,Joel
-579,Joel
-580,Joel
-581,Joel
-582,Joel
-583,Joel
-584,Joel
-585,Joel
-586,Joel
-587,Joel
-589,Joel
-590,Joel
-591,Ricahrd + techkid
-592,Joel + Daly
-593,Joel + Daly
-594,Richard + daly 
-595,Richard
-596,Richard
-597,Richard
-598,Richard + Hamid
-599,Richard + techkid
-600,Joel
-601,Joel
-602,Joel
-603,Joel
-604,Joel
-605,Joel
-606,Joel
-607,Joel
-608,Joel
-609,Joel + Daly
-610,Richard
-611,Richard
-612,Richard + Techkid
-613,Joel
-614,Joel
-615,Joel
-616,Joel
-617,Joel
-618,Joel
-619,Joel
-620,Joel
+xf,UPVOTE,Batch #,DCT #,DATE ADDED,AUTHOR,AD CONCEPT,DESIRE/CORE AVATAR,SUB AVATAR,ANGLE(S),AUTHORITY,MECHANISM,BREAKTHROUGH MEMO ,What are you creating/testing and what gives you confidence that this test will improve overall performance?,AWARENESS LEVEL,FILE TYPE,AD TYPE,LINK TO BRIEF,LINK TO AD,RESULTS,LEARNINGS,ITERATION? (Y/N),Ad Variable,Test Result,Learnings
+Learning,,Batch 1,1,4/15/2026,Joel,Review 1,I want my c*m to taste better,Partner doesn’t enjoy it & complains (experience),,,,,,Product Aware,🖼️ Static,💡 Ideation,,https://www.facebook.com/61573289802430/posts/122103045566776326/,Loser,"Customer language variation did the best - saying cum tastes like ""bleach"" did better than rest. This is because men can relate to being told this as bleach is a common descriptor.",N,,,"24th Oct 11am CET: Started running on 22nd Oct, so it's running 2 days now, didn't get any spend so far in any campaign"
+Learning,+1,Batch 4,19,05/09/2026,Richard,Sub avatar test,I want my c*m to taste better,"Sub Avatar 1: Wants to impress partner/give them good exp (desire) 
+Seeks relationships with women (behaviour)
+
+Sub Avatar 2: Partner does not enjoy the taste of their cum (experience) 
+Seeks relationships with women (behaviour) 
+
+
+",makes partner enjoy swallowing,,,,"We are testing the avatar with experience of bad taste already told them by their girlfriend or wife. Against the avatar, where they just their girlfriend may not have told them that it tastes bad, but they have a desire to improve it to impress them (basically different awareness levels unaware and problem aware). We are also testing whether loss aversion will converge stronger than opportunity. ",Problem Aware,🖼️ Static,💡 Ideation,,,Loser,,N,,,"24th Oct 11am CET: Started running on 22nd Oct, so it's running 2 days now, didn't get any spend so far in any campaign"
+Learning,,Batch 5,20,05/10/2026,Richard,sub avatar test,I want my c*m to taste better,"
+
+Sub Avatar 2: Partner does not enjoy the taste of their cum (experience) 
+Seeks relationships with men (behaviour)",makes her enjoy swallowing,,,,we are testing avatar the gay and straight versions. A classic feature point out that describes what each ingrideint does with semen volume included as well. The headlines are also trying to infer that they will really be eager to swallow without saying in.,Solution Aware,🖼️ Static,💡 Ideation,,,Loser,,N,,,
+Learning,,Batch 3,21,5/2/2026,Joel,,,,,,,,,,🎬 Video,💡 Ideation,,,Loser,,"Y
+- 2 gummies will turn any spitter into 
+- make any spitter swallow with just 2 gummies a day
+- get more head with 0 pineapple required
+- ""Pineapple juice works. These work better.""",,,
+Learning,,Batch 6,21,05/11/2026,Joel,,I want my c*m to taste better,Sub Avatar: Want to be a better lover (desire),,,,,,,,,,,Loser,,"Y
+- How long does it take pineapple to change your taste?
+- Does pineapple actually work? yes but...
+- 20 pinapples vs 1 gummy
+- 2 gummies = 13 cips of pineapple jiuce",,,
+Learning,,Batch 3,22,5/2/2026,Joel,,,,,,,,,,🎬 Video,💡 Ideation,,,Loser,,"Y
+- does size matter? yes, but taste matters just as much
+- size matters, taste matters more
+
+x%",,,
+Learning,,Batch 6,22,05/11/2026,Joel,,I want my c*m to taste better,Sub Avatar: Want to be a better lover (desire),,,,,,,,,,,Loser,,N,,,
+Learning,,Batch 3,23,5/2/2026,Joel,,,,,,,,,,🖼️ Static,💡 Ideation,,,Loser,,,,,
+Learning,,Batch 6,23,05/11/2026,Joel,,I want my c*m to taste better,,,,,,,,,,,,Loser,,,,,
+Learning,,Batch 3,24,5/2/2026,Joel,,,,,,,,,,🖼️ Static,💡 Ideation,,,Loser,,,,,
+Learning,,Batch 7,24,05/12/2026,Richard,News article one.(subavatar test for girls perspective),I want to please my partner by enjoying his cum,"Sub avatar: hates the taste of their partners cum (experience), seeks relationships with men (behaviour) ",being able to please partner by enjoying their secretions,,,,we are testing whether the avatar from the perspective of buying FOR their partner will resonate. Most of the reddit threads are complaining that the cum taste is bad and they want to do to please their partner. ,Problem Aware,🖼️ Static,💡 Ideation,,,Loser,,,,,
+Learning,,Batch 3,25,5/2/2026,Joel,,,,,,,,,,🖼️ Static,💡 Ideation,,,Loser,,,,,
+Learning,,Batch 8,25,05/14/2026,Richard,Nutella one (sub avatar/angle test),I want to impress my partner vs I want my partner to swallow to make me feel desired,Testing sub avatar 1 against 2 from learnings of the main spender,"makes her enjoy swallowing, can impress/please her",,,,We are testing the iteration of our current spender (emoji face) do our hypothesis in the analysis actually make sense. We also threw in one from her perspective to test with the batch above for more creative variation to rule out possible execution issues. Testing hypothesis 1 and 4 here rest will test next concept,Problem Aware,🖼️ Static,💡 Ideation,,,Breakthrough,,,,,
+Learning,,Batch 3,26,5/2/2026,Joel,,,,,,,,,,🖼️ Static,💡 Ideation,,,Loser,,,,,
+Learning,,Batch 9,26,5/16/2026,Richard,KaloWinner Iteration (continuing to test subavatars ,I want my c*m to taste better,partner mentions cum tastes bad/doesnt swallow,makes you look impressive in bed,,,,,,,,,LUMEO - Research Hub (taste + vol),Loser,"This ad we're going to go through just because it starts with volume and that's the angle that's working for us. I'm going to be reviewing volume ads. So the hook here starts with a blue bottle dripping some glue out. I think compared to the rest of the brands in this niche, it's a very strong sexual hook. So this one, this hook doesn't work as well, so that's why I think it has low predictive engagement. These also all have the negative framing, which we can test, but in this niche it seems like most people do positive framing. And also, I feel like complaining to friends or making fun of the finish is less of a fear and it's more rare. I think it's usually making fun of the performance. Usually, I feel like guys may not believe that the nut itself can make her wish she was still with her ex. Like, the nut is not the main part that impresses her in bed. ",,,,
+Learning,,Batch 3,27,5/2/2026,Joel,,,,,,,,,,🖼️ Static,💡 Ideation,,,Loser,,,,,
+Learning,,Batch 10,27,5/23/2026,Joel,Kalo Iterations,I want to be better at sex,Experience --> can't get hard and lacking blood flow,makes you look impressive in bed,,,,Seems to be doing well on Kalo for a similar testosterone brand. We are testing to see if we can position the sexual desire from testosterone gummies and stand out as the supplement that targets the sex desire specifically as opposed ot just being a side effect.,Unaware,🎬 Video,🔄 Iteration,,,Loser,,N,,,
+Learning,,Batch 2,28,4/29/2026,Joel,3 stages,I want my partner to give more head/swallow,Oral sex frequency has dropped (experience) and feel they lost something (emotion),,,,,,Problem Aware,🖼️ Static,💡 Ideation,,https://www.facebook.com/61573289802430/posts/122108751140776326/,Loser,,,,,
+Learning,,Batch 10,28,5/23/2026,Joel,Kalo Iterations,I want to be better at sex,"Experience --> is not having bad performance in bed (cant get hard, cant last long, etc.)",makes you look impressive in bed,,,,Lists out the symptoms so people who are experiencing issues in bed so anyone who experiences any of them will feel like they relate. Also testing the general angle to see if we can push the 5-in-1 benefit,Problem Aware,🎬 Video,🔄 Iteration,,,Spend Winner,,N,,,
+Learning,,Batch 2,29,4/29/2026,Joel,tiktok objection,I want my c*m to taste better,"Has tried pineapple but doesn’t work (experience) and is trying to do something to make it better (behavior)
+",,,,,,Solution Aware,🖼️ Static,💡 Ideation,,https://www.facebook.com/61573289802430/posts/122108751374776326/,Loser,,N,,,
+Learning,,Batch 10,29,5/23/2026,Joel (+Marcos),Kalo Iterations,I want to get harder/longer erections,"Experience --> is having bad blood flow with erections AND/OR 
+having libido issues AND/OR
+has performance anxiety",Symptom call outs into recommendations,,,,Testing a video thats doing well on Kalodata. Taking the hook/beginning part and stitching our solution to the back of it.,,🎬 Video,🔄 Iteration,,,Loser,,N,,,
+Learning,,Batch 2,30,4/29/2026,Joel,emoji face,I want my partner to give more head/swallow,Oral sex frequency has dropped (experience) and feel they lost something (emotion),,,,,,Problem Aware,🖼️ Static,💡 Ideation,,https://www.facebook.com/61573289802430/posts/122108751074776326/,Breakthrough,"Hits on the desire that the girl will swallow and that's our promise. Is also very visual, as you can see the image of her swallowing. Shows the before and after emojis that show case a disgusting face vs a seductive face. Easily draws connection that when you taste sweet, she will swallow. ",,,,
+Learning,,BATCH11,30,5/22/2026,Richard,25 Video,I want to impress my partner vs I want my partner to swallow to make me feel desired,"still don't know which one, as the winner targets both so we just made it more general","makes her enjoy swallowing, can impress/please her",,,," We are testing a video version of this, so number 25 did well. If we do a video version, it might convert even better. We're also doing it from a female perspective to increase the possible conversion because that is more of the core desire that men have. ",Problem Aware,🎬 Video,🔄 Iteration,,,Loser,,,,,
+Learning,,Batch 2,31,4/29/2026,Joel,email,I want my c*m to taste better,Want partner to have a good experience (desire),,,,,,Product Aware,🖼️ Static,💡 Ideation,,https://www.facebook.com/61573289802430/posts/122108751464776326/,Loser,"Super down the funnel - is more testimonial style. Again, could be better in the future, but for now because its a new brand, people are not familiar and so doesn't really do antyhing to convert",,,,
+Learning,,BATCH 12,31,5/23/2026,Richard,Sub Avatar test ,I want my partner to swallow,"Behaviour --> drinks coffee, smokes, , experience (girlfriend doesnt like their cum and won't swallow)",makes her enjoy swallowing,,,,"We were testing these sub-avatars that involve drinking coffee, eating high protein diets, and the gay avatar. This template is used by First Day, and this is their big winning ad by far. We're trying to copy kind of the style and the reason why it works.
+
+The reason why it worked for them was because it basically named a mechanism, a new mechanism, essentially where the root cause of teen angriness is actually hidden hunger. Now we're trying to say that the root cause of her not swallowing is because of your diet (diet/daily habits as the new mechanism, which is making your cum taste bad. ",Problem Aware,🖼️ Static,💡 Ideation,,,Loser,,,,,
+Learning,,Batch 2,32,4/29/2026,Joel,just 2,I want my partner to give more head/swallow,Oral sex frequency has dropped (experience) and feel they lost something (emotion),,,,,,Problem Aware,🖼️ Static,💡 Ideation,,https://www.facebook.com/61573289802430/posts/122108751632776326/,Loser,Avatar is people who drink coffee and know thats its affecting blowjobs. Uses 'authority' figure but doesn't really target the deeper desire of why you want to taste better. ,,,,
+Learning,,BATCH 12,32,5/23/2026,Richard,Sub Avatar test ,I want my c*m to taste better,This one could be ether to impress her or to feel wanted (both) ,"makes her enjoy swallowing, can impress/please her",,,,"This is more of an unaware angle where we call out the avatars, whereas it's unaware. We're trying to educate them based on their daily habits. For iterations of 25 (2 of them). Also kind of names diet as the root cause of why they're not swallowing and blaming it on their daily habit, which is the avatar itself. ",Unaware,🖼️ Static,💡 Ideation,,,Loser,,,,,
+Learning,,Batch 1,33,4/15/2026,Joel,taste matters,,,,,,,,Unaware,🖼️ Static,💡 Ideation,,https://www.facebook.com/61573289802430/posts/122103045842776326/?dco_ad_token=AarArzBiNM7Ns2xcTiNvXofTeiK7MwAWpe_-gHErf_2AwPbbemtRpX-uoHbLrQkUkpjRFLQBQtOYWXta&dco_ad_id=120244626793070787,Loser,"Unaware ad, so its harder to convert. The hook is def good, but doesn't really have a deeper desire where customers can put themselves in that position. It's more of a ""so what?"". Like so what if they care how you taste more than your size. It could also be harder to believe. 
+
+also harder to believe that people care about taste more than size. or people think that taste doesnt matter as much",,,,
+Learning,,Batch 13,33,5/24/2026,Joel (+Marcos),,,,,,,,,,,,,,Loser,,,,,
+Learning,,Batch 1,34,4/15/2026,Joel,us vs them 1,I want my c*m to taste better,"Has tried pineapple but doesn’t work (experience) and is trying to do something to make it better (behavior)
+",,,,,,Solution Aware,🖼️ Static,💡 Ideation,,https://www.facebook.com/61573289802430/posts/122103045104776326/,Loser,"More solution aware, people who want to use pineapple to taste better. Reason doesnt work is because it goes against their belief as pineapple is very commonly known to make it taste better. So to go against the grain, need to establish either:
+1. authority figure | 2. education | 3. address the belief straight up",,,,
+Learning,,Batch 13,34,5/24/2026,Joel (+Marcos),,,,,,,,,,,,,,Loser,,,,,
+Learning,,Batch 1,35,4/15/2026,Joel,& Still,I want my partner to give more head/swallow,Want partner to swallow (desire),,,,,,Solution Aware,🖼️ Static,💡 Ideation,,https://www.facebook.com/61573289802430/posts/122103045302776326/?dco_ad_token=AareCNrTKEm6wECp-5Fsvnln7MjnuZxGG8KKPqC8qt-h6CdsAlxkJWEQe2paSlMI-14XfjrB0R8kYcHD&dco_ad_id=120244626088430787,Spend Winner,"Spend winner, but not profitable ROAS. Headline that won is ""skip the pineapple juice. she'll still swallow"". For this ad, the ""skip the pineapple juice"" is a common thing that people know to be a way to make their cum sweeter. Again, the main desire is that they want their partners to swallow. 
+- could imply that: with less work and hassle, you can feel more desired by your girlfriend
+- also implies: she doesn't swallow without the pineapple jiuce (she only swallows with pineapple juice)",,,,
+Learning,,Batch 15,35,,Richard,Native - Fell In love with urologist,I want her to swallow,Experience: she turns down swallowing multiple times and wont do it,akes her swallow and makes him feel desired,,,,"This is the same sub-avatar as 52, and we're testing the same avatar where it's about the guy feeling sad and rejected for her not swallowing, not about her. And we're going to continue to test this avatar and test other ones against it to see which one sticks more.",Unaware,🖼️ Static,💡 Ideation,,,Loser,,,,,
+Learning,,Batch 1,36,4/15/2026,Joel,Worlds 1st,I want my c*m to taste better,Partner doesn’t enjoy it & complains (experience),,,,,,Unaware,🖼️ Static,💡 Ideation,,https://www.facebook.com/61573289802430/posts/122103045998776326/?dco_ad_token=Aars1vlBEggPacEOzEXdu7LqY7mL1ANWze6KIV4nt9HkuOhZLhFGyIC6RfrKgMvIcUuFT-CO27jo4TP8&dco_ad_id=120244626000880787,Loser,"Had high spend and CTR, but no buyer intent (no atcs). This could be more curiosity driven as people want to know and click to see what it is. But maybe misleads people to think that it's a product for the girl instead of the guy. The desire of 'making her swallow' is definitely the biggest desire out of the ones tested. Better than 'tasting better'. I guess people want the result of tasting better, not just to taste better --> but what that does.
+also saying ""swallow"" is more visual - so customers can see that image in their head & triggers an emotion - stronger than just 'testing better'",,,,
+Learning,,Batch 14,36,5/26/2026,Suleiman,,,,,,,,,,,,,,Loser,,,,,
+Learning,,Batch 1,37,4/15/2026,Joel,30 Day,I want my c*m to taste better,Partner doesn’t enjoy it & complains (experience),,,,,,Unaware,🖼️ Static,💡 Ideation,,https://www.facebook.com/61573289802430/posts/122103046184776326/?dco_ad_token=AarwoNMlDmWqX0eFavS7CYVaDyYUQbDdNgE7lGluNRKBYSzBeixvKqSfBYRfmHf1IeFzPXN_Q8F18uLj&dco_ad_id=120244625981220787,Loser,"Didn't resonate with people, not really calling out what the problem or solution is. Is very surface level and 'implied' so people need to be more aware of the product first. Could be better later, worth to retest in future.",,,,
+Learning,,Batch 14,37,5/26/2026,Suleiman,,,,,,,,,,,,,,Loser,,,,,
+Learning,,Batch 14,38,5/26/2026,Suleiman,,,,,,,,,,,,,,Loser,,,,,
+Learning,,Batch 16,39,5/27/2026,Joel,Warning label + general test,I want to be better at sex,"Experience --> can't get hard, libido is down and is not having frequent sex",Warning label to create curiosity and side effects that are actually beneficial,,,,We are testing the general angle of a 5-in-1 supp that targets bedroom performance as a whole. We want to use the warning label as a scroll stop and get people to read. the sideeffects basically warn them about things that they actually want. Its a play on the viagara ad that did well in the 90s ,Unaware,🖼️ Static,💡 Ideation,,,Loser,,,,,
+Learning,,Batch 16,40,5/27/2026,Joel,Imagery with champagne,I want my c*m to taste better,Experience --> girlfriend doesn't swallow,catchy phrase with champagne visual,,,,"We are testing to see if the headline that calls out guys making their loads a celebretory thing (imagery of champagne + the headlines being ""worth swallowing"" or ""liquid gold"" or ""dessert"") - uses language of a reward ",Unaware,🖼️ Static,💡 Ideation,,,Loser,,,,,
+Learning,,Batch 16,41,5/27/2026,Joel,Us vs Them but choices,I want my c*m to taste better,"Behavior --> is eating pineapple to change their semen taste and not working
+Experience --> partner tells them their cum tastes bad",us vs them - giving them an easy choice for their desires,,,,"We are trying to show people who are in the problem/unware stage how easy it is to make your cum taste better. the 2 options include 15 cups, which shows how much you have to drink to alter ur taste, vs just 2 simple gummies. its an illusion of choice, when 1 is the obvious take",Solution Aware,🖼️ Static,💡 Ideation,,,Loser,,,,,
+Learning,,Batch 16,42,5/27/2026,Joel,Reddit post (negative valence),I want my c*m to taste better,Experience --> girlfriend doesn't swallow or has told him his cum taste bad,reddit threads from real people - negative experience w partners cum,,,,"We are testing to see if these reddit threads (that have a lot of upvotes) can gain ressonance with the avatar and speaks to them. This negative valance is to target the unaware audience that may not know their cum tastes bad but sees girls complaining on reddit about it. Then we offer them a solution at the bottom, tasting sweet like candy.",Unaware,🖼️ Static,💡 Ideation,,,Loser,,,,,
+Learning,,Batch 16,43,5/27/2026,Joel,Reddit post (positive valence),I want my c*m to taste better,"Desire --> wants to be a better partner and provide better experience
+Emotion --> feels bad for their bad tasting cum",reddit threads from real people - positive experience w partners cum,,,,"We are testing to see if these reddit threads (that have a lot of upvotes) can gain ressonance with the avatar and speaks to them. This positive valance is to target the unaware audience and shows the the ideal desired outcome, where the girl is so obsessed with their cum. Testing this against the negative valance version to see which resonates more with our avatar. ",Unaware,🖼️ Static,💡 Ideation,,,Loser,,,,,
+Learning,,Batch 16,44,5/27/2026,Joel,Checklist of things (presenting the ease),I want my c*m to taste better,"Behavior --> drinks coffee, has modern diet, smokes/alcohol
+Desire --> feels like getting sweet cum is too much work",us vs them - giving them an easy choice for their desires,,,,"Similar to the pineapple vs 2 gummies ad, this shows a checklist. It sublimally educates the customer on all the things that effect their semen taste. And how you'd have to sacrifice a lot to make it taste better. alternatively, you have just take 2 gummies. We also use the term 'average guy' <-- nobody wants to be average, then use 'alpha male' <-- this is something guys want to be, and testing to see if this ressonates with audience",Solution Aware,🖼️ Static,💡 Ideation,,,Loser,,,,,
+Learning,,Batch 16,45,5/27/2026,Joel,#25 iteration but for more general sexual needs,I want to be better at sex,"Experience --> girlfriend/wife is rejecting is not enjoying the sex because
+Experience --> can't get hard, cant last long",before and after - with picture and headline,,,,"Iteration on current winner (25) - We are testing a new general angle for the 5-in-1 where it covers circulation, taste AND stamina. Want to see if this appeals to annyone. One image shows rejection and another shows the girl excited. ",Problem Aware,🖼️ Static,🔄 Iteration,,,Loser,,,,,
+Learning,,Batch 16,46,5/27/2026,Joel,#25 iteration - focused more on desire to make the girl enjoy the experience,I want my partner to enjoy sex with me more,"Experience --> girlfriend doesn't like the taste of their cum
+Desire --> want their partner to enjoy the experience of sex (including taste)",before and after - with picture and headline and authority,,,,Iteration on current winner (25) - playing around with the wording and changed up the pictures. This is to test one of our hypothesis of the avatars we think we might hit in the first test. We are testing to see if the desire relates more to guys who want their girlfriend to be pleased and want her to be more in love with you because you care about her as opposed to the guys desire to be swallowed. Also changes the authority to be more review focused to see if that helps,Problem Aware,🖼️ Static,🔄 Iteration,,,Loser,,,,,
+Learning,,Batch 16,47,5/27/2026,Joel,Caution + imagery headline + test erection angle,I want to get harder/longer erections,"Experience --> has ED, doesn't get erections",Headline + curiosity,,,,"Took a bluechew ad that did well. We want to test if the direct call out for erections (which is a different desire we are also testing), is good. again using a framing of 'caution' when the outcome is what they want. also adding the authority line 'fixing erections since 2017' since it worked in our winner",Unaware,🖼️ Static,🎭 Imitation,,,KPI Winner,,,,,
+Learning,,Batch 16,48,5/27/2026,Joel,Reverse psychology - bad review for ED,I want to get harder/longer erections,"Experience --> has ED, doesn't get erections",Reverse psychology + bad review,,,,"Testing to see if this reverse psychology angle could work on the desire - we are testing the desire of ED and general bedroom performance. Framing this as a product that fixes your libido, or makes you better in bed, or fixes your ED.",Product Aware,🖼️ Static,💡 Ideation,,,Loser,,,,,
+Learning,,Batch 16,49,5/27/2026,Joel,1 minute man,I want to be better at sex,"Experience --> girlfriend doesn't let him cum inside her
+OR 
+Experience --> he cums too fast and girl gets bored of sex",Help last longer and be better at sex,,,,Saw this working in another ad account. Wanted to retest it for ourselves with a few hook variations so we can gather data on whats working & what angle to approach with. Have the original in there as a control,Unaware,🎬 Video,🎭 Imitation,,,Loser,,,,,
+Learning,,Batch 17,50,5/30/2026,Richard,Redo 27 - New Mechanism,I want to get harder/longer erections,"Experience: couldn't perform in last sexual encounter and she noticed, Experience: tried blue pill and it didn't work",increases erection and bloodflow,,,," Number 27 was a top spender with really good soft metrics, but maybe the tech soak and everything else was a little too wide. Or just too much entertaining. This one kind of goes into more digging into the problem, more of like a style that tries to sell the product ",Solution Aware,🎬 Video,🔄 Iteration,,,Loser,"I think they saw that the original one didn't perform, so maybe Facebook just didn't want to spend on it.",,,,
+Learning,,Batch 18,51,5/29/2026,Joel,,,,,,,,,,,,,,Loser,,,,,
+Learning,,Batch 19,52,,Richard,Native - Saved the marriage,I want her to swallow,Experience: she turns down swallowing multiple times and wont do it,Makes her swallow and makes him feel desired,,,,"It goes out to Avatar 1, where the man feels neglected from the wife not swallowing and starts it off with an unaware, captivating hook. We're testing to see if this avatar will resonate better than the one where the man is trying to get her to swallow. For this one, the question is whether he feels more neglected or not desired by her, or if he feels like he is the problem. ",Problem Aware,🖼️ Static,💡 Ideation,,,Loser,,,,,
+Learning,,Batch 20,53,,Richard,Lived with OF Models,"I want my cum to taste better, I want to give women a good experience in bedm I want harder erections, I want my man to taste better","Experience: She has said it tastes bad before, ----, I lost my erection during sex and she noticed, my man came in my mouth but it tasted horrible","Makes her swallow, become a better lover, get my erections back, allows me to swallow for him",,,,"Someone uses authority by saying she's living with OnlyFans models. I'm testing a bunch of sub-avatars and angles with kind of like an authority giving some forbidden or unknown information. This hook also did very well on TikTok with over 500,000 likes. ",Problem Aware,🎬 Video,💡 Ideation,,,Loser,LUMEO - Research Hub (Hardness + Duration) ,,,,
+Learning,,Batch 21,54,5/31/2026,Joel,Kalo/TikTok RIPS,,,,,,,,,,,,,,,,,,
+Learning,,Batch 22,55,5/31/2026,Suleiman (+Daly),,,,,,,,,,,,,,,,,,,
+Learning,,Batch 22,56,5/31/2026,Suleiman (+Daly),,,,,,,,,,,,,,,,,,,
+Learning,,Batch 23,57,6/1/2026,Joel,Kalo/TikTok RIPS,,,,,,,,,,,,,,,,,,
+Learning,,Batch 24,64,6/1/2026,Joel,Kalo/TikTok RIPS,,,,,,,,,,,,,,,,,,
+Learning,,,65,,Richard,NATIVE - root cause of ED vs viagra,I want to get harder erections ,Experience: has had erection issues in bed and wife noticed so hes taking viagra or thinking of taking it,get your erections back ,,,,This is a solution to our native ad where we're talking about a new mechanism and it's for the people who tried Viagra or are thinking of trying it and warning them about the possible dangers of Viagra and how our solution is a much better solution because it targets things as a whole rather than masking the symptoms type solution that we show Viagra to be. Also uses authority and this structure was used by Oravita which is doing pretty well on ad-spy. ,Solution Aware,🖼️ Static,💡 Ideation,,,,,,,,
+Learning,,Batch 24,66,6/1/2026,Joel,Kalo/TikTok RIPS,,,,,,,,,,,,,,,,,,
+Learning,,Batch 24,66,6/2/2026,Suleiman (+Daly),,,,,,,,,,,,,,Loser,,,,,
+Learning,,Batch 25,67,6/1/2026,Joel,Kalo/TikTok RIPS,,,,,,,,,,,,,,,,,,
+Learning,,Batch 24,67,6/2/2026,Joel,,,,,,,,,,,,,,Loser,,,,,
+Learning,,Batch 25,68,6/1/2026,Joel,Kalo/TikTok RIPS,,,,,,,,,,,,,,,,,,
+Learning,,Batch 26,68,,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,Batch 25,69,6/1/2026,Joel,Kalo/TikTok RIPS,,,,,,,,,,,,,,,,,,
+Learning,,Batch 26,69,,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,Batch 23,70,6/1/2026,Joel,Kalo/TikTok RIPS,,,,,,,,,,,,,,,,,,
+Learning,,Batch 26,70,,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,Batch 23,71,6/1/2026,Joel,Kalo/TikTok RIPS,,,,,,,,,,,,,,,,,,
+Learning,,Batch 27,71,,Richard,Paint Her Face ,I want to shoot bigger loads,Belief: believes a bigger load will impress her from porn use,Impresses her with big cumshot,,,,The phrase painting her is a very common phrase used in reddit threads and customer language. Testing the desires listed out vs the holy grail ingredients whicih target more solution aware people who are in the subreddit. Also testing if the gay one will do better. Using lots of customter laguage and specificity ,Problem Aware,🖼️ Static,💡 Ideation,,,Breakthrough,,,,,
+Learning,,Batch 27,72,,Richard,Left Or Right,I want to shoot bigger lods,Experience: had her mention his small cum load once and feels insecure,Impresses her with big cumshot,,,,"This one uses the winning structure of our current winner, which is showing the left and right side reaction, but we are tailoring it to volume instead volume has shown to have more desire of the man wanting to do it, as there are big subreddits on this topic (it's more of a male desire rather than a female one. Although the male wants to do it for the female. I believe it is from porn use). We're also testing the taste against it as well as the gay avatar against it as well.",Problem Aware,🖼️ Static,💡 Ideation,,,Loser,LUMEO - Research Hub (taste + vol),,,,
+Learning,,Batch 27,73,,Richard,Dad Call Out ,I want harder erections like I used to,Experiece: noticed erections are weaker when they are dads and getting older,Makes erection stronger with new mechanism,,,,"So when he's using a straight up avatar call out by calling out the older gentlemen that are dads, it shows a Facebook comment that talks about being able to perform like he was 25 again and addresses the new mechanism, which is the new ingredient that affects the mental side.",Problem Aware,🖼️ Static,💡 Ideation,,,,Hardness. I feel like this one did better because the hook was just so vulgar that it caught better attention. ,,,,
+Learning,,Batch 27,74,,Richard,Combination 71 + 25,I want to shoot bigger loads,Experience: has read certain things on subreddits about the holy grail stack,Impress her with big cumshot,the listed ingredients,,,"We did learnings on the load version of 25, and we also did learnings in 71. So we took learnings in 71, which listed out the ingredients of the thing. We treated that as authority because our assumption is that these ingredients really appeal to our specific customer, who knows about the certain stack and is on Reddit a lot.
+
+We think that 25 technically shows the reaction a little better. It worked for 25, but the load version did not work, so we're taking what we thought didn't work and combining it with the winner of 71. ",Solution Aware,🖼️ Static,💡 Ideation,,,Spend Winner,LUMEO - Research Hub (taste + vol),,,,
+Learning,,Batch 30,87,6/3/2026,Richard,,,,,,,,,,,,,,,,,,,
+Learning,,Batch 29,88,6/3/2026,Joel,Aware ads,,,,,,,,,,,,,,,,,,
+Learning,,Batch 29,89,6/3/2026,Joel,Aware ads,,,,,,,,,,,,,,,,,,
+Learning,,Batch 29,90,6/3/2026,Joel,Aware ads,,,,,,,,,,,,,,,,,,
+Learning,,Batch 28,91,6/3/2026,Joel,Aware ads,,,,,,,,,,,,,,,,,,
+Learning,,Batch 28,92,6/3/2026,Joel,Aware ads,,,,,,,,,,,,,,,,,,
+Learning,,Batch 28,93,6/3/2026,Joel,Aware ads,,,,,,,,,,,,,,,,,,
+Learning,,Batch 28,94,6/3/2026,Joel,Aware ads,,,,,,,,,,,,,,,,,,
+Learning,,Batch 28,95,6/3/2026,Joel,Aware ads,,,,,,,,,,,,,,,,,,
+Learning,,Batch 28,96,6/3/2026,Joel,Aware ads,,,,,,,,,,,,,,,,,,
+Learning,,Batch 28,97,6/3/2026,Joel,Aware ads,,,,,,,,,,,,,,,,,,
+Learning,,Batch 28,98,6/3/2026,Joel,Aware ads,,,,,,,,,,,,,,,,,,
+Learning,,Batch 32,99,6/8/2026,Richard ,Dr Squatch Volume,I want to shoot bigger loads ,Belief: believes a bigger load will impress her from porn use ,makes you shoot impressive loads like pornstars ,pornstar secret --> career authority ,all in 1 gummy format,,"This is using a similar script structure as one of Dr. Squatch's winning ads, and it is focused on the outcome and desire. In the B-roll, we're going to be using more desire/outcome focused B-roll. Volume Angle is also doing a majority of the spend right now, so we're doubling down on this angle. ",Solution Aware,🎬 Video,,,,Breakthrough,"The core argument is about the hook and framing. The winning ad opens with a sexually suggestive visual (a woman kneeling in front of a seated man) paired with the text ""How many ropes will she count?"" The analysis argues this beats competing hooks for several reasons: the visual triggers immediate arousal/curiosity rather than relying on recognizing specific porn stars, it creates a stronger curiosity gap and higher stakes, and—most importantly—the text ties the product benefit back to the real dream outcome (impressing and satisfying the woman) rather than just the crude metric of ""shooting six-foot ropes.""
+On the avatar, the target is men roughly 20–45 (with ad spend skewing older, 35–55), in relationships or dating, who feel sexually average and secretly fear their partner is unsatisfied. They're classified as ""problem aware"" in a highly sophisticated (Level 4) market saturated with blue pills and generic boosters, which is why the ad uses an aggressive, taboo metric to break through.
+The ad's persuasion structure is broken down step by step: a vulgar dream-outcome hook, then agitation that contrasts the ""pathetic"" current state (""3-4 drops that just dribble out and disappoint her"") against the ""alpha"" ideal, then a bridge that shows the dream outcome before introducing the mechanism (all-natural gummies), reinforced with specific claims (""3-4 thick ropes,"" doubled volume) and a ""feral"" warning that frames the product as almost too effective. It closes with a money-back guarantee for safe/predictable reassurance.
+The identified weaknesses are significant: high risk of ad-account bans due to the explicit content, and a lack of intellectual or scientific proof explaining why the gummies work, which could lose skeptical buyers.
+The learning extraction and action plan emphasize always tying claims back to the female-focused dream outcome, and propose three tests: replicating this psychological flow, running the script through a female UGC creator to capture an older relationship-focused audience, and inserting a short ingredient-education animation (e.g., Lecithin, Pygeum) to convert skeptical mid-funnel buyers and lower cost per acquisition.",,,,
+Learning,,Batch 28,100,6/3/2026,Joel,Aware ads,,,,,,,,,,,,,,,,,,
+Learning,,Batch 32,100,06/09/2026,Richard ,Show ultimate desire of avatar,I want to shoot bigger loads ,"Belief: believes a bigger load will impress her from porn use. The guy that truly beleives that a bigger load is a sign of masculinity, the same way a bigger dick is. Believes its impressive and wants to impress girls ",makes you shoot big loads that impress her,exprience authority --> coming straight from desire of whats sexy ,all in 1 gummy format,WHY are we making this ad? WHAT is this ad going to be about HOW are we going to make it,"Using the hook of a winning Dr. Squatch ad --> this hook did well for them. Volume has been showing signs that it works with a solution aware style ad so we are seeing if we can unlock more scale with an up higher on the funnel. It also uses authority figure from women which should speak the the man more. Ad is going to be about a woman giving her POV on how hot it is to shoot more volume, giving authorityfrom experience and also borrowed authrotiy from science. We are also testing skipping that and going to product faster ( i notice these ED things dont really twist the knife much) . This video will be similar structure to dream benefit --> product (rugiet, and big pharma) or building authority (first day)",Problem Aware,🎬 Video,,,,,,,,,
+Learning,,Batch 31,101,6/8/2026,Joel,,,,,,,,,,,,,,,,,,,
+Done,,Batch 32,101,06/13/2026,Richard ,Common/experienced solutions to new mechanism + subavatar test,"sub avatars (erection, load, taste)",Sub avatar test of all 3,various,none ,all in 1 gummy format,,"We are using a meme format to go through various solutions who have gone through to solve their problems. For various angles, the purpose is to test which angle is working better. And use relatable solutions that ultimately lead to our product as the best solution. Where are you going to make it on canva",Solution Aware,🖼️ Static,,,,,This didn't do as well because it didnt have a headline that catches attention. We made a winnie the pooh versions that had a headline and it became a winner. That was the iteration. It had traction as it was talking about common things that people did for the solution. Also the visual for this one isnt as funny as the wiinie the pooh one. Its just a funnier concept when one is referred to as fancy and exquisite ,,,,
+Learning,,Batch 31,102,6/8/2026,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,Batch 33,102,6/18/2026,Joel,"Static angle test (size, girth, volume)",,,various,none ,all in 1 gummy format,,Testing various headline angles and imagery to see which angle is the best for us to attack right now.,Solution Aware,🖼️ Static,💡 Ideation,,,Spend Winner,"Hook: curiosity - yes, high stakes (a little, her reaction), emotion (somewhat, shes showing surprised emotion. with the caps. Having the vulgar wording is also eye catching and hooking. Implying opportunity (desired outcome), self, contrast, emotion. Dream outcome statement again, from the target reaciton. Also doesnt really look like an ad. Research shows they also do it for their woman , looking for a reacrtion. Try this one with our own winning visual with the same quote. Also doesnt show anything about our product at all. but worth noting before it got banned, the PDP actually had a high CVR. Kind of missing the rest of whats going on if its straight to PDP. ",,,,
+Learning,,Batch 31,103,6/8/2026,Joel,,,,,,,,,,,,,,,,,,,
+Done,,Batch 33,103,6/18/2026,Joel,"Static angle test (size, girth, volume)",,,various,none ,all in 1 gummy format,,Testing various headline angles and imagery to see which angle is the best for us to attack right now.,Solution Aware,🖼️ Static,💡 Ideation,,,,"Doesnt use customer languiage so low relatbility. Just shows product photo, screams ad. Showing cucumber and pumpkin, a little random, are those flavors or what do they sympbolize? ",,,,
+Learning,,Batch 31,104,6/8/2026,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,Batch 33,104,6/18/2026,Joel,"Static angle test (size, girth, volume)",,,various,none ,all in 1 gummy format,,Testing various headline angles and imagery to see which angle is the best for us to attack right now.,Solution Aware,🖼️ Static,💡 Ideation,,,,,,,,
+Learning,,Batch 31,105,6/8/2026,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,Batch 33,105,6/18/2026,Joel,"Static angle test (size, girth, volume)",,,various,none ,all in 1 gummy format,,Testing various headline angles and imagery to see which angle is the best for us to attack right now.,Solution Aware,🖼️ Static,💡 Ideation,,,,,,,,
+Learning,,Batch 31,106,6/8/2026,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,Batch 33,106,6/18/2026,Joel,"Static angle test (size, girth, volume)",,,various,none ,all in 1 gummy format,,Testing various headline angles and imagery to see which angle is the best for us to attack right now.,Solution Aware,🖼️ Static,💡 Ideation,,,,,,,,
+Learning,,Batch 31,107,6/8/2026,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,Batch 33,107,6/18/2026,Joel,"Static angle test (size, girth, volume)",,,various,none ,all in 1 gummy format,,Testing various headline angles and imagery to see which angle is the best for us to attack right now.,Solution Aware,🖼️ Static,💡 Ideation,,,,,,,,
+Learning,,Batch 31,108,6/8/2026,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,Batch 34,108,6/20/2026,Joel,Mars Men Erection & Volume 1,,,erection / volume (2 separate),Experience authority --> person talking showed how they were able to increase erections/volume,all in 1 gummy format,"We are making this ad to test the script against 2 different angles that working for us, erections and volume. 
+
+also wanted to test to see if introducing the solution and product faster worked better than digging into the problem","Using the winning script from Mars Men ad --> this is more focused on introducing the solution quicker and not digging too much into the problem. Also went for a more masculine upbeat tone of music and voice (similar to mars men) as research showed that people wanted to do this becuase they felt like it was more 'manly' to shoot bigger loads (and im assuming the same for erections). Also using an authority figure in the experience authority from person speaking. the video shows 'proof' of how they managed to get harder erection and volume. The volume one i think will do better because there is a visual that shows the increase in semen volume over 4 weeks, vs erections, which are hard to show ACTUAL before and afters. ",Problem Aware,🎬 Video,💡 Ideation,,,,,,,,
+Learning,,Batch 31,109,6/8/2026,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,Batch 34,109,6/20/2026,Joel,Hook add ons for Batch 99,,,volume,credential authority --> pornstar,all in 1 gummy format,Taking our current winner (#99) and seeing if it can capture a different/new set of audience by using viral clips as the hook talking about volume,Testing to see if new hooks can capture new audience ,Solution Aware,🎬 Video,💡 Ideation,,,,,,,,
+Learning,,Batch 31,110,6/8/2026,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,Batch 35,110,6/24/2025,Richard ,Sub Avatar Test ,I want to shoot bigger loads,"Is noticing their cum volume declining with age, is doing TRT and noticinf their volume declining",increases semen volume to what it was before,none ,arousal for extra volume,,This format worked for the brand we were working with before. We were using customer language with a 6 foot roll part and we were trying to target the avatar of older people and TRT users. We're mentioning the mechanism of the second bullet point and we're using the first bullet point as the core outcome. ,Solution Aware,🎬 Video,💡 Ideation,,,Loser,"This avatar is a different one and its the one that is seeing a decline in their own load size. Not the ones that want to shoot above their abilities. Headline isnt a dreamoutcome statement and doesnt tie it back to her reaction. For this one the PDP also outcompeted the listicle. Start testing striagh tto PDP again. The TRT angle actually picked up on some traction doiuble down on this in terms of research and iterations. The TRT one also had an ingredient list, the others didn't, could go back to that this builds trust and authority. Headline are lacking emotion, high stakes, there's some curiosity but its more of a dream outcome statement. The girl is not involved here. Kind of looks like an ad as well.These are dreamoutcome statements but not relating back to her. The 6ft ropes one worked because of customer language. ",,,,
+Learning,,Batch 31,111,6/8/2026,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,Batch 36,111,6/25/2026,Joel,Mars Men Erection & Volume 2,,,,,,,,,,,,,,,,,,
+Learning,,Batch 36,112,6/25/2026,Joel,True Classic Erection & Volume 1,,,,,,,,,,,,,,,Aug 4 start testing straight to PDP again? ,,,
+Working,,Batch 39,113,6/25/2026,Joel,True Classic Erection & Volume 2,,,,,,,,,,,,,,,,,,
+Working,,Batch 39,114,6/25/2026,Joel,True Classic Erection & Volume 3,,,,,,,,,,,,,,,,,,
+Working,,Batch 39,115,6/25/2026,Joel,True Classic Erection & Volume 4,,,,,,,,,,,,,,,,,,
+Learning,,Batch 36,116,6/24/2026,Richard,TOF meme + listicle,I want to shoot bigger loads,sub avatar not really specifically pin pointed,Makes you shoot bigger loads,girl perspective,gummy format,,"This ad performed well for HIMS, a big competitor. This ad also is a meme like format, very camoflauged and very top of funnel. Needs some inferring to know whats going on.",Unaware,🖼️ Static,🔄 Iteration,,,Loser,"This one is really top of funnel, and it's top of funnel, and it's very meme-like, so it's very almost too engaging and didn't have enough purchase intent.  It had a really low add to cart rate. I think it's because it's going straight from unaware all the way to aware --> the ones that did good was the listicle. I think somthing like this needs an advertorial to explain more. Because the lisitcles are solution/proudct aware. The headline is also a little vulgar so it can catch unwanted attention. Maybe try one where it says ""how i look at my man after he takes lumeo gummies"" or put a small headline underneath that explains whats going on. Me when my man can shoot 6ft ropes. its attracting curisity clicks",,,,
+Learning,,Batch 36,117,6/24/2026,Richard,Pearl necklace ,I want to shoot bigger loads,visits the r/cimbbiggeralods thread or reddit,makes you shoot bigger loads,"Urologist formulation, holy grail stack",Holy grail in 1 gummy,,"This format was in a competitor's format that was doing well, so we took the overall style of it (pearl necklace), ad had lots of positive comments. We also took a learning that tied it back to the core desire about mentioning that she won't forget and making her look more vulgar. And we also combined some other learnings from our other ad that potentially we thought would make the ad perform better, i.e 6ft ropes (customer language), authority, and mentining her reaction --> core desire",Solution Aware,🖼️ Static,💡 Ideation,,,Spend Winner,"Uses the final destination dream outcome --> ties it back to her. Shows a hot girl as well for, increases hook rate. Curiosity --> yes because what do they mean ""pear necklace"" makes them want to read more about it. Its implying sexual innuendo and that creates an emotion of humour. High stakes - yes because its a reaction from a female. Opportunity. Self. Emotion. Its also visual to say pearl necklaces and could be relatable --> a visual activity that they like to perform. I think the pearl necklace part is doing a good amount of heavy lifting here. So try using this concept again. Pearl necklaces vs just pearls visual comaprison. Holy grail stack also mentions and 6ft ropes mentioned too. Overall ad has emotion --> no more embarassing dribbles. And then uses authority to increase trust 6ft ropes in 4 weeks. Has falsifiable claims, not vauge. The overall feel of it also feels like a womans product, so we can try playing around with that. Iteraitons can try including the solution aware steps into this headline. The ""Authority Anchor"" Bullet: Including ""Urologist developed"" is a powerful credibility marker. It elevates the product from a crude gimmick to a legitimate wellness supplement. For next ad increase the emotional payoff --> make her reaction more liek the utah jaz ones.",,,,
+Done,,Batch 37,118,6/27/2026,Richard ,"Thisis you, this is her male best friend",I want to shoot bigger loads,has noticed their load size decrease ,makes you shoot bigger loads,urologist formulation,all in 1 gummy,,"It takes the winning ad from 74 and 25, that concept where it compares two things and it is using the hook to turn it into a video. It's also taking a winning format that Ultimate Peak has been running, as well as it's been doing well on Kalo data (the black guy with hte red bucket hat)",Problem Aware,🎬 Video,🔄 Iteration,,,,"Maybe the soap on the stove looks too much like the real thing, so it's hooking a lot of people that are unrelated. Or it could be the opposite. It could be people can't really tell what is going on.
+
+Maybe it needs more context. I think the rest of the script is actually not bad, and we can try it with different hooks. Try a claymation version with a more relavent hook -i.e Her ex shot bigger loads and she can;t stop thinking about him. Try going straight to age statement as well. Hook is technically missing -> curiosity. Emotion and high stakes are there but can be more prominent. The stove top also a little random. ",,,,
+Learning,,Batch 37,119,6/27/2026,Suleiman (+Daly),,,,,,,,,,,,,,,,,,,
+Learning,,Batch 37,120,6/27/2026,Suleiman (+Daly),,,,,,,,,,,,,,,,Aug 4,,,
+Learning,,Batch 37,121,6/27/2026,Suleiman (+Daly),,,,,,,,,,,,,,,,,,,
+Learning,,Batch 37,122,6/27/2026,Suleiman (+Daly),,,,,,,,,,,,,,,,,,,
+Learning,,Batch 37,123,6/27/2026,Suleiman (+Techkidd),,,,,,,,,,,,,,,,,,,
+Learning,,Batch 37,124,6/27/2026,Suleiman (+Techkidd),,,,,,,,,,,,,,,,,,,
+Done,,,125,,Richard + Ibad,Solution aware call out with vulgar hook style,I want to shoot bigger loads ,Tried reddit stacks or other brands and didn't work,makes you shoot bigger loads,women's perspective,Damiana arousal for max loads,,"This ad uses the vulgar style hooks that have been working by Cupids. They bring this from their Cupid Cologne, which has worked for them, that's why they're bringing it over to the gummies now. But it's working for them, so this seems to be just the vulgar style hook seems to be something that's working in this space.
+
+So we're taking a vulgar style hook, but we're introducing a new mechanism with the Damiana to separate ourselves from the competition. It's for the people that know about the stacks and they've heard everything. This is basically a new mechanism to make us stand out from the rest. ",Solution Aware,🎬 Video,💡 Ideation,,,,"Hook"": my husband shot 6ft ropes last night and it got me begging him for round 2. High stakes, emotion, but not curiosity. This one did better because im assuming it was from a females perspective. Goes deeper into they want to impress the female. More authority coming from a feamle. The hook was also a picture of ass - but outperformed male version of tits so I think the female authority is important. I would try this one again -- same script, better hook and see how it performs. ",,,,
+Done,,Ready in the lumeo folder,140,(duplicated # again),Richard + Ibaad,,,,,,,,,,,,,,,"Perhaps the bridge is kind of just going into a story that people don't really care about too much. This hook also is kind of lacking some emotion a little bit. It has high stakes. It has somewhat emotion, but it's lacking emotion a little bit and curiosity. This is kind of a threat forward, but also opportunistic. Maybe addicted sounds too exaggerated as well. The part about the texting her husband is also kind of weird. It doesn't really make sense. The hook text also is not in the same tense as the vocal, which is showing third person and first person at the same time, which might be a little odd. ACTION PLAN: try a stronger hook with a strong visual hook too, make text hook congruent, add some curiosity/open loops. Keep this real man framing. I'm OBSESSED with my husband because he can shoot ropes... -. brige -> I never knew why I liked it so much but its all rooted in evolution. Bigger finishes signal fertility and masculinity. ",Aug 4,,,
+Ready,,,141,,Richard + TechKid,99claymation,,,,,,,,,,,,,,,8/4/2026 - done,,,
+Filming,,,145,7/7/2026,Suleiman,the 5 step volume protocol,I want to shoot bigger loads,,,,,,,,,,,,,,Aug 31,,,
+Filming,,,146,7/7/2026,Suleiman,pov founder story ad - 3rd person narration,,,,,,,,,,,,,,,,,,
+Ready,,,147,,Suleiman,youre missing this,I want to shoot bigger loads,,,,,,,,,,,,,,,,,
+Filming,,,147,7/7/2026,Suleiman,lofi one take yap,"I want bigger loads from my partner, it turns me on",,,,,,,,,,,,,,,,,
+Learning,,,148,,Suleiman,,I want to get harder/longer erections,,,,,,,,,,,,,,,,,
+Ready,,,148,7/7/2026,Suleiman,lofi one take yap + storytime,"I want bigger loads from my partner, it turns me on",,,,,,,,,,,,,,,,,
+Learning,,,149,,Suleiman,,I want to get harder/longer erections,,,,,,,,,,,,,,,,,
+Filming,,,149,7/7/2026,Suleiman,imitation on lorenzo,"has tried the DIY reddit stacks but saw no results, highly skeptical dude who need obj handling and proof b4 buying",,,,,,,,,,,,,,Aug 31,,,
+Learning,,,150,,Suleiman,Creatine + Protein,I want to get harder/longer erections,,,,,,,,,,,,,,,,,
+Filming,,,150,7/7/2026,Suleiman,nobody told me this worked,I want to shoot bigger loads,,,,,,,,,,,,,,,,,
+Working,,,151,7/7/2026,Suleiman,reddit static (question + product recommemdation),I want to shoot bigger loads,wants to cum soo much it drips down his wife's legs as her giggling and getting turned on is a big WIN for him,makes you shoot bigger loads in ropes like the porn guys ,,,,,,,,,,,,,,,
+Filming,,,151,7/7/2026,Suleiman,statics callout + product intro,"I want bigger loads from my partner, it turns me on, i want him to paint my face",The Disappointed Dribbler.,,,,,,,,,,,,,,,,
+Done,,,152,,Richard + Ibaad,Pearl necklace video,,,,,,,,,,,,,,"The hook first of all was cut off --> safe zone issue. Second there might be a mismatch between emotion shown and emotion convyed but i do think that was the best hook we could have found. The drop off was at 0:08 so maybe the explanation of how masculine it was didnt resonate with the viewer --> the voice sounds very AI like and its coming from a male? The broll is also kind of like stock ish and doesnt look very congruent. Try this script again with AI animation but for the second part make sure to use more customer langauge, chec reddit page on what people are saying about how masculine it feels also mention how good it feels.",,,,
+Filming,,,152,7/7/2026,Suleiman,podcast authority,I want to shoot bigger loads,,,,,,,,,,,,,,,,,
+Learning,,,153,,Richard + TechKid,Skeleton animation (ultimapeak + supreme male) ,I want to shoot bigger loads,believes bigger loads are impressive to partner due to either feedback or porn,makes you shoot bigger loads ,,,,,,,,,https://drive.google.com/drive/folders/1Jq8MNvsOrtbb0V7JOKsNPsq0U7PfCjgM,Spend Winner,,8/4/2026 - done,,,
+Working,,,153,7/7/2026,Suleiman,founder story: pov ,,,,,,,,,,,,,,,,,,
+Done,,,154,this is 136,Richard ,32 + 74 ,I want to shoot bigger loads,Has visited the r/cumbiggerloads sub reddit and has heard of the holy grail ,makes you shoot bigger loads ,Since 2017 implies its been here for a long time and implies authority . Mentioning the holy grail stack also implie authority as well,Gummy format,,"We are making this ad because this concept performed quite well in the original Eros campaign. It was the third top spender, so we're taking the format that works and we're going to combine it with our current winner, 74. We're also using customer language because six foot ropes worked very well. So we're trying other types of customer language that we see known as Cum Cannon and Fire Hose.  Since in the past, dating dream outcomes with customer language worked, we're trying it again but with a format that has worked before, and it's going to be picture. ",Solution Aware,🖼️ Static,💡 Ideation,,,,"So this one is just a variation of 74 (the one where its comparing you to the ex) this one triggers threat and emotion. Subconciously implies that she was more satisfied with her ex so its negative valence. Did alright. This one probably never became a top spender because first off it kind of looks like an ad. Its also missing the headline of c*m 6ft ropes (stop disappointing her) and then the ex comparions that 74 had. These trigger emotion in each time. The other two verions of this 136 was just customer language dribbles to cum cannons, dribbler to firehose. Its customer language but itd lacking emotion and camoflauge. ACTION PLAN: needs to have emotion and look less like an ad. ",,,,
+Learning,,,154,7/7/2026,Joel,Native ,I want to shoot bigger loads,,,,,,,,,,,,,,,,,
+Learning,,Batch 45,155,7/1/2026,Joel,Native ,,,,,,,,,,,,,,,,,,
+Learning,,Batch 45,156,7/1/2026,Joel,Native ,,,,,,,,,,,,,,,done,,,
+Learning,,Batch 45,157,7/1/2026,Joel,Native ,,,,,,,,,,,,,,,,,,
+Done,,Batch 44,158,,Richard ,31 + 117 + learnings from 71,I want to shoot bigger loads,,makes you shoot bigger loads ,"Having the ingredients listed out like that shows authority because when they see it, they're like, ""Wow, this is going with my beliefs,"" is what I saw on Reddit. ",All in 1 gummy format,,"We are making this ad because since that feature point out worked very well, our reasoning behind it did well is because it's showing the ingredients. So technically, this is just a different format of showing the ingredients, and this should technically perform well as well if our learning was correct about the other one.
+
+This format also did well for our other campaign. So we're basically combining it with the underlying reason why the other one did well. And then we're also combining with 117's headline that did well for a bit. So this is like an all combination one that should do not too bad.",Solution Aware,🖼️ Static,💡 Ideation,,,,cant find it,Aug 19,,,
+Done,,,158,"(190, 191)",Richard ,Fact guarantee,I want to shoot bigger loads,Has visited the r/cumbiggerloads sub reddit and has heard of the holy grail ,makes you shoot bigger loads,none,packed into 1 gummy,,This ad style is being iterated on for big players around us lik ultimapeak and supreme male so it must be working. We are doinga volume version,Solution Aware,🖼️ Static,🔄 Iteration,,,,"This ad style actually worked well - headline has specificity, falsifiable, and visual. The guarantee also triggers SAFE/PREDICTABLE emotion those are what get me tbh. Make more iterations of this but with more visual langauge. I.e fill a shotglass (or your money back) or show the tablespoon. Add some reactions of her i.e holy grail stack to make her jaw drop. or show the number and show a shot glass. Or from 2 powerless dribbles to 50ml shotglass. Try with goonbait and just simple product photo (although simple product photo wins) 4-5 ropes or your money back. She thinks you have hyperspermia   find visual ways to quantify ",Aug 31,,,
+Done,,Batch 44,159,(131 in adsmanager) ,Richard ,Facial customer language,I want to shoot bigger loads,behaviour: enjoy giving facials ,makes you shoot bigger loads to impress her when giving a facial ,"Having the ingredients listed out like that shows authority because when they see it, they're like, ""Wow, this is going with my beliefs,"" is what I saw on Reddit. but not anything else",Gummy format,,"We thought this one would do well. We're making this ad because the necklace one did well. So this is another innuendo that we found on Reddit with facials.
+
+So we're representing facials similar to the pearl necklace that took good spend.",Solution Aware,🖼️ Static,💡 Ideation,,,KPI Winner,"So this one is technically an iteration of 117. We used the pearl necklace hook, and used the same girl to hold it up. The only difference is that this one showed the ingredients in detail, which according to our old hypothesis should do better because we are increasing trust by listing out the ingredients. Hitting the negative emotion part wit hthe embarassing dribble part. mentioned the 6ft rops part. ONly difference is we didnt mention the uroloigst part. Another thing it could have done worse because of just the fatigue with the headline itself as it was exactly the same. Yes, showing the ingredients is more showing. It's turning into a bottom funnel, middle funnel ad. Whereas the other one was a cleaner background, it was more higher up the funnel, I guess. There is also a lot going on. ACTION PLAN: create a pearl necklace with a diferent headline but still using that concept, keeping doctor authroity. ",,,,
+Ready,,,159,7/7/2026,Suleiman ,the biohacker confession story (avatar native ad),I want to shoot bigger loads,,,,,,,,,,,,,,,,,
+Learning,,,160,7/7/2026,Joel,Native ,I want to shoot bigger loads,,,,,,,,,,,,,,,,,
+Ready,,Batch 43,161,6/29/2026,Suleiman,Egyptians,I want to get harder/longer erections,,,,,,,,,,,,,,,,,
+Learning,,,162,7/7/2026,Joel,Native ,I want to shoot bigger loads,,,,,,,,,,,,,,,,,
+Learning,,Batch 42,163,6/28/2026,Suleiman,claymation,I want to get harder/longer erections,"The performanc reclaimer --> feel depressed and guilty for not being able to give his partner what she asked for, thrusting hard and all that",enemy & blame shifting --> postioning weak erections as a brain ariusal problem instead of a blood flow problem,,,,,,,,,,,,,,,
+Learning,,,164,7/7/2026,Joel,Native ,I want to shoot bigger loads,,,,,,,,,,,,,,,,,
+Filming,,Batch 41,165,6/28/2026,Suleiman,Authority talking head,I want to shoot bigger loads,The Loadsmaxxer --> wants bigger cumshots on his gfs face,authority figure debunks why you finsh small and recommends a better solution,,,,,,,,,,,,,,,
+Learning,,Batch 40,166,6/28/2026,Suleiman ,Expert rates common soltuions for weak erections  --> positions lumeo as an all in one gummy for enhanced performance,I want to get harder/longer erections,The Loadsmaxxer --> wants bigger cumshots on his gfs face,Elimnating failed solutions ,,,,,,,,,,,,,,,
+Learning,,Batch 39,167,6/28/2026,Suleiman,BOF AI Fake podcast ad,I want to shoot bigger loads,The Loadsmaxxer --> wants bigger cumshots on his gfs face,Borrowed Authority → Adult performer reveals industry secret for volume,,,,,,,,,,,,,,,
+Learning,,Batch 38 ,168,6/28/2026,Suleiman,Solution aware listicle,I want to get harder/longer erections,"Performancer recliamer. tried viagra and cialis but ended up with sideffets, doesn't know the cuase is high cortisol, weak arousal signal and bloodflow","Reverse psychology listicle → desired erection outcomes framed as warnings 
+",,,,,,,,,,,,,,,
+Learning,,,171,,Richard ,Solution aware Us vs them (stack),I want to shoot bigger loads,has considered or is currently taking or tried using a manual stack off reddit,get ropes without the hassle,Borrowing authority from reddit stack,all in 1 gummy,,"So the solution aware ads seem to be working in our ad account because the meme one took spend for a bit. So we're now doing another solution where we're comparing directly the downsides of the manual stack, calling out all the downsides and saying how ours has none of that.",Solution Aware,🖼️ Static,💡 Ideation,,,,didnt really get to learn because a bunch of them didn't launch. But try to make headlione more emotional or even try the guarantee type headlines . Powerless dribbles are sad. Shoot Ropes Like A Man. ,,,,
+Learning,,,172,,Richard ,Gay 74,I want to shoot bigger loads,Experience: has read certain things on subreddits about the holy grail stack,shoot bigger loads,The listed ingredients /holy grail wording,all in 1 gummy,,"This one is basically taking our winner and just making it for the gay avatar, seeing if the gay guys work.",Problem Aware,🖼️ Static,🔄 Iteration,,,,The gay one actually did really well. Try to pair it with the gay lander. And make more gay ads. Look at winniers and make them gay,,,,
+Learning,,,173,7/8/2026,Joel,Native ,,,,,,,,,,,,,,,,,,
+Learning,,,173,,Richard ,OF girl symbolism,I want to shoot bigger loads,has noticed load size decrease or had her comment on it,shoot bigger loads,happy girl,all in 1 gummy,,"This one we're using a hot girl in the hook as a picture, looking very impressed with a bunch of little baby plasticine figures on her face. This is just to symbolize, it's a creative way to symbolize because we've noticed that symbolism with pearl necklaces have done well in the past. We are then using the same wording iterations that have been working, like six foot ropes, and we're testing out whether starting with a negative emotion works better or starting with a positive that goes into a negative. So we're taking the learnings from 74 and then applying it better because of number 117 (It worked when it showed the girl provocative photo with pearl necklace), and I want to show provocative photo with cum on her face, which is just symbolized with plastic figures. ",Problem Aware,🖼️ Static,💡 Ideation,,,Breakthrough,Learnings in the other sheeet. I would try some versions of this girl but with the statistics about feeling more masculine. I.e cum like a bull. cum like a horse with variations of this girl. Cum like her ex never did. ,,,,
+Learning,,,174,7/8/2026,Joel,Native ,,,,,,,,,,,,,,,,,,
+Learning,,,175,7/8/2026,Joel,Native ,,,,,,,,,,,,,,,,,,
+Learning,,,176,7/8/2026,Joel,Native ,,,,,,,,,,,,,,,,,,
+Learning,,,177,7/8/2026,Joel,Native ,,,,,,,,,,,,,,,,,,
+Learning,,,178,7/8/2026,Joel,Native ,,,,,,,,,,,,,,,8/19/2026 - done,,,
+Learning,,,179,7/8/2026,Joel,Native ,,,,,,,,,,,,,,,,,,
+Learning,,,180,7/8/2026,Joel,Native ,,,,,,,,,,,,,,,,,,
+Rejected,,,180,7/13/2026,Suleiman ,justsu hand gesture product reveal with + caption,I want to shoot bigger loads,,bigger loads that paint her face like the porn guys ,,,,,,,,,,,,,,,
+Learning,,,181,7/8/2026,Joel,Native ,,,,,,,,,,,,,,,,,,
+Ready,,,181,,Suleiman ,my loads were so big she saves them in a cup (contextual native),I want to shoot bigger loads,,personal testimonial from a guy who got on lumeo,,,,,,,,,,,,,,,
+Learning,,,182,7/13/2026,Joel,,,,,,,,,,,,,,,,,,,
+Ready,,,182,,Suleiman,hybird native ad (using elemets of product and before/after native),I want to shoot bigger loads,,bro talks bout how lumeo turned him into a load truck,,,,,,,,,,,,,,,
+Learning,,,183,7/8/2026,Joel,Native ,,,,,,,,,,,,,,,,,,
+Learning,,,184,7/13/2026,Joel,,,,,,,,,,,,,,,,,,,
+Ready,,,183,,Suleiman,the hooker confession story (contextual (3rd person) native),I want to shoot bigger loads,,,,,,,,,,,,,,,,,
+Learning,,,184,7/8/2026,Joel,Native ,,,,,,,,,,,,,,,,,,
+Learning,,,185,7/13/2026,Joel,,,,,,,,,,,,,,,,,,,
+Working,,,184,,Suleiman,tabboo ad (avatar native) ,I want to shoot bigger loads,,guy talking bout his girl swallowing more with lumeo,,,,,,,,,,,,Aug 19,,,
+Learning,,,185,,Richard ,awareness level norse organic headlien,,,,,,,,,,,,,Breakthrough,,Aug 19,,,
+Working,,,185,,Suleiman,"with lumeo, without lumeo static ad",I want to shoot bigger loads,,,,,,,,,,,,,,Aug 19,,,
+Learning,,,186,,Richard ,pooh solution aware,,,,,,,,,,,,,,,,,,
+Ready,,,186,,Suleiman,finally got my 2nd vasectonmy - avatar native,,,,,,,,,,,,,,,,,,
+Learning,,,187,,Richard ,her quote,,,,,,,,,,,,,,,,,,
+Working,,,187,,Suleiman,told the doc let me keep my tubes - contextual native,,,,,,,,,,,,,,,,,,
+Learning,,,188,,Richard,You won't believe the after,,,,,,,,,,,,,,,,,,
+Learning,,,189,,Richard ,clown meme,,,,,,,,,,,,,,,,,,
+Learning,,,190,,Richard,numbers guarantee,,,,,,,,,,,,,,,,,,
+Learning,,,191,,Richard,fake rope,,,,,,,,,,,,,,,,,,
+Learning,,,192,,Richard,In car,,,,,,,,,,,,,Spend Winner,,,,,
+Learning,,,193,,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,,199,Need to add new hooks,Richard + Ibaad,emotional wife,,,,,,,,,,,,https://drive.google.com/drive/folders/1QFAb5OsOTUy8nWZ0RcMwU8l4zT92ijG7,,,,,,
+Learning,,,200,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,201,,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,,202,,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,,203,,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,,204,,Joel,,,,,,,,,,,,,,,,,,,
+Ready,,,204,,Suleiman,primal hercules inspo biohacker recommedation,I want to shoot bigger loads,,little known secret used for bigger finishes,,,,,,,,,,,,,,,
+Learning,,,205,,Joel,,,,,,,,,,,,,,,load declining with age angle ,,,,
+Learning,,,205,,Richard,IT176,,,,,,,,,,,,,,,,,,
+Learning,,,206,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,206,,Ricahrd,double trouble,,,,,,,,,,,,,,,Aug 19,,,
+Learning,,,207,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,207,,Richard,Hybrid Native,,,,,,,,,,,,,,,,,,
+Learning,,,208,,Joel,Native,,,,,,,,,,,,,,,,,,
+,,,208,,Suleiman ,AI Animation,,,timeline ad - wtf happens to a guy who takes lumeo for 4 weeks,,,,,,,,,,,,,,,
+Learning,,,209,,Richard + TechKid,AI song ad  solution aware,,,,,,,,,,,,,,,,,,
+Working,,,210,,Richard + Hamid,,,,,,,,,,,,,,,,,,,
+Working,,,211,7/24/2026,Suleiman + Daly,vsl/fake podcast on hyperspermia education (2 - 3min vsl),,,"this shows a timeline of what hyperspermia does to men in thier 40s+ this is a new way of revealing the problem whilst educating them on the solution. this is a new methodology i wanna test out rather than the default ""here's to get bigger loads"" or ""if youre suffering with this"" as there's huge TAM for this problem at TOF",,,,,,,,,,,,,,,
+Working,,,212,7/24/2026,Suleiman + Daly,Cortisol block --> x signs cortisol is blocking your loads,,,,,,,,,,,,,,,,,,
+Working,,,213,7/24/2026,Suleiman + Daly,Cortisol block --> x signs cortisol is blocking your erections,,,,,,,,,,,,,,,,,,
+Working,,,214,7/24/2026,Suleiman +Techkidd,does kegels work?,,,,,,,,,,,,,,,,,,
+Learning (A2),,,215,,Richard ,Claymation of solution aware 35+,,,,,,,,,,,,,,,,,,
+Learning (A2),,,216,(v4 launched in AA1),Richard,Claymation education solution aware,,,,,,,,,,,,,,,,,,
+Working,,,217,,Richard,,,,,,,,,,,,,,,,,,,
+Learning,,,218,,Richard,IT173.2,,,,,,,,,,,,,,,,,,
+Learning,,,219,,Ricahrd,solution aware doge meme (IT175),,,,,,,,,,,,,,,,,,
+Learning,,,220,,Richard,us vs them of load size,,,,,,,,,,,,,,,,,,
+Working,,,221,,Suleiman,subreddit question + answer static ad,,,,,,,,,,,,,,,,,,
+Learning,,,223,Redo with the text hooks,Richard ,solution aware talking ingredients,,,,,,,,,,,,,,,,,,
+Learning,,,224,,Richard ,AI new mechanims ,,,,,,,,,,,,,,,,,,
+Learning,,,228,,Richard ,Daily Mail,,,,,,,,,,,,,,,,,,
+Learning,,,229,,Richard ,175videoversion,,,,,,,,,,,,,,,,,,
+Learning,,,230,,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,,230,,Richard,Review Bottle,,,,,,,,,,,,,,,,,,
+Learning,,,231,,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,,231,,Richard,Negative Marketing,,,,,,,,,,,,,,,,,,
+Learning,,,232,,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,,232,,Richard,ITmanhood,,,,,,,,,,,,,,,,,,
+Learning,,,233,,Richard,Before/after ,,,,,,,,,,,,,,,,,,
+Learning,,,234,,Richard,Review + point out,,,,,,,,,,,,,,,,,,
+Learning,,,235,,Richard ,Size,,,,,,,,,,,,,,,,,,
+Learning,,,236,,Richard ,Doge Reupload,,,,,,,,,,,,,,,,,,
+Learning,,,237,,Richard ,Acidentally ,,,,,,,,,,,,,,,,,,
+Ready,,,237,,Suleiman,product/brand announcement ,wants a natural way to lower bp without ,,,,,,,,,,,,,,,,,
+Learning,,,238,,Richard,Donut filling,,,,,,,,,,,,,,,,,,
+Ready,,,238,,Suleiman,2,,,,,,,,,,,,,,,,,,
+Learning,,,239,,Richard,IT(girlonknees),,,,,,,,,,,,,,,,,,
+Working,,,239,,Suleiman,3,,,,,,,,,,,,,,,,,,
+Learning,,,239,,Richard + TechKid,AI talking head,,,,,,,,,,,,,,,,,,
+Learning,,,240,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,240,,Richard_Hamid,Founder VFO ,,,,,,,,,,,,,,,,,,
+Learning,,,241,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,241,,Centi_Techkid,This is Paul,,,,,,,,,,,,,,,,,,
+Learning,,,242,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,242,v2(wife not uploaded),Richard + daly,"keeps ED, mechanism and angle test",,,,,,,,,,,,,,,,,,
+Learning,,,243,,Joel,Native - Aware,,,,,,,,,,,,,,,,,,
+Learning,,,243,,Richard,ryze sinigng general angle,,,,,,,,,,,,,,,,,,
+Learning,,,244,,Joel,Native - Aware,,,,,,,,,,,,,,,,,,
+Working,,,244,,Richard,,,,,,,,,,,,,,,,,,,
+Learning,,,245,,Richard,TRT before/after,,,,,,,,,,,,,,,,,,
+Learning,,,246,,Richard ,Text convo solution aware,,,,,,,,,,,,,,,,,,
+Learning,,,247,1/2 batches launched,Richard ,Barbie ,,,,,,,,,,,,,,,,,,
+Learning,,,248,,Richard,TRT Monster,,,,,,,,,,,,,,,,,,
+Learning,,,249,,Richard ,102IT- Twins,,,,,,,,,,,,,,,,,,
+Learning (A2),,,250,,,,,,,,,,,,,,,,,,,,,
+Learning,,,251,,Richard,IT205,,,,,,,,,,,,,,,,,,
+Learning,,,252,,Richard,Arousal angle ,,,,,,,,,,,,,,,,,,
+Learning,,,253,,Richard,Arousal + stats,,,,,,,,,,,,,,,,,,
+Learning,,,254,,Richard,Writing on her chest,,,,,,,,,,,,,,,,,,
+Learning,,,255,,Richard,Twins,,,,,,,,,,,,,,,,,,
+Learning,,,256,,Richard,return policy,,,,,,,,,,,,,,,,,,
+Learning,,,257,,Richard,annabeikhein,,,,,,,,,,,,,,,,,,
+Learning,,,265,,Richard,Feral/animal/horse,,,,,,,,,,,,,,,,,,
+Learning,,,266,,Richard,Real men feature point out,,,,,,,,,,,,,,,,,,
+Learning,,,267,,Joel,solution,,,,,,,,,,,,,,,,,,
+Learning,,,267,,Richard,Ropes everyday,,,,,,,,,,,,,,,,,,
+Learning,,,268,,Joel,husband,,,,,,,,,,,,,,,,,,
+Learning,,,268,,Richard,Notes app,,,,,,,,,,,,,,,,,,
+Learning,,,269,,Joel,5 years,,,,,,,,,,,,,,,,,,
+Learning,,,269,,Richard,237(IT) sky blue,,,,,,,,,,,,,,,,,,
+Learning,,,270,,Joel,Aware ad,,,,,,,,,,,,,,,,,,
+Learning,,,270,,Richard,12h work shoes ,,,,,,,,,,,,,,,,,,
+Learning,,,271,,Joel,Aware ad,,,,,,,,,,,,,,,,,,
+Learning,,,271,,Richard,avello podcast,,,,,,,,,,,,,,,,,,
+Learning,,,272,,Joel,Aware ad,,,,,,,,,,,,,,,,,,
+Learning,,,272,,Richard,headline +product ,,,,,,,,,,,,,,,,,,
+Learning,,,273,,Joel,Aware ad,,,,,,,,,,,,,,,,,,
+Learning,,,273,,Richard,Us vs them,,,,,,,,,,,,,,,,,,
+Learning,,,274,,Richard,Gay ads,,,,,,,,,,,,,,,,,,
+Learning,,,275,,Richard,TRT ads,,,,,,,,,,,,,,,,,,
+Working,,,276,,Richard ,AIskeletonP2,,,,,,,,,,,,,,,,,,
+Learning,,,277,,Richard,Normal Curve,,,,,,,,,,,,,,,,,,
+Learning,,,277,,Richard+techkid,wife fantasy ,,,,,,,,,,,,,,,,,,
+Learning,,,278,,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,,279,,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,,280,,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,,281,,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,,282,,Richard ,Lose an eye,,,,,,,,,,,,,,,,,,
+Learning,,,283,,Richard,"negative valence, pathetic",,,,,,,,,,,,,,,,,,
+Learning,,,284,,Richard ,237(IT),,,,,,,,,,,,,,,,,,
+Learning,,,285,,Richard _ Hamid,216.3(IT),,,,,,,,,,,,,,,,,,
+Learning,,,286,,Richard,zakaria comment,,,,,,,,,,,,,,,,,,
+Learning,,,287,,Richard,,,,,,,,,,,,,,,,,,,
+Learning,,,288,,Richard,271(IT),,,,,,,,,,,,,,,,,,
+Learning,,,289,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,290,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,291,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,292,,Joel,Native,,,,,,,,,,,,,,,,,,
+Working,,,299,,Richard + Techkid,,,,,,,,,,,,,,,,,,,
+Learning,,,300,300,Richard+Daly,,,,,,,,,,,,,,,,,,,
+Learning,,,301,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,301,300+301,Richard,Reddit headline,,,,,,,,,,,,,,,,,,
+Learning,,,302,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,302,,Richard,Pearl necklace,,,,,,,,,,,,,,,,,,
+Learning,,,303,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,303,,Richard,Ex vs you ,,,,,,,,,,,,,,,,,,
+Learning,,,304,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,304,,Richard,Facials,,,,,,,,,,,,,,,,,,
+Learning,,,305,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,305,,Richard,Ropes ingredients,,,,,,,,,,,,,,,,,,
+Learning,,,306,,Richard,she laughed,,,,,,,,,,,,,,,,,,
+Learning,,,307,,Joel,Aware Ad,,,,,,,,,,,,,,,,,,
+Learning,,,308,,Joel,Beware scam ad,,,,,,,,,,,,,,,,,,
+Learning,,,309,,Joel,Money back iteration,,,,,,,,,,,,,,,,,,
+Learning,,,310,,Richard,216.3(hookITfemale),,,,,,,,,,,,,,,,,,
+Learning,,,311,,Richard,216.3(HookIT + frame),,,,,,,,,,,,,,,,,,
+Learning,,,312,,Richard,216.3(HOOKIT - frame),,,,,,,,,,,,,,,,,,
+Learning,,,319,sky versions + chlkboard,Richard,237-IT,,,,,,,,,,,,,,,,,,
+Learning,,,320,,Joel,Reverse psychology,,,,,,,,,,,,,,,,,,
+Learning,,,321,,Joel,Vid (Hamid),,,,,,,,,,,,,,,,,,
+Learning,,,321,,Joel,Thirsty sale ad,,,,,,,,,,,,,,,,,,
+Learning,,,322,,Joel,Vid (Hamid),,,,,,,,,,,,,,,,,,
+Learning,,,323,,Joel,Vid (Hamid),,,,,,,,,,,,,,,,,,
+Learning,,,324,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,324,,Richard+hamid,276-ITFounderSerene,,,,,,,,,,,,,,,,,,
+Learning,,,325,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,326,,Joel,90 day challenge,,,,,,,,,,,,,,,,,,
+Learning,,,327,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,327,,Richard,Primal Triggers,,,,,,,,,,,,,,,,,,
+Learning,,,328,,Joel,Men my age,,,,,,,,,,,,,,,,,,
+Learning,,,328,,Richard ,2 types of women,,,,,,,,,,,,,,,,,,
+Learning,,,329,,Joel,watch it shoot,,,,,,,,,,,,,,,,,,
+Learning,,,330,,Joel,we cant say...,,,,,,,,,,,,,,,,,,
+Learning,,,332,,Richard,276 Angle Test (load only),,,,,,,,,,,,,Breakthrough,,,,,
+Learning,,,333,,Richard,"Apple Style Age vs Ex,vs negative ",,,,,,,,,,,,,,,,,,
+Learning,,,334,,Joel,Vid (Daly),,,,,,,,,,,,,,,,,,
+Learning,,,334,,Richard ,Trust Pilot ,,,,,,,,,,,,,,,,,,
+Learning,,,335,,Joel,Vid (Daly),,,,,,,,,,,,,,,,,,
+Learning,,,335,,Richard,Her Fantasy ,,,,,,,,,,,,,,,,,,
+Learning,,,336,,Joel,Vid (Daly),,,,,,,,,,,,,,,,,,
+Learning,,,336,,Richard,Milk Glasses,,,,,,,,,,,,,,,,,,
+Learning,,,337,,Richard,Solution aware/product aware comeptitor callot,,,,,,,,,,,,,,,,,,
+Learning,,,338,2 versions launched,Richard + TechKid,Ultimapeak reference,,,,,,,,,,,,,,,,,,
+Learning,,,339,,Richard,Ig story,,,,,,,,,,,,,,,,,,
+Learning,,,340,,Richard,Balloon balls,,,,,,,,,,,,,,,,,,
+Learning,,,341,,Richard,Nutmaxxing,,,,,,,,,,,,,,,,,,
+Learning,,,342,,Richard,6ft ropes in 1 gummy,,,,,,,,,,,,,,,,,,
+Learning,,,343,,Richard,Spiderman,,,,,,,,,,,,,,,,,,
+Learning,,,344,,Richard,Sexy Ig story,,,,,,,,,,,,,,,,,,
+Learning,,,345,,Richard,Meme news,,,,,,,,,,,,,,,,,,
+Learning,,,346,,Richard,Comparison imagery,,,,,,,,,,,,,,,,,,
+Learning,,,347,,Richard,"Review + headline, point out",,,,,,,,,,,,,,,,,,
+Learning,,,348,,Richard,Eye protection red,,,,,,,,,,,,,,,,,,
+Learning,,,349,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,350,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,351,,Richard + techkid,,,,,,,,,,,,,,,,,,,
+Learning,,,351,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,352,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,353,,Joel,Native,,,,,,,,,,,,,,,,,,
+Working,,,354,,Richard + TechKid,,,,,,,,,,,,,,,,,,,
+Learning,,,355,,Joel + Daly,AI Song,,,,,,,,,,,,,,,,,,
+Learning,,,356,,Joel + Daly,,,,,,,,,,,,,,,,,,,
+Learning,,,357,,Joel + Daly,,,,,,,,,,,,,,,,,,,
+Learning,,,358,,Joel + Hamid,,,,,,,,,,,,,,,,,,,
+Learning,,,359,,Joel + Hamid,,,,,,,,,,,,,,,,,,,
+Learning,,,360,,Joel + Hamid,,,,,,,,,,,,,,,,,,,
+Learning,,,361,,Joel + Techkid,AI Song,,,,,,,,,,,,,,,,,,
+Learning,,,362,,Joel + Techkid,,,,,,,,,,,,,,,,,,,
+Working,,,355,,Richard + Techkid,,,,,,,,,,,,,,,,,,,
+Working,,,356,,Richard + Techkid,,,,,,,,,,,,,,,,,,,
+Learning,,,357,,276(HeadlineIT),,,,,,,,,,,,,,,,,,,
+Learning,,,358,,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,,359,,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,,360,,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,,361,,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,,362,,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,,363,,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,,364,,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,,365,,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,,366,,Joel,,,,,,,,,,,,,,,,,,,
+Working,,,367,,Richard + Techkid,329HookIT,,,,,,,,,,,,,,,,,,
+Working,,,368,,Richard + Techkid,329HookITv2,,,,,,,,,,,,,,,,,,
+Working,,,369,,Richard + techkid, 329IT(Body),,,,,,,,,,,,,,,,,,
+Working,,,370,,Richard + Hamid,329IT(Format_pod),,,,,,,,,,,,,,,,,,
+Working,,,371,,Richard + techkid,,,,,,,,,,,,,,,,,,,
+Working,,,372,,Richard ,329IT(Media_RES),,,,,,,,,,,,,,,,,,
+Learning,,,373,,Joel + Daly,,,,,,,,,,,,,,,,,,,
+Learning,,,374,,Joel + Daly,,,,,,,,,,,,,,,,,,,
+Learning,,,375,,Joel + Daly,,,,,,,,,,,,,,,,,,,
+Learning,,,376,,Joel + Daly,,,,,,,,,,,,,,,,,,,
+Learning,,,377,,Joel + Daly,,,,,,,,,,,,,,,,,,,
+Learning,,,378,,Joel + Hamid,,,,,,,,,,,,,,,,,,,
+Learning,,,379,,Joel + Hamid,,,,,,,,,,,,,,,,,,,
+Learning,,,380,,Richard ,wifes friends chrono,,,,,,,,,,,,,,,,,,
+Learning,,,381,,Richard,Baloon orgams,,,,,,,,,,,,,,,,,,
+Learning,,,382,,Richard,332HI(first batch),,,,,,,,,,,,,,,,,,
+Learning,,,383,,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,,384,,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,,385,,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,,386,,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,,387,,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,,388,,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,,389,,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,,390,,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,,391,,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,,392,,Richard,338HookIT(Revive),,,,,,,,,,,,,,,,,,
+Learning,,,393,,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,,394,,Richard,332HI(Secbatch),,,,,,,,,,,,,,,,,,
+Learning,,,395,,Joel,329 + 332 Iter,,,,,,,,,,,,,,,,,,
+Learning,,,396,,Richard,99redo,,,,,,,,,,,,,,,,,,
+Learning,,,397,,Richard ,Copy diff for age + spiderman customerlang (332),,,,,,,,,,,,,,,,,,
+Working,,,398,,Richard,Volume lander test ,,,,,,,,,,,,,,,,,,
+Working,,,399,,Richard,340ZakV2,,,,,,,,,,,,,,,,,,
+Working,,,400,,Richard,348ZakV2,,,,,,,,,,,,,,,,,,
+Working,,,401,,Richard,OrganicSharpieCouple,,,,,,,,,,,,,,,,,,
+Working,,,402,,Richard,5startestimonial,,,,,,,,,,,,,,,,,,
+Working,,,403,,Tekhan,WinnerVariousFormat,,,,,,,,,,,,,,,,,,
+Working,,,404,,Richard,366IT,,,,,,,,,,,,,,,,,,
+Working,,,405,,Richard,Customerlanguage_test,,,,,,,,,,,,,,,,,,
+Working,,,406,,Richard,Lympweek,,,,,,,,,,,,,,,,,,
+Working,,,407,,Richard,ChalkboardAge,,,,,,,,,,,,,,,,,,
+Working,,,408,,Richard,"Whiteboard, promise 366ITER, gen",,,,,,,,,,,,,,,,,,
+Working,,,409,,Richard,Shower,,,,,,,,,,,,,,,,,,
+Learning,,,410,,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,,411,,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,,412,,Joel,,,,,,,,,,,,,,,,,,,
+Learning,,,413,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,414,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,415,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,416,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,417,,Joel,Native,,,,,,,,,,,,,,,,,,
+Working,,,418,,Richard + techkid,Mix of 329 +332 with ingredients sandwich,,,,,,,,,,,,,,,,,,
+Rejected,,,419,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,420,,Joel + Daly,,,,,,,,,,,,,,,,,,,
+Learning,,,421,,Joel + Daly,,,,,,,,,,,,,,,,,,,
+Learning,,,422,,Joel + Daly,,,,,,,,,,,,,,,,,,,
+Learning,,,423,,Joel + Daly,,,,,,,,,,,,,,,,,,,
+Learning,,,424,,Joel + Daly,,,,,,,,,,,,,,,,,,,
+Working,,,425,,Ricahrd ,Dribbler to shooter,,,,,,,,,,,,,,,,,,
+Working,,,426,,Richard,cartoon 406,,,,,,,,,,,,,,,,,,
+Working,,,427,,Richard + techkid,IT332 - weekchange,,,,,,,,,,,,,,,,,,
+Working,,,428,,Richard + techkid,T332 - weekchange138,,,,,,,,,,,,,,,,,,
+Learning,,,429,,Joel + Hamid,,,,,,,,,,,,,,,,,,,
+Learning,,,430,,Joel + Hamid,,,,,,,,,,,,,,,,,,,
+Working,,,431,,Richard,memes,,,,,,,,,,,,,,,,,,
+Working,,,432,,Richard,472IT,,,,,,,,,,,,,,,,,,
+Working,,,433,,Richard,wife meme,,,,,,,,,,,,,,,,,,
+Learning,,,434,,Joel,native,,,,,,,,,,,,,,,,,,
+Learning,,,435,,Joel,native,,,,,,,,,,,,,,,,,,
+Rejected,,,436,,Joel,native,,,,,,,,,,,,,,,,,,
+Learning,,,437,,Joel,native,,,,,,,,,,,,,,,,,,
+Learning,,,438,,Joel,native,,,,,,,,,,,,,,,,,,
+Learning,,,439,,Joel,static,,,,,,,,,,,,,,,,,,
+Learning,,,440,,Joel,static,,,,,,,,,,,,,,,,,,
+Learning,,,441,,Joel,static,,,,,,,,,,,,,,,,,,
+Learning,,,442,,Joel,static,,,,,,,,,,,,,,,,,,
+Learning,,,443,,Joel,static,,,,,,,,,,,,,,,,,,
+Learning,,,444,,Joel,static,,,,,,,,,,,,,,,,,,
+Learning,,,445,,Richard ,SANTIvariation,,,,,,,,,,,,,,,,,,
+Working,,,446,,Richard + hamid,docinterview,,,,,,,,,,,,,,,,,,
+Working,,,447,,Richard ,432IT,,,,,,,,,,,,,,,,,,
+Working,,,448,,Richard ,Fill up balls,,,,,,,,,,,,,,,,,,
+Working,,,449,,Richard ,Empty balls cartoon,,,,,,,,,,,,,,,,,,
+Working,,,450,,Richard ,meme washing machine,,,,,,,,,,,,,,,,,,
+Working,,,451,,Ricahrd ,205Revamp,,,,,,,,,,,,,,,,,,
+Working,,,452,,Richard,,,,,,,,,,,,,,,,,,,
+Learning,,,453,,Joel + Daly,,,,,,,,,,,,,,,,,,,
+Learning,,,454,,Joel + Daly,,,,,,,,,,,,,,,,,,,
+Learning,,,455,,Joel + Daly,,,,,,,,,,,,,,,,,,,
+Learning,,,456,,Joel + Daly,,,,,,,,,,,,,,,,,,,
+Learning,,,457,,Joel + Daly,,,,,,,,,,,,,,,,,,,
+Learning,,,458,,Joel + Hamid,,,,,,,,,,,,,,,,,,,
+Learning,,,459,,Joel + Hamid,,,,,,,,,,,,,,,,,,,
+Learning,,,460,,Joel + Hamid,,,,,,,,,,,,,,,,,,,
+Learning,,,461,,Joel + Hamid,,,,,,,,,,,,,,,,,,,
+Working,,,462,,Richard + daly ,,,,,,,,,,,,,,,,,,,
+Working,,,463,,Richard + daly ,,,,,,,,,,,,,,,,,,,
+Working,,,464,,Richard + hamid,,,,,,,,,,,,,,,,,,,
+Learning,,,465,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,466,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,467,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,468,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,469,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,470,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,471,,Richard ,Grape+comment,,,,,,,,,,,,,,,,,,
+Learning,,,472,,Richard ,amount guarantee,,,,,,,,,,,,,,,,,,
+Learning,,,473,,Richard ,422IT,,,,,,,,,,,,,,,,,,
+Learning,,,474,,Richard ,facial goon bait,,,,,,,,,,,,,,,,,,
+Learning,,,475,,Richard,girth bait,,,,,,,,,,,,,,,,,,
+Working,,,476,,Richard,man quote,,,,,,,,,,,,,,,,,,
+Working,,,477,,Joel + Daly,,,,,,,,,,,,,,,,,,,
+Working,,,478,,Joel + Daly,,,,,,,,,,,,,,,,,,,
+Working,,,479,,Joel + Daly,,,,,,,,,,,,,,,,,,,
+Working,,,480,,Joel + Daly,,,,,,,,,,,,,,,,,,,
+Working,,,481,,Joel + Daly,,,,,,,,,,,,,,,,,,,
+Working,,,482,,Joel + Hamid,,,,,,,,,,,,,,,,,,,
+Working,,,483,,Joel + Hamid,,,,,,,,,,,,,,,,,,,
+Working,,,484,,Joel + Hamid,,,,,,,,,,,,,,,,,,,
+Working,,,485,,Joel + Hamid,,,,,,,,,,,,,,,,,,,
+Learning,,,486,,Richard +daly,talking balls,,,,,,,,,,,,,,,,,,
+Working,,,487,,Richard+daly,244IT,,,,,,,,,,,,,,,,,,
+Learning,,,488,,Richard+techkid,2d historical video,I want to shoot bigger loads,Experience: noticed his load size decrease and is self conscious about it,increases load size which makes you more desirable to women,historial story of people actually doing this as a cultural thing,gummy form,,Using a story format to stress the importance of what women think about loads. This story makes it more believable than just saying it because its not selling anything at first just historial. It also looks organic.,Unaware,🎬 Video,💡 Ideation,,,,,,,,
+Learning,,,489,,Richard+techkid,female POV turn on,,,,,,,,,,,,,,,,,,
+Working,,,490,,Richard + Hamid,santiago iteration,,,,,,,,,,,,,,,,,,
+Working,,,491,,Richard+hamid,ball maxxing,,,,,,,,,,,,,,,,,,
+Working,,,492,,Richard+hamid,singing song ad,,,,,,,,,,,,,,,,,,
+Working,,,493,,Richard + techkid,Ultimapeak variation,,,,,,,,,,,,,,,,,,
+Working,,,494,,Richard ,428 hook test,,,,,,,,,,,,,,,,,,
+Working,,,495,,Richard,champions quiz funnel of pics,,,,,,,,,,,,,,,,,,
+Working,,,496,,Richard,reaction based,,,,,,,,,,,,,,,,,,
+Working,,,497,,Richard,SSRI orgasm,,,,,,,,,,,,,,,,,,
+Working,,,498,,Richard,sperm count fertility,,,,,,,,,,,,,,,,,,
+Working,,,499,,Richard,Finasteride ,,,,,,,,,,,,,,,,,,
+Learning,,,500,,Joel,BPH - 1,,,,,,,,,,,,,,,,,,
+Learning,,,501,,Joel,BPH - 2,,,,,,,,,,,,,,,,,,
+Learning,,,502,,Joel,BPH - 3,,,,,,,,,,,,,,,,,,
+Learning,,,503,,Joel,BPH - 4,,,,,,,,,,,,,,,,,,
+Learning,,,504,,Joel,BPH - 5,,,,,,,,,,,,,,,,,,
+Learning,,,505,,Joel,BPH - 6,,,,,,,,,,,,,,,,,,
+Learning,,,506,,Joel,BPH - 7,,,,,,,,,,,,,,,,,,
+Learning,,,507,,Joel,BPH - 8,,,,,,,,,,,,,,,,,,
+Learning,,,508,,Joel,BPH - 9,,,,,,,,,,,,,,,,,,
+Learning,,,509,,Joel,BPH - 10,,,,,,,,,,,,,,,,,,
+Learning,,,510,,Joel,BPH - 11,,,,,,,,,,,,,,,,,,
+Working,,,511,,Richard,Male porn actor secret ,I want to shoot bigger loads,"Experience: had girl visibly enjoy it and is impressed/shocked, which turns him on and makes him feel good about himself",shoot bigger loads that give women the wow factor,pornstar ,gummy form,"men want that wow factor and the reaction from the female, so using an authority that stresses their reaction and reveals our product as how they do it will increase conversaions","men want that wow factor and the reaction from the female, so using an authority that stresses their reaction and reveals our product as how they do it will increase conversaions. We've also tested lots of female reaction stuff, so new angle entry point from male side",Problem Aware,🖼️ Static,💡 Ideation,,,,,,,,
+Working,,,512,,Richard ,TRT shrinking balls (walnuts),I want to shoot bigger loads,Ballls shrinking on TRT and also cumshot shrinking,Bigger balls on TRT that can shoot ropes ,none,gummy form,,"Men are self concious about thei balls shirnking on TRT, using direct customer language and experiences ",Problem Aware,🖼️ Static,💡 Ideation,,,,,,,,
+Working,,,513,,Richard,TRT shiinking balls (grape version),I want to shoot bigger loads,Exp: noticed balls shrunk a lot after TRT and load sized decreased,Bigger balls on TRT than can shoot ropes,urologist formulated,gummy form,,"Men are self concious about thei balls shirnking on TRT, using orgnic looking photo and visual comaprison to show shrnken balls ",Problem Aware,🖼️ Static,💡 Ideation,,,,,,,,
+Working,,,514,,Richard,Organic text reaction V1,I want to shoot bigger loads,"Experience: had girl visibly enjoy it and was impressed/shocked, which makes him feel good about himself",shoot bigger loads that give women the wow factor,"the women's text - in a way, coming from the source",gummy form,,Creating an organic looking text that she sent after seeing his load. Its proof that it impressed her and turned her on. ,Solution aware,🖼️ Static,💡 Ideation,,,,,,,,
+Working,,,515,,Richard,Organic text reaction V2 (real text),I want to shoot bigger loads,"Experience: had girl visibly enjoy it and was impressed/shocked, which makes him feel good about himself",shoot bigger loads that give women the wow factor,"the women's text - in a way, coming from the source",gummy form,,"Organic looking text coming from his best friend that is saying his girl is bragging about his cumshot and telling all the girls. This trggers the deeper desire because shes so impressed shes braggging about him, which elevates his ego more",Solution aware,🖼️ Static,💡 Ideation,,,,,,,,
+Working,,,516,,Richard,Finasteride cumshot,I want my loads to go back to normal,Behaviour: is experience finasteride side effects ,Get rid of finasteride effects on load & orgasm,none,gummy form ,,day by day walkthorugh words for video so were brining it into static. Also got vivid experienecs from reddit for fin sideffects on orgasm and addressed each one in each time frame. Ends with deep desire of woman noticing ,Solution aware,🖼️ Static,💡 Ideation,,,,,,,,
+Learning,,,517,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,518,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,519,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,520,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,521,,Joel,Native,,,,,,,,,,,,,,,,,,
+Learning,,,522,,Joel,Vasectomy Static,,,,,,,,,,,,,,,,,,
+Learning,,,523,,Joel,Vasectomy Static,,,,,,,,,,,,,,,,,,
+Learning,,,524,,Joel,Vasectomy Static,,,,,,,,,,,,,,,,,,
+Learning,,,525,,Joel,Vasectomy Static,,,,,,,,,,,,,,,,,,
+Learning,,,526,,Joel,Vasectomy Static,,,,,,,,,,,,,,,,,,
+Learning,,,527,,Joel,Vasectomy Static,,,,,,,,,,,,,,,,,,
+Learning,,,528,,Joel,Vasectomy Static,,,,,,,,,,,,,,,,,,
+Learning,,,529,,Joel,Vasectomy Static,,,,,,,,,,,,,,,,,,
+Learning,,,530,,Joel,Vasectomy Static,,,,,,,,,,,,,,,,,,
+Learning,,,531,,Joel,Vasectomy Static,,,,,,,,,,,,,,,,,,
+Learning,,,532,,Joel,Vasectomy Static,,,,,,,,,,,,,,,,,,
+Learning,,,533,,Joel,Vasectomy Static,,,,,,,,,,,,,,,,,,
+Learning,,,534,,Joel,Vasectomy Static,,,,,,,,,,,,,,,,,,
+Learning,,,535,,Joel,Vasectomy Static,,,,,,,,,,,,,,,,,,
+Learning,,,536,,Joel,Vasectomy Static,,,,,,,,,,,,,,,,,,
+Learning,,,537,,Joel,Vasectomy Static,,,,,,,,,,,,,,,,,,
+Learning,,,538,,Joel,Vasectomy Static,,,,,,,,,,,,,,,,,,
+Learning,,,539,,Joel,Vasectomy Static,,,,,,,,,,,,,,,,,,
+Learning,,,540,,Joel,Vasectomy Static,,,,,,,,,,,,,,,,,,
+Learning,,,541,,Joel,Vasectomy Static,,,,,,,,,,,,,,,,,,
+Learning,,,542,,Joel,Vasectomy Static,,,,,,,,,,,,,,,,,,
+Learning,,,543,,Joel,Vasectomy Static,,,,,,,,,,,,,,,,,,
+Learning,,,544,,Joel,Vasectomy Static,,,,,,,,,,,,,,,,,,
+Learning,,,545,,Joel,Vasectomy Static,,,,,,,,,,,,,,,,,,
+Working,,,546,,Richard,Sperm worm iteration,I want to shoot bigger loads,"Experience: had girl visibly enjoy it and is impressed/shocked, which turns him on and makes him feel good about himself",big loads impress her,"coming from her reaction, quote",gummy form,,"Iteration of sperm woems highest spender, put female reaction and made visual hook alittle stronger with chalkboard format which is more organic",,🖼️ Static,🔄 Iteration,,,,,,,,
+Learning,,,547,,Joel,Sitcom ad,,,,,,,,,,,,,,,,,,
+Learning,,,548,,Joel,Authority consult,,,,,,,,,,,,,,,,,,
+Learning,,,549,,Joel,Ultimapeak - 1,,,,,,,,,,,,,,,,,,
+Learning,,,550,,Joel,Ultimapeak - 2,,,,,,,,,,,,,,,,,,
+Learning,,,551,,Joel,Brikd - 1,,,,,,,,,,,,,,,,,,
+Learning,,,552,,Richard,491HookIT - podcast hook,,,,,,,,,,,,,,,,,,
+Learning,,,553,,Richard,491HookIT - General hooks,,,,,,,,,,,,,,,,,,
+Learning,,,554,,Richard,Organic Winner - Size,,,,,,,,,,,,,,,,,,
+Learning,,,555,,Richard,Organic winner- sperm,,,,,,,,,,,,,,,,,,
+Working,,,556,,Richard+techkid,,,,,,,,,,,,,,,,,,,
+Working,,,557,,Richard,,,,,,,,,,,,,,,,,,,
+Working,,,558,,Richard,,,,,,,,,,,,,,,,,,,
+Working,,,559,,Richard,,,,,,,,,,,,,,,,,,,
+Working,,,560,,Richard,,,,,,,,,,,,,,,,,,,
+Working,,,561,,Richard,bulbospongiosus,,,,,,,,,,,,,,,,,,
+Working,,,562,,Ricahrd ,,,,,,,,,,,,,,,,,,,
+Learning,,,563,,Joel,Product Aware,,,,,,,,,,,,,,,,,,
+Learning,,,564,,Joel,Product Aware,,,,,,,,,,,,,,,,,,
+Learning,,,565,,Joel,Product Aware,,,,,,,,,,,,,,,,,,
+Learning,,,566,,Joel,Product Aware,,,,,,,,,,,,,,,,,,
+Learning,,,567,,Joel,Product Aware,,,,,,,,,,,,,,,,,,
+Working,,,568,,Richard,frankizene size,,,,,,,,,,,,,,,,,,
+Working,,,569,,Richard,,,,,,,,,,,,,,,,,,,
+Working,,,570,,Richard,,,,,,,,,,,,,,,,,,,
+Learning,,,571,,Joel + Daly,,,,,,,,,,,,,,,,,,,
+Learning,,,572,,Joel + Daly,,,,,,,,,,,,,,,,,,,
+Working,,,573,,Joel + Techkid,,,,,,,,,,,,,,,,,,,
+Working,,,574,,Joel + Techkid,,,,,,,,,,,,,,,,,,,
+Working,,,575,,Richard,finasteride,,,,,,,,,,,,,,,,,,
+Working,,,576,,Richard + daly ,Size Skellie,,,,,,,,,,,,,,,,,,
+Learning,,,577,,Joel,Hook + Ultimapeak iter,,,,,,,,,,,,,,,,,,
+Learning,,,578,,Joel,Hook + Ultimapeak iter 2,,,,,,,,,,,,,,,,,,
+Learning,,,579,,Joel,Warehouse - Paware,,,,,,,,,,,,,,,,,,
+Learning,,,580,,Joel,Girth ad - 1,,,,,,,,,,,,,,,,,,
+Learning,,,581,,Joel,Girth ad - 2,,,,,,,,,,,,,,,,,,
+Learning,,,582,,Joel,Girth ad - 3,,,,,,,,,,,,,,,,,,
+Learning,,,583,,Joel,Girth ad - 4,,,,,,,,,,,,,,,,,,
+Learning,,,584,,Joel,Girth ad - 5,,,,,,,,,,,,,,,,,,
+Learning,,,585,,Joel,Girth ad - 6,,,,,,,,,,,,,,,,,,
+Learning,,,586,,Joel,Girth ad - 7,,,,,,,,,,,,,,,,,,
+Working,,,587,,Joel,Native,,,,,,,,,,,,,,,,,,
+Working,,,589,,Joel,Native,,,,,,,,,,,,,,,,,,
+Working,,,590,,Joel,Native,,,,,,,,,,,,,,,,,,
+Working,,,591,,Ricahrd + techkid,Accidentally got hard,,,,,,,,,,,,,,,,,,
+Working,,,592,,Joel + Daly,,,,,,,,,,,,,,,,,,,
+Working,,,593,,Joel + Daly,,,,,,,,,,,,,,,,,,,
+Working,,,594,,Richard + daly ,,,,,,,,,,,,,,,,,,,
+Working,,,595,,Richard,size mushroom,,,,,,,,,,,,,,,,,,
+Learning,,,596,,Richard,size review,,,,,,,,,,,,,,,,,,
+Learning,,,597,,Richard,gruns size,,,,,,,,,,,,,,,,,,
+Learning,,,598,,Richard + Hamid,,,,,,,,,,,,,,,,,,,
+Learning,,,599,,Richard + techkid,,,,,,,,,,,,,,,,,,,
+Learning,,,600,,Joel,Girth ad,,,,,,,,,,,,,,,,,,
+Learning,,,601,,Joel,Girth ad,,,,,,,,,,,,,,,,,,
+Learning,,,602,,Joel,Girth ad,,,,,,,,,,,,,,,,,,
+Learning,,,603,,Joel,Girth ad,,,,,,,,,,,,,,,,,,
+Learning,,,604,,Joel,Girth ad,,,,,,,,,,,,,,,,,,
+Learning,,,605,,Joel,Girth ad,,,,,,,,,,,,,,,,,,
+Learning,,,606,,Joel,Girth ad,,,,,,,,,,,,,,,,,,
+Learning,,,607,,Joel,Girth ad,,,,,,,,,,,,,,,,,,
+Learning,,,608,,Joel,Girth ad,,,,,,,,,,,,,,,,,,
+Working,,,609,,Joel + Daly,,,,,,,,,,,,,,,,,,,
+Working,,,610,,Richard,4 weeks gone,,,,,,,,,,,,,,,,,,
+Working,,,611,,Richard,lymphoria oh no,,,,,,,,,,,,,,,,,,
+Working,,,612,,Richard + Techkid,song ad semen,,,,,,,,,,,,,,,,,,
+Working,,,613,,Joel,Native,,,,,,,,,,,,,,,,,,
+Working,,,614,,Joel,Native,,,,,,,,,,,,,,,,,,
+Working,,,615,,Joel,Native,,,,,,,,,,,,,,,,,,
+Working,,,616,,Joel,Native,,,,,,,,,,,,,,,,,,
+Working,,,617,,Joel,Native,,,,,,,,,,,,,,,,,,
+Working,,,618,,Joel,Native,,,,,,,,,,,,,,,,,,
+Working,,,619,,Joel,Native,,,,,,,,,,,,,,,,,,
+Working,,,620,,Joel,Native,,,,,,,,,,,,,,,,,,
