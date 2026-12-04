@@ -2,7 +2,7 @@ name: Rebuild ads data
 
 # Every day: download the scorecards' VFO daily data (refreshed each morning by Make), then rebuild
 # ads.json (all-accounts archive), lab.json (VFO lab report), creative.json (section 7) and hooks.json (each hook's opening frame
-# and first words, for any new hook) and credit.json (credit.html, the VFO credit list) and commit them, which republishes the page.
+# and first words, for any new hook) and credit.json (credit.html, the VFO credit list, which also reads the growth guide sheet) and commit them, which republishes the page.
 # Also runs when Make drops a new raw pull or the builders or tags change.
 on:
   schedule:
@@ -21,6 +21,7 @@ on:
       - 'tools/ads/hook_media.py'
       - 'tools/ads/build_credit.py'
       - 'tools/ads/credit_names.py'
+      - 'tools/ads/growth_guide.py'
   workflow_dispatch:
 
 permissions:
@@ -41,6 +42,11 @@ jobs:
           curl -fsSL https://kalajar2000.github.io/lumeo-scorecards/data.json -o /tmp/data.json || echo '{}' > /tmp/data.json
           curl -fsSL -H 'Accept: application/vnd.github.raw+json' https://api.github.com/repos/Kalajar2000/lumeo-scorecards/contents/picks.json?ref=main -o tools/ads/raw/picks.json || curl -fsSL https://kalajar2000.github.io/lumeo-scorecards/picks.json -o tools/ads/raw/picks.json || echo '{}' > tools/ads/raw/picks.json
           python3 tools/ads/daily_to_raw.py /tmp/daily.json tools/ads/raw/media.json
+      - name: Fetch the growth guide sheet (Ad Roadmap tab, column F = CS + editor per DCT)
+        continue-on-error: true   # keep the last committed copy if Google does not answer
+        run: |
+          curl -fsSL 'https://docs.google.com/spreadsheets/d/1kjgiCvJjR07cBXHRPrmhY4SoeFKCdsgV2JJzMX5kAJg/export?format=csv&gid=912576267' -o /tmp/growth_guide.csv
+          head -1 /tmp/growth_guide.csv | grep -q 'AUTHOR' && mv /tmp/growth_guide.csv tools/ads/raw/growth_guide.csv || echo "Growth guide download did not look right, keeping the last copy"
       - name: Build ads.json, lab.json, creative.json and credit.json (VFO credit list)
         run: |
           python3 tools/ads/build_credit.py /tmp/daily.json tools/ads/raw/media.json /tmp/data.json credit.json
@@ -60,7 +66,7 @@ jobs:
           python3 tools/ads/hook_media.py 120
       - name: Commit if changed
         run: |
-          git add ads.json lab.json creative.json credit.json credit_map.json hooks.json thumbs tools/ads/hook_media.json tools/ads/raw/vfo_daily.json
+          git add ads.json lab.json creative.json credit.json credit_map.json hooks.json thumbs tools/ads/hook_media.json tools/ads/raw/vfo_daily.json tools/ads/raw/growth_guide.csv
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

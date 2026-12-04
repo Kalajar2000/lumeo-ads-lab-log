@@ -145,6 +145,8 @@ def adset_tags(name):
     return t
 
 _PK = None
+GUIDE = {}
+
 def load_picks():
     """Saved CS / editor picks (scorecards picks.json, fetched by the workflow to raw/picks.json) and the ad -> credit key map."""
     global _PK
@@ -152,7 +154,7 @@ def load_picks():
         root = os.path.dirname(os.path.dirname(HERE))
         try: picks = json.load(open(os.path.join(HERE, 'raw', 'picks.json')))
         except Exception: picks = {}
-        try: cmap = json.load(open(os.path.join(root, 'credit_map.json'))).get('map', {})
+        try: cm = json.load(open(os.path.join(root, 'credit_map.json'))); cmap = cm.get('map', {}); GUIDE.update(cm.get('guide_credit') or {})
         except Exception: cmap = {}
         _PK = (picks, cmap, overrides(picks))
     return _PK
@@ -207,6 +209,12 @@ def enrich(c, manual, queue, cu):
         if not cs and not ed: continue
         if not tag['cs'] and cs: tag['cs'] = cs
         if not tag['editor'] and ed and ed != 'none': tag['editor'] = ed
+        break
+    for n in c['names']:   # growth guide sheet, column F (credit_map.json guide_credit, built by build_credit.py)
+        g = GUIDE.get(n)
+        if not g: continue
+        if not tag['cs'] and g[0]: tag['cs'] = g[0]
+        if not tag['editor'] and g[1]: tag['editor'] = g[1]
         break
     if q:
         if not tag['cs']: tag['cs'] = q['cs']

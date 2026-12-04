@@ -6,6 +6,7 @@ Inputs
   media.json   scorecards' ad id, on/off (`active` = ACTIVE ads with that name), thumbnail and preview per ad name
   data.json    scorecards' ClickUp tasks (CS / editor per DCT), shown as a hint when nobody picked yet
   raw/names_vfo.json + raw/auto_*.json   ad id -> ad set name (Meta pulls; the auto pull runs on the 1st and 15th)
+  raw/growth_guide.csv   growth guide sheet, Ad Roadmap tab (DCT # -> "CS + editor"), downloaded daily (see growth_guide.py)
 
 Credit key (what a pick is saved under in the scorecards' picks.json)
   Credit goes by ad set, because the ad set carries the proper name. An ad's home ad set is the ad set where it spent most
@@ -19,6 +20,7 @@ Usage: build_credit.py <daily.json> <media.json> <data.json> <out credit.json>  
 import json, os, sys, glob, re, datetime, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from credit_names import set_credit, set_dct
+import growth_guide
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BAR, SHARE, GROWTH, MIN_WEEK, MIN_TEST, KPI_MIN_PUR = 1.1, 0.10, 0.10, 500, 100, 3
@@ -106,6 +108,8 @@ def main():
     for t in data.get('tasks') or []:
         if t.get('dct'): tasks[t['dct']].append(t)
 
+    gg_credit, gg_conf, _ = growth_guide.load()
+
     rows, keymap = [], {}
     for n in sorted(tot, key=lambda x: -tot[x]['s']):
         t = tot[n]
@@ -130,6 +134,7 @@ def main():
                 ok = since >= (datetime.datetime.fromtimestamp(int(tk['created']) / 1000, datetime.timezone.utc).date() - datetime.timedelta(days=3)).isoformat()
             if ok and (tk.get('cs') or tk.get('editor')):
                 hint = {'cs': tk.get('cs') or '', 'ed': tk.get('editor') or '', 'url': tk.get('url') or ''}
+        g = growth_guide.credit_for(n, dct, since, gg_credit, tasks)
         rows.append({
             'ad': n, 'set': home or any_set or '', 'key': key, 'mixed': not home and bool(any_set),
             'spend': round(t['s'], 2), 'rev': round(t['r'], 2), 'pur': t['p'],
@@ -139,6 +144,8 @@ def main():
             'thumb': (m.get('thumb') or m.get('thumb_src') or '') if t['s'] >= 100 else '',
             'cu': hint, 'sn': {'cs': sc[0], 'ed': sc[1]} if any(sc) else None,
             'sdct': set_dct(home or any_set or ''),
+            'gg': {'cs': g[0], 'ed': g[1], 'dct': dct} if g else None,
+            'ggx': gg_conf.get(dct) if dct and dct in gg_conf and not growth_guide.OWN_SERIES.search(n) else None,
         })
     # how many ads share each key, so the page can say "credit for the whole ad set (3 ads)"
     cnt = collections.Counter(keymap.values())
@@ -150,9 +157,11 @@ def main():
     # small ad name -> credit key map for the scorecard (lumeo-scorecards app.js reads it)
     json.dump({'generated_at': res['generated_at'], 'map': {k: v for k, v in keymap.items() if v != k},
                'set_credit': {r['ad']: [r['sn']['cs'], r['sn']['ed']] for r in rows if r['sn']},
-               'set_dct': {r['ad']: r['sdct'] for r in rows if r['sdct'] is not None}},
+               'set_dct': {r['ad']: r['sdct'] for r in rows if r['sdct'] is not None},
+               'guide_credit': {r['ad']: [r['gg']['cs'], r['gg']['ed']] for r in rows if r['gg']}},
               open(os.path.join(os.path.dirname(os.path.abspath(out)), 'credit_map.json'), 'w'), separators=(',', ':'))
     vc = collections.Counter(r['verdict'] for r in rows)
+    print('growth guide:', len(gg_credit), 'DCT numbers credited,', len(gg_conf), 'conflicting;', sum(1 for r in rows if r['gg']), 'ads get a growth guide credit')
     print(out, len(rows), 'ads', sum(1 for r in rows if r['key'].startswith('set:')), 'keyed by ad set', dict(vc))
 
 if __name__ == '__main__':
