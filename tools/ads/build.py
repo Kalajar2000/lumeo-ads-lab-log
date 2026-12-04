@@ -146,6 +146,8 @@ def adset_tags(name):
 
 _PK = None
 GUIDE = {}
+VFO_NAMES = set()
+CUCRED = {}   # VFO ad name -> [cs, ed] from a ClickUp task that passed the brief-date check (build_credit.py)
 
 def load_picks():
     """Saved CS / editor picks (scorecards picks.json, fetched by the workflow to raw/picks.json) and the ad -> credit key map."""
@@ -154,7 +156,9 @@ def load_picks():
         root = os.path.dirname(os.path.dirname(HERE))
         try: picks = json.load(open(os.path.join(HERE, 'raw', 'picks.json')))
         except Exception: picks = {}
-        try: cm = json.load(open(os.path.join(root, 'credit_map.json'))); cmap = cm.get('map', {}); GUIDE.update(cm.get('guide_credit') or {})
+        try: VFO_NAMES.update(r['ad'] for r in json.load(open(os.path.join(root, 'credit.json'))).get('rows', []))
+        except Exception: pass
+        try: cm = json.load(open(os.path.join(root, 'credit_map.json'))); cmap = cm.get('map', {}); GUIDE.update(cm.get('guide_credit') or {}); CUCRED.update(cm.get('clickup_credit') or {})
         except Exception: cmap = {}
         _PK = (picks, cmap, overrides(picks))
     return _PK
@@ -184,8 +188,16 @@ def enrich(c, manual, queue, cu):
                 if a: tag['angle'] = a; break
         if t.get('avatar'): tag['avatar'] = t['avatar']
         if t.get('format'): tag['format'] = t['format'].split(',')[0].strip()
-        tag['cs'] = (t.get('cs') or '').title(); tag['editor'] = (t.get('editor') or '')
+        # CS / editor from the task only when the task really is this ad's brief. DCT numbers were reused across series
+        # (Santi's / Victor's V1-V326 vs older ads), so for VFO ads trust ClickUp only where build_credit's brief-date check passed.
+        if not any(n in VFO_NAMES for n in c['names']):
+            tag['cs'] = (t.get('cs') or '').title(); tag['editor'] = (t.get('editor') or '')
         tag['src'].append('ClickUp')
+    load_picks()
+    hit = next((CUCRED[n] for n in c['names'] if n in CUCRED), None)   # VFO: ClickUp task per ad, brief date checked
+    if hit:
+        tag['cs'] = (hit[0] or '').title(); tag['editor'] = hit[1] or ''
+        if 'ClickUp' not in tag['src']: tag['src'].append('ClickUp')
     at = c.get('adset_tags') or {}
     if at:
         used = False
@@ -216,7 +228,7 @@ def enrich(c, manual, queue, cu):
         if not tag['cs'] and g[0]: tag['cs'] = g[0]
         if not tag['editor'] and g[1]: tag['editor'] = g[1]
         break
-    if q:
+    if q and not (k.startswith('#') and any(n in VFO_NAMES for n in c['names'])):   # '#n' Brief Queue rows have no date check, so not for VFO ads
         if not tag['cs']: tag['cs'] = q['cs']
         if not tag['editor']: tag['editor'] = q['editor']
     # one spelling per person (Daly, not dalydee / Daly Dee; techkidd; Richard, not Rich); NA = no editor
