@@ -55,13 +55,14 @@ const SEL = new Set();   // selected ad names, for bulk credit
 let CUR = [];            // the current filtered + sorted list
 const ROWS = C.rows;
 /* "Ads making 90% of spend": the biggest ads by lifetime VFO spend until they add up to 90% (or 80%) of all VFO spend.
-   Link with ?top=90&cred=missing to send the team only the ads that still need a name. */
+   Link with ?top=90&cred=missing (or ?min=1000&cred=missing) to send the team only the ads that still need a name. */
 const TOP = {};
 { const byS = ROWS.slice().sort((a, b) => b.spend - a.spend), tot = byS.reduce((t, r) => t + r.spend, 0);
   for (const pct of [80, 90]) { let s = 0; TOP[pct] = new Set(); for (const r of byS) { if (s >= tot * pct / 100) break; s += r.spend; TOP[pct].add(r.ad); } } }
 { const u = new URLSearchParams(location.search);
   if (TOP[u.get('top')]) $('#fTop').value = u.get('top');
-  if (['missing', 'done'].includes(u.get('cred'))) $('#fCred').value = u.get('cred'); }
+  if (['missing', 'done'].includes(u.get('cred'))) $('#fCred').value = u.get('cred');
+  if (['100', '1000', '5000'].includes(u.get('min'))) $('#fMin').value = u.get('min'); }
 function filtered() {
   const q = $('#q').value.trim().toLowerCase(), on = $('#fOn').value, cr = $('#fCred').value, ver = $('#fVer').value, min = +$('#fMin').value, top = $('#fTop').value;
   return ROWS.filter(r => {
