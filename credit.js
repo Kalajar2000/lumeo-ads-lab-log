@@ -31,15 +31,17 @@ async function loadPicks() {
 PICKS = (await loadPicks()) || {};
 let SERVER = PICKS;   // picks.json as the server last returned it; saves are worked out from this, not from the optimistic copy
 
-/* Credit shown for a row: ClickUp first, then a saved pick (its key, then an old pick by ad name), then what the ad set name says. Same order as the scorecard. */
+/* Credit shown for a row: ClickUp first, then a saved pick (its key, then an old pick by ad name), then what the ad set name says,
+   then the growth guide sheet (Ad Roadmap column F, "Joel + Daly"). Same order as the scorecard. */
 function credit(row) {
-  const cu = row.cu || {}, sn = row.sn || {};
+  const cu = row.cu || {}, sn = row.sn || {}, gg = row.gg || {};
   const out = {};
   for (const f of ['cs', 'ed']) {
     const pk = norm(PS.get(PICKS, row.key, f, row.ad));
     if (norm(cu[f])) out[f] = {v: norm(cu[f]), from: 'clickup'};
     else if (pk) out[f] = {v: pk, from: 'pick'};
     else if (norm(sn[f])) out[f] = {v: norm(sn[f]), from: 'set'};
+    else if (norm(gg[f])) out[f] = {v: norm(gg[f]), from: 'guide'};
     else out[f] = {v: '', from: ''};
   }
   return out;
@@ -86,13 +88,15 @@ function picker(row, f, c) {
   }
   const team = f === 'cs' ? CS : ED;
   const known = team.some(([v]) => v === cur.v) || (f === 'ed' && cur.v === 'none');
-  let h = `<select data-key="${esc(row.key)}" data-f="${f}" aria-label="${f === 'cs' ? 'CS' : 'Editor'} for ${esc(row.ad)}" class="${cur.v ? '' : 'empty'}" title="${cur.from === 'set' ? 'From the ad set name. Pick to change it.' : ''}">`;
+  let h = `<select data-key="${esc(row.key)}" data-f="${f}" aria-label="${f === 'cs' ? 'CS' : 'Editor'} for ${esc(row.ad)}" class="${cur.v ? '' : 'empty'}" title="${cur.from === 'set' ? 'From the ad set name. Pick to change it.' : cur.from === 'guide' ? 'From the growth guide sheet (DCT ' + (row.gg && row.gg.dct) + '). Pick to change it.' : ''}">`;
   h += `<option value="">Pick…</option>`;
   h += team.map(([v, l]) => `<option value="${esc(v)}"${v === cur.v ? ' selected' : ''}>${esc(l)}</option>`).join('');
   if (f === 'ed') h += `<option value="none"${cur.v === 'none' ? ' selected' : ''}>No editor</option>`;
   if (cur.v && !known) h += `<option value="${esc(cur.v)}" selected>${esc(label(cur.v))}</option>`;
   h += `<option value="__other">Other (type a name)…</option></select>`;
   if (cur.from === 'set') h += `<div class="from">from ad set name</div>`;
+  if (cur.from === 'guide') h += `<div class="from">from growth guide</div>`;
+  if (!cur.v && f === 'cs' && row.ggx) h += `<div class="from" title="The growth guide lists this DCT number more than once with different people, so it gives no credit.">growth guide disagrees: ${esc(row.ggx.join(' / '))}</div>`;
   return h;
 }
 function verdictCell(r) {
