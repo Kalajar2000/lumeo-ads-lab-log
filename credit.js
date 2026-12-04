@@ -62,7 +62,7 @@ const TOP = {};
 { const u = new URLSearchParams(location.search);
   if (TOP[u.get('top')]) $('#fTop').value = u.get('top');
   if (['missing', 'done'].includes(u.get('cred'))) $('#fCred').value = u.get('cred');
-  if (['100', '1000', '5000'].includes(u.get('min'))) $('#fMin').value = u.get('min'); }
+  if (['100', '1000', '5000', '10000'].includes(u.get('min'))) $('#fMin').value = u.get('min'); }
 function filtered() {
   const q = $('#q').value.trim().toLowerCase(), on = $('#fOn').value, cr = $('#fCred').value, ver = $('#fVer').value, min = +$('#fMin').value, top = $('#fTop').value;
   return ROWS.filter(r => {
