@@ -130,8 +130,11 @@ def main():
         if dct and len(tasks.get(dct, [])) == 1:
             tk = tasks[dct][0]
             ok = dct >= 1000
-            if not ok and tk.get('created') and since:
-                ok = since >= (datetime.datetime.fromtimestamp(int(tk['created']) / 1000, datetime.timezone.utc).date() - datetime.timedelta(days=3)).isoformat()
+            bd = growth_guide.brief_date(tk)
+            if not ok and bd and since:
+                ok = since >= (bd - datetime.timedelta(days=3)).isoformat()
+            ow = growth_guide.series_owner(n)   # Alex_DCT#009 or CS-victor [DCT#011] is not Santi's V9 / V11 task
+            if ow and ow != '?' and ow != (tk.get('cs') or '').lower(): ok = False
             if ok and (tk.get('cs') or tk.get('editor')):
                 hint = {'cs': tk.get('cs') or '', 'ed': tk.get('editor') or '', 'url': tk.get('url') or ''}
         g = growth_guide.credit_for(n, dct, since, gg_credit, tasks)
@@ -158,7 +161,8 @@ def main():
     json.dump({'generated_at': res['generated_at'], 'map': {k: v for k, v in keymap.items() if v != k},
                'set_credit': {r['ad']: [r['sn']['cs'], r['sn']['ed']] for r in rows if r['sn']},
                'set_dct': {r['ad']: r['sdct'] for r in rows if r['sdct'] is not None},
-               'guide_credit': {r['ad']: [r['gg']['cs'], r['gg']['ed']] for r in rows if r['gg']}},
+               'guide_credit': {r['ad']: [r['gg']['cs'], r['gg']['ed']] for r in rows if r['gg']},
+               'clickup_credit': {r['ad']: [r['cu']['cs'], r['cu']['ed']] for r in rows if r['cu']}},
               open(os.path.join(os.path.dirname(os.path.abspath(out)), 'credit_map.json'), 'w'), separators=(',', ':'))
     vc = collections.Counter(r['verdict'] for r in rows)
     print('growth guide:', len(gg_credit), 'DCT numbers credited,', len(gg_conf), 'conflicting;', sum(1 for r in rows if r['gg']), 'ads get a growth guide credit')

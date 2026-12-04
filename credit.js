@@ -54,10 +54,20 @@ let sortK = 'spend', asc = false, limit = 150;
 const SEL = new Set();   // selected ad names, for bulk credit
 let CUR = [];            // the current filtered + sorted list
 const ROWS = C.rows;
+/* "Ads making 90% of spend": the biggest ads by lifetime VFO spend until they add up to 90% (or 80%) of all VFO spend.
+   Link with ?top=90&cred=missing (or ?min=1000&cred=missing) to send the team only the ads that still need a name. */
+const TOP = {};
+{ const byS = ROWS.slice().sort((a, b) => b.spend - a.spend), tot = byS.reduce((t, r) => t + r.spend, 0);
+  for (const pct of [80, 90]) { let s = 0; TOP[pct] = new Set(); for (const r of byS) { if (s >= tot * pct / 100) break; s += r.spend; TOP[pct].add(r.ad); } } }
+{ const u = new URLSearchParams(location.search);
+  if (TOP[u.get('top')]) $('#fTop').value = u.get('top');
+  if (['missing', 'done'].includes(u.get('cred'))) $('#fCred').value = u.get('cred');
+  if (['100', '1000', '5000', '10000'].includes(u.get('min'))) $('#fMin').value = u.get('min'); }
 function filtered() {
-  const q = $('#q').value.trim().toLowerCase(), on = $('#fOn').value, cr = $('#fCred').value, ver = $('#fVer').value, min = +$('#fMin').value;
+  const q = $('#q').value.trim().toLowerCase(), on = $('#fOn').value, cr = $('#fCred').value, ver = $('#fVer').value, min = +$('#fMin').value, top = $('#fTop').value;
   return ROWS.filter(r => {
     if (r.spend < min) return false;
+    if (top && !TOP[top].has(r.ad)) return false;
     if (on === 'on' && !r.on) return false;
     if (on === 'off' && r.on) return false;
     if (ver && verdictOf(r) !== ver) return false;
@@ -141,12 +151,13 @@ function render() {
   $('#t tbody').innerHTML = list.slice(0, limit).map(rowHtml).join('') || `<tr><td colspan="9" class="off">No ads match.</td></tr>`;
   CUR = list;
   renderBulk();
-  $('#count').textContent = `${list.length.toLocaleString()} ads match · showing ${Math.min(limit, list.length).toLocaleString()}`;
+  const tot = ROWS.reduce((t, r) => t + r.spend, 0), full = ROWS.filter(r => { const c = credit(r); return c.cs.v && c.ed.v; }).reduce((t, r) => t + r.spend, 0);
+  $('#count').textContent = `${list.length.toLocaleString()} ads match · showing ${Math.min(limit, list.length).toLocaleString()} · ${Math.round(100 * full / tot)}% of all VFO spend has CS and editor`;
   $('#more').hidden = list.length <= limit;
   document.querySelectorAll('th').forEach(th => { th.classList.toggle('sorted', th.dataset.k === sortK); th.classList.toggle('asc', th.dataset.k === sortK && asc); });
   renderKpis();
 }
-['#q', '#fOn', '#fCred', '#fVer', '#fMin'].forEach(s => $(s).addEventListener('input', () => { limit = 150; render(); }));
+['#q', '#fOn', '#fCred', '#fVer', '#fMin', '#fTop'].forEach(s => $(s).addEventListener('input', () => { limit = 150; render(); }));
 document.querySelectorAll('th[data-k]').forEach(th => th.addEventListener('click', () => {
   const k = th.dataset.k; if (sortK === k) asc = !asc; else { sortK = k; asc = ['ad', 'cs', 'ed', 'verdict', 'on'].includes(k); } render();
 }));
