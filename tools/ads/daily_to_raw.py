@@ -56,9 +56,9 @@ def main():
         if not s: continue
         aid = (media.get(name) or {}).get('id') or 'name:' + name
         keep[name] = [aid, name, first.get(name, through) + 'T00:00:00.000Z', round(tot.get(name, 0), 2), 0, 0, 0, 0, 0, s, camp.get(name, '')]
-    if keep:
-        json.dump(sorted(keep.values(), key=lambda r: r[1]), open(nout, 'w'), separators=(',', ':'))
-        print(nout, len(keep), 'ad names with an ad set')
+    # Always write the file (empty list until Make's daily pull carries ad sets): the workflow commits it by name.
+    json.dump(sorted(keep.values(), key=lambda r: r[1]), open(nout, 'w'), separators=(',', ':'))
+    print(nout, len(keep), 'ad names with an ad set')
 
 if __name__ == '__main__':
     main()
