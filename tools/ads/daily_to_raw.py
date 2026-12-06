@@ -35,5 +35,30 @@ def main():
     json.dump(rows, open(out, 'w'), separators=(',', ':'))
     print(out, len(rows), 'rows to', until, 'spend', round(sum(r[3] for r in rows)))
 
+    # 6 Dec: daily.json now carries "adsets" (ad name -> ad set name, the set with most spend in the pulled days), because the
+    # ClickUp name (V1300_W50_..., page code at the end) goes on the ad set. Write it as raw/names_daily.json in the names_* row shape
+    # [ad_id, ad_name, first_day, spend, 0, 0, 0, 0, 0, ad_set, campaign] so build.py / build_credit.py see new ad sets the next morning
+    # instead of waiting for the 1st/15th pull. Ad sets we already know and daily.json no longer lists are kept.
+    sets = daily.get('adsets') or {}
+    nout = os.path.join(HERE, 'raw', 'names_daily.json')
+    keep = {}
+    if os.path.exists(nout):
+        for r in json.load(open(nout)): keep[r[1]] = r
+    camps = daily.get('camps') or []
+    tot, first, camp = {}, {}, {}
+    for d, recs in sorted(daily['days'].items()):
+        for rec in recs:
+            name = names[rec[0]]
+            tot[name] = tot.get(name, 0) + (rec[1] or 0)
+            first.setdefault(name, d)
+            if len(rec) > 7 and rec[7] is not None and rec[7] < len(camps): camp.setdefault(name, camps[rec[7]])
+    for name, s in sets.items():
+        if not s: continue
+        aid = (media.get(name) or {}).get('id') or 'name:' + name
+        keep[name] = [aid, name, first.get(name, through) + 'T00:00:00.000Z', round(tot.get(name, 0), 2), 0, 0, 0, 0, 0, s, camp.get(name, '')]
+    if keep:
+        json.dump(sorted(keep.values(), key=lambda r: r[1]), open(nout, 'w'), separators=(',', ':'))
+        print(nout, len(keep), 'ad names with an ad set')
+
 if __name__ == '__main__':
     main()

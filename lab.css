@@ -188,3 +188,6 @@ div.hkimg{display:grid;place-items:center;text-align:center;padding:4px}
 .hk,.hk *,.cc,.cc *{white-space:normal;overflow-wrap:anywhere}
 #hooktbl td.hkcell{width:340px}
 .hkw b{font-family:var(--f-body);font-size:inherit;color:var(--ink)}
+.lsplit{display:block;font-family:var(--f-body);font-weight:400;color:var(--muted);font-size:11px}
+.ht table{grid-column:2;margin-top:0;font-size:12px;max-width:520px}
+@media (max-width:640px){.ht table{grid-column:1}}

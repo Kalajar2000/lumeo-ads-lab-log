@@ -54,13 +54,34 @@ let sortK = 'spend', asc = false, limit = 150;
 const SEL = new Set();   // selected ad names, for bulk credit
 let CUR = [];            // the current filtered + sorted list
 const ROWS = C.rows;
+/* Landing page per ad (6 Dec): the ad set name ends in the page code (PDP, SL, LP...), see tools/ads/build.py page_of.
+   PAGES[concept][page] = spend + revenue, so one creative run to 2 pages shows how each page did. */
+const pageOf = r => r.lander || '';
+const pageName = p => p ? p : 'No code';
+const PAGES = {};
+for (const r of ROWS) {
+  if (!r.concept) continue;
+  const c = PAGES[r.concept] || (PAGES[r.concept] = {}), k = pageOf(r);
+  const x = c[k] || (c[k] = {s: 0, r: 0});
+  x.s += r.spend || 0; x.r += r.rev || 0;
+}
+const splitOf = r => { const c = r.concept && PAGES[r.concept]; if (!c) return null; const e = Object.entries(c).filter(([, v]) => v.s > 0); return e.length > 1 ? e.sort((a, b) => b[1].s - a[1].s) : null; };
+(() => {
+  const seen = {}; ROWS.forEach(r => { const p = pageOf(r); if (p) seen[p] = (seen[p] || 0) + 1; });
+  const opts = Object.keys(seen).sort((a, b) => seen[b] - seen[a]);
+  $('#fPage').innerHTML = '<option value="">All</option><option value="__split">Same creative on 2+ pages</option>' +
+    opts.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('') + '<option value="__none">No page code</option>';
+})();
 function filtered() {
-  const q = $('#q').value.trim().toLowerCase(), on = $('#fOn').value, cr = $('#fCred').value, ver = $('#fVer').value, min = +$('#fMin').value;
+  const q = $('#q').value.trim().toLowerCase(), pg = $('#fPage').value, on = $('#fOn').value, cr = $('#fCred').value, ver = $('#fVer').value, min = +$('#fMin').value;
   return ROWS.filter(r => {
     if (r.spend < min) return false;
     if (on === 'on' && !r.on) return false;
     if (on === 'off' && r.on) return false;
     if (ver && verdictOf(r) !== ver) return false;
+    if (pg === '__split' && !splitOf(r)) return false;
+    if (pg === '__none' && pageOf(r)) return false;
+    if (pg && pg[0] !== '_' && pageOf(r) !== pg) return false;
     const c = credit(r);
     if (cr === 'missing' && c.cs.v && c.ed.v) return false;
     if (cr === 'done' && !(c.cs.v && c.ed.v)) return false;
@@ -113,10 +134,14 @@ function rowHtml(r) {
   const roasCls = r.roas >= 1.1 ? 'roas-good' : r.roas >= 0.9 ? 'roas-mid' : 'roas-low';
   const scope = r.key.startsWith('set:') ? (r.n > 1 ? ` <em>· credit for all ${r.n} ads in this set</em>` : '') : (r.mixed ? ' <em>· mixed set, credited per ad</em>' : '');
   const set = r.set ? esc(r.set) : 'ad set not pulled yet';
+  const pg = pageOf(r) ? ` <span class="pg" title="Landing page, from the end of the ad set name">${esc(pageOf(r))}</span>` : '';
+  const sp = splitOf(r);
+  const split = sp ? `<div class="lsplit" title="Same creative (${esc(r.concept)}) run to more than one page. Spend and ROAS per page, all its ads.">Same creative on ${sp.length} pages: ` +
+    sp.map(([p, v]) => `<b>${esc(pageName(p))}</b> ${money(v.s)} · ${v.s ? (v.r / v.s).toFixed(2) : '–'}`).join(' &nbsp;|&nbsp; ') + `</div>` : '';
   return `<tr data-key="${esc(r.key)}"${SEL.has(r.ad) ? ' class="sel"' : ''}>
     <td class="ck"><input type="checkbox" data-sel="${esc(r.ad)}"${SEL.has(r.ad) ? ' checked' : ''} aria-label="Select ${esc(r.ad)}"></td>
     <td><div class="adcell">${r.thumb ? `<img src="${esc(r.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph'}))">` : '<div class="ph"></div>'}
-      <div><div class="adname">${esc(r.ad)}</div><div class="setname">${set}${scope}</div></div></div></td>
+      <div><div class="adname">${esc(r.ad)}</div><div class="setname">${set}${pg}${scope}</div>${split}</div></div></td>
     <td class="r">${money(r.spend)}</td>
     <td class="r ${r.spend ? roasCls : ''}">${r.spend ? r.roas.toFixed(2) : '–'}</td>
     <td>${r.since && r.since < C.since ? 'before ' + fmtD(C.since) : fmtD(r.since)}</td>
@@ -146,7 +171,7 @@ function render() {
   document.querySelectorAll('th').forEach(th => { th.classList.toggle('sorted', th.dataset.k === sortK); th.classList.toggle('asc', th.dataset.k === sortK && asc); });
   renderKpis();
 }
-['#q', '#fOn', '#fCred', '#fVer', '#fMin'].forEach(s => $(s).addEventListener('input', () => { limit = 150; render(); }));
+['#q', '#fPage', '#fOn', '#fCred', '#fVer', '#fMin'].forEach(s => $(s).addEventListener('input', () => { limit = 150; render(); }));
 document.querySelectorAll('th[data-k]').forEach(th => th.addEventListener('click', () => {
   const k = th.dataset.k; if (sortK === k) asc = !asc; else { sortK = k; asc = ['ad', 'cs', 'ed', 'verdict', 'on'].includes(k); } render();
 }));

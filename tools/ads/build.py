@@ -44,6 +44,11 @@ def concept_key(name):
     if m: return 'TEMPLATE#' + (' (%s)' % m.group(2) if m.group(2) else '')
     m = re.match(r'JKX\s*(\d+)', n, re.I)
     if m: return 'JKX-%d' % int(m.group(1))
+    # ClickUp task names used as ad names (Santi, 6 Dec): "V1300_W50_CS-..." or short "V1300 - SL". Statics "S12_W44_..." are VS-.
+    m = re.match(r'V(\d{1,4})_W\d', n) or re.match(r'V(\d{3,4})(?![\d.])', n)
+    if m: return '#%d' % int(m.group(1))
+    m = re.match(r'S(\d{1,4})_W\d', n)
+    if m: return 'VS-%03d' % int(m.group(1))
     if re.match(r'SANTI?V?\d', n, re.I): return 'SANTI'
     m = re.search(r'DCT\s*#?\s*(\d{1,4})', n, re.I)
     if m: return '#%d' % int(m.group(1))
@@ -56,6 +61,60 @@ def concept_key(name):
     base = re.sub(r'[\s_-]*(v|h)\d+\w*$', '', base, flags=re.I).strip()
     return base or n
 
+
+# Lander split (Santi, 6 Dec): one ClickUp task / one number per creative; when it runs to more than one page, the 2nd
+# AD SET keeps the ClickUp name (V1300_W50_...) with the last part changed to the page (SL). The ad name is a fallback. Spend groups by number
+# for the verdict; the page code only splits that spend so we can see which page did better.
+LANDER_RE = re.compile(r'(?:^|[\s\-_()\[\]/])(vpdp|pdp|sl|lp|quiz|adv|listicle)(?=$|[\s\-_()\[\]/])', re.I)
+def lander_of(name):
+    n = re.sub(r'\s*-\s*Copy.*$', '', name or '').strip()
+    m = re.search(r'_URL-([A-Za-z0-9-]+)', n)
+    if m: return m.group(1).lower()
+    hits = LANDER_RE.findall(n)
+    if hits: return hits[-1].upper()
+    m = re.search(r'[a-z)](VPDP|PDP|SL)$', n, re.I)   # glued on: "BFCMSL", "(rj)SL"
+    if m: return m.group(1).upper()
+    return ''
+
+CU_SET = re.compile(r'^\s*([VSN])(\d{1,4})_W\d')
+LANDER_TOKEN = re.compile(r'^(VPDP|PDP|LPS?\d*|QFN?\d*|QFV\d+|SL|LISTICLE(?:\s*#\s*\d+)?|ADV(?:\s*#\s*\d+)?|QUIZ|TRT)\b', re.I)
+def set_concept(aset):
+    """Ad sets carry the ClickUp name (Santi, 6 Dec): V1300_W50_CS-..._URL-..._PG-... (S = static, N = other prefix)."""
+    m = CU_SET.match(aset or '')
+    if not m: return None
+    return ('VS-%03d' if m.group(1) == 'S' else '#%d') % int(m.group(2))
+
+def lander_of_set(aset):
+    """Page code from the ad set name. ClickUp-style: the 2nd ad set keeps the ClickUp name with the last part changed
+    to the page (..._PG-lumeo_SL or ..._URL-sl_...); the URL- slot otherwise. Older sets: what follows the DCT number,
+    'DCT#332 (PDP)', 'DCT#398 - QF', '[DCT#570SL] ...', when it is a page code (PDP, LP2, QF, SL, Listicle #2, ADV#1...)."""
+    n = re.sub(r'\s*-\s*Copy.*$', '', aset or '').strip()
+    if not n: return ''
+    if CU_SET.match(n):
+        segs = n.split('_')
+        last = segs[-1].strip()
+        if last and not re.match(r'^[A-Z]{1,3}-', last): return last.upper()
+        pg = re.search(r'_PG-([A-Za-z0-9-]+)$', n)
+        if pg and LANDER_TOKEN.match(pg.group(1)): return pg.group(1).upper()
+        m = re.search(r'_URL-([A-Za-z0-9-]+)', n)
+        if not m: return ''
+        return m.group(1).upper() if LANDER_TOKEN.fullmatch(m.group(1)) else m.group(1).lower()
+    m = re.search(r'DCT\s*#?\s*\d{1,4}([^\]]*?)(?:\]|$)', n) if n.startswith('[') else re.search(r'DCT\s*#?\s*\d{1,4}(.*)$', n)
+    if not m: return ''
+    rest = re.sub(r'[\[\]()|/]+', ' ', m.group(1)).strip(' -–')
+    t = LANDER_TOKEN.match(rest.strip())
+    return re.sub(r'\s+', '', t.group(1)).upper() if t else ''
+
+def page_of(name, aset):
+    """Ad set code first (that is where the team names it), then the ad name."""
+    return lander_of_set(aset) or lander_of(name)
+
+def lander_split(by):
+    """by = {code: [spend, rev, purchases, ads]} -> list for the page, only when 2+ pages got spend."""
+    live = {k: v for k, v in by.items() if v[0] > 0}
+    if len(live) < 2: return None
+    return [dict(code=k or 'none', spend=round(v[0], 2), roas=round(v[1] / v[0], 3) if v[0] else 0, pur=int(v[2]), ads=v[3])
+            for k, v in sorted(live.items(), key=lambda z: -z[1][0])]
 
 ANGLE_KW = [
   ('medical', r'vasectom|\btrt\b|snip|finasteride|prescription'),
@@ -116,12 +175,26 @@ def load_queue():
     return out
 
 def load_clickup():
-    p = os.path.join(HERE, 'clickup_tasks.json')
-    if not os.path.exists(p): return {}
-    out = {}
-    for t in json.load(open(p)):
-        if t.get('dct'): out['#%d' % t['dct']] = t
-    return out
+    """ClickUp tasks by '#<DCT>'. Reads today's export from the scorecards (raw/scorecard_data.json, downloaded by the daily
+    workflow from data.json, which Make refreshes every morning). clickup_tasks.json is the 27 Nov snapshot, used only if
+    the live file is missing. A number held by two tasks is ambiguous and left out, same as the scorecard."""
+    live = os.path.join(HERE, 'raw', 'scorecard_data.json')
+    tasks = []
+    if os.path.exists(live):
+        try: tasks = json.load(open(live)).get('tasks') or []
+        except Exception: tasks = []
+    if not tasks:
+        p = os.path.join(HERE, 'clickup_tasks.json')
+        tasks = json.load(open(p)) if os.path.exists(p) else []
+    def key(t):   # same series rules as concept_key (Dec 4 audit): Santi's and Alex's V<100 and statics have their own ad names
+        n, d, cs = t.get('name') or '', t['dct'], (t.get('cs') or '').lower()
+        if n.startswith('S') and re.match(r'S\d', n): return 'VS-%03d' % d
+        if d < 100 and cs == 'santi': return 'SAN-%03d' % d
+        if d < 100 and cs == 'alex': return 'ALEX-%03d' % d
+        return '#%d' % d
+    keyed = [(key(t), t) for t in tasks if t.get('dct')]
+    cnt = collections.Counter(k for k, _ in keyed)
+    return {k: t for k, t in keyed if cnt[k] == 1}
 
 AS_ANGLE = {'size':'size','girth':'size','erection':'hard','lastlonger':'hard','confidence':'hard',
  'vasec':'medical','vasectomy':'medical','fin':'medical','finasteride':'medical','prostate':'medical','fertility':'medical','sperm':'medical','trtballs':'medical','fillballs':'medical',
@@ -165,10 +238,26 @@ def _real(v):
 
 def load_adsets():
     out = {}
-    for f in sorted(glob.glob(os.path.join(HERE, 'raw', 'names_*.json'))) + sorted(glob.glob(os.path.join(HERE, 'raw', 'auto_*.json'))):
+    daily = os.path.join(HERE, 'raw', 'names_daily.json')   # newest ad set names (daily pull), read last so they win
+    files = [f for f in sorted(glob.glob(os.path.join(HERE, 'raw', 'names_*.json'))) if f != daily] + sorted(glob.glob(os.path.join(HERE, 'raw', 'auto_*.json')))
+    for f in files + ([daily] if os.path.exists(daily) else []):
         for x in json.load(open(f)):
             if len(x) > 10: out[x[0]] = (x[9], x[10])
     return out
+
+def task_fits(t, first):
+    """DCT numbers under 1000 were reused (old ads vs new ClickUp briefs). The task only counts for a concept that first spent
+    on or after its brief date minus 3 days (brief = Started, else the name's W-week Monday, else Created). Same rule as the scorecard."""
+    if (t.get('dct') or 0) >= 1000 or not first: return True
+    b = None
+    if t.get('started'): b = datetime.datetime.fromtimestamp(int(t['started']) / 1000, datetime.timezone.utc).date()
+    else:
+        m = re.search(r'_W(\d{1,2})_', t.get('name') or '')
+        if m:
+            y = datetime.datetime.fromtimestamp(int(t.get('created') or 0) / 1000, datetime.timezone.utc).year if t.get('created') else datetime.date.today().year
+            b = datetime.date.fromisocalendar(y, int(m.group(1)), 1)
+        elif t.get('created'): b = datetime.datetime.fromtimestamp(int(t['created']) / 1000, datetime.timezone.utc).date()
+    return not b or first[:10] >= (b - datetime.timedelta(days=3)).isoformat()
 
 def enrich(c, manual, queue, cu):
     k = c['key']; tag = dict(angle=None, avatar=None, format=None, desc='', src=[], cs='', editor='', concept='')
@@ -177,6 +266,7 @@ def enrich(c, manual, queue, cu):
         tag['concept'] = q['concept']
         tag['src'].append('Brief Queue ' + q['tab'])
     t = cu.get(k)
+    if t and not task_fits(t, c.get('first')): t = None   # old ad that reused a ClickUp number
     if t:
         if t.get('angle'):
             for a in t['angle'].split(','):
@@ -343,11 +433,13 @@ def main():
         m = re.search(r'DCT#\s*(\d+)', aset)
         if m and k in ('New Ad', 'Untitled'):
             k = '#%d' % int(m.group(1))   # generic ad names: the ad set's DCT number is the concept
-        c = concepts.setdefault(k, dict(key=k, spend=0, rev=0, purchases=0, imp=0, v3=0, tp=0, ads=0, names=collections.Counter(), first=a['first'], last=a['last'], accts=set(), adsets=collections.Counter(), weeks={}))
+        k = set_concept(aset) or k   # the ad set carries the ClickUp name (V1300_W50_...), so it wins
+        c = concepts.setdefault(k, dict(key=k, spend=0, rev=0, purchases=0, imp=0, v3=0, tp=0, ads=0, names=collections.Counter(), first=a['first'], last=a['last'], accts=set(), adsets=collections.Counter(), weeks={}, landers={}))
         for wk, (sp, rev) in a['weeks'].items():
             w = c['weeks'].get(wk, (0, 0)); c['weeks'][wk] = (w[0] + sp, w[1] + rev)
         if aset: c['adsets'][aset] += a['spend']
         c['spend'] += a['spend']; c['rev'] += a['rev']; c['purchases'] += a['pur']; c['imp'] += a['imp']; c['v3'] += a['v3']; c['tp'] += a['tp']
+        L = c['landers'].setdefault(page_of(a['name'], aset), [0.0, 0.0, 0, 0]); L[0] += a['spend']; L[1] += a['rev']; L[2] += a['pur']; L[3] += 1
         c['ads'] += 1; c['names'][re.sub(r'\s*-\s*Copy.*$', '', a['name'])] += a['spend']
         c['first'] = min(c['first'], a['first']); c['last'] = max(c['last'], a['last']); c['accts'].add(a['acct'])
 
@@ -375,6 +467,7 @@ def main():
             peak_share=round(c['vinfo']['peak_share'], 4), peak_week=c['vinfo']['peak_week'], share_weeks=c['vinfo']['share_weeks'], bt_week=c['vinfo']['bt_week'], bt_roas=c['vinfo']['bt_roas'], kpi=c['vinfo']['kpi'],
             angle=t.get('angle') or 'untagged', avatar=t.get('avatar') or 'untagged', format=t.get('format') or 'untagged',
             desc=t.get('desc', ''), tag_src=t.get('src', ''), cs=t.get('cs', ''), editor=t.get('editor', ''), concept=t.get('concept', ''),
+            landers=lander_split(c['landers']),
         ))
     out.sort(key=lambda z: -z['spend'])
     # same rules at the single-ad level, for the ad counts

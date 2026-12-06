@@ -60,3 +60,8 @@ section.bulk{position:sticky;top:8px;z-index:5;display:flex;flex-direction:row;f
 .bulk select,.bulk input{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
 .bulk input{width:140px}
 .bprog{color:var(--muted);font-size:13px}
+
+/* landing page code + per-page split (6 Dec) */
+.setname .pg{display:inline-block;margin-left:6px;padding:0 6px;border-radius:4px;background:var(--panel2);border:1px solid var(--line);color:var(--gold2);font:600 11px/18px 'JetBrains Mono',monospace}
+.lsplit{margin-top:3px;font-size:12px;color:var(--muted)}
+.lsplit b{font-weight:600;color:var(--ink)}
