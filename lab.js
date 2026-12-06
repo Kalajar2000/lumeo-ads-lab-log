@@ -158,7 +158,7 @@
       const tags = [lab('avatar', c.avatar), lab('angle', c.angle), lab('format', c.format)].filter((x) => x !== 'Not tagged yet').join(' · ');
       h += `<div class="strip" data-key="${esc(c.key)}" tabindex="0" role="button" aria-expanded="false">
         <div class="thumb" data-names="${esc(JSON.stringify(c.top_ads || []))}">${esc(c.family === 'video' ? 'video' : 'static')}</div>
-        <div class="id">${esc(c.key)} ${pill(c.verdict)}<small>${esc(tags || 'Not tagged yet')}<br>${money(c.spend)} · <span class="${roasCls(c.roas)}">${rx(c.roas)}</span> ROAS · ${c.purchases} sales</small></div>
+        <div class="id">${esc(c.key)} ${pill(c.verdict)}${c.week_verdict ? ` <small class="wk">last week</small> ${pill(c.week_verdict)}` : ''}<small>${esc(tags || 'Not tagged yet')}<br>${money(c.spend)} · <span class="${roasCls(c.roas)}">${rx(c.roas)}</span> ROAS · ${c.purchases} sales</small></div>
         <div class="weeks-wrap"><div class="weeks" style="${cols}">${WEEKS.map((w) => { const x = byW[w]; return `<i class="${weekCls(x)}" title="${dshort(w)}: ${x ? money(x.spend) + ' at ' + rx(x.rev / x.spend) + ', ' + Math.round(x.share * 100) + '% of account' : 'not running'}"></i>`; }).join('')}</div></div>
         <div class="verdict st-${c.run.status}"><b>${esc(rt)}</b>${esc(rs)}</div></div>`;
     });
@@ -385,19 +385,21 @@
     opt('#fAngle', 'angle', group('angle').map((r) => r.k));
     opt('#fFamily', 'family', group('family').map((r) => r.k));
     opt('#fVerdict', 'verdict', ['breakthrough', 'spend-winner', 'kpi-winner', 'loser', 'untested']);
-    ['#q', '#fAvatar', '#fAngle', '#fFamily', '#fVerdict'].forEach((s) => $(s).addEventListener('input', () => { LIMIT = 40; allTable(); }));
+    opt('#fWeek', 'verdict', ['breakthrough', 'spend-winner', 'kpi-winner', 'loser', 'untested']);
+    $('#fWeek').options[0].textContent = 'Any last week';
+    ['#q', '#fAvatar', '#fAngle', '#fFamily', '#fVerdict', '#fWeek'].forEach((s) => $(s).addEventListener('input', () => { LIMIT = 40; allTable(); }));
     $('#more').addEventListener('click', () => { LIMIT += 60; allTable(); });
     allTable();
   }
   function allTable() {
-    const q = $('#q').value.trim().toLowerCase(), fa = $('#fAvatar').value, fg = $('#fAngle').value, ff = $('#fFamily').value, fv = $('#fVerdict').value;
-    const rows = C.filter((c) => (!fa || c.avatar === fa) && (!fg || c.angle === fg) && (!ff || c.family === ff) && (!fv || c.verdict === fv) &&
+    const q = $('#q').value.trim().toLowerCase(), fa = $('#fAvatar').value, fg = $('#fAngle').value, ff = $('#fFamily').value, fv = $('#fVerdict').value, fw = $('#fWeek').value;
+    const rows = C.filter((c) => (!fa || c.avatar === fa) && (!fg || c.angle === fg) && (!ff || c.family === ff) && (!fv || c.verdict === fv) && (!fw || c.week_verdict === fw) &&
       (!q || [c.key, c.desc, c.concept, c.cs, c.editor, ...(c.top_ads || [])].join(' ').toLowerCase().includes(q)));
     const sp = rows.reduce((a, c) => a + c.spend, 0);
     $('#allsub').textContent = `${rows.length} concepts · ${money(sp)} spend.`;
     const tag = (dim, v, cf) => `<span class="tag${v === 'untagged' ? ' untagged' : ''}"${cf ? ` title="Tagged from the ad copy, confidence ${cf}"` : ''}>${esc(lab(dim, v))}${cf ? `<sup class="cf cf-${cf}">${cf[0]}</sup>` : ''}</span>`;
-    $('#alltbl').innerHTML = `<thead><tr><th>Concept</th><th>Verdict</th><th>Tags</th><th class="n">Spend</th><th class="n">ROAS</th><th class="n">Sales</th><th>Run</th><th>Live</th></tr></thead><tbody>` +
-      rows.slice(0, LIMIT).map((c) => `<tr><td class="k">${esc(c.key)}${c.landers ? `<small class="lsplit">${c.landers.map((l) => esc(lname(l.code)) + ' ' + rx(l.roas)).join(' · ')}</small>` : ''}</td><td>${pill(c.verdict)}</td><td>${tag('avatar', c.avatar, (c.tag_conf_on || []).includes('avatar') && c.tag_conf)}${tag('angle', c.angle, (c.tag_conf_on || []).includes('angle') && c.tag_conf)}${tag('format', c.format)}</td>
+    $('#alltbl').innerHTML = `<thead><tr><th>Concept</th><th>Verdict (all time)</th><th>Last week</th><th>Tags</th><th class="n">Spend</th><th class="n">ROAS</th><th class="n">Sales</th><th>Run</th><th>Live</th></tr></thead><tbody>` +
+      rows.slice(0, LIMIT).map((c) => `<tr><td class="k">${esc(c.key)}${c.landers ? `<small class="lsplit">${c.landers.map((l) => esc(lname(l.code)) + ' ' + rx(l.roas)).join(' · ')}</small>` : ''}</td><td>${pill(c.verdict)}</td><td>${c.week_verdict ? pill(c.week_verdict) : ''}</td><td>${tag('avatar', c.avatar, (c.tag_conf_on || []).includes('avatar') && c.tag_conf)}${tag('angle', c.angle, (c.tag_conf_on || []).includes('angle') && c.tag_conf)}${tag('format', c.format)}</td>
         <td class="n">${money(c.spend)}</td><td class="n ${roasCls(c.roas)}">${rx(c.roas)}</td><td class="n">${c.purchases}</td><td>${c.spend >= MIN ? esc(runText(c)[0]) : ''}</td><td>${dshort(c.first)} to ${dshort(c.last)}</td></tr>`).join('') + '</tbody>';
     $('#more').hidden = rows.length <= LIMIT;
   }

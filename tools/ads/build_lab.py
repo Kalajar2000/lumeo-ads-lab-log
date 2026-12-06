@@ -120,6 +120,10 @@ def words_report(out):
                 variant_count=len(var), good=good, bad=bad, variants=variants[:16],
                 read=src.get('note', ''))
 
+# Last week's verdict, as the Monday Make sync wrote it on the ClickUp task (Week verdict field, same IDGAF rules).
+# Santi 6 Dec: verdicts live in the lab and ClickUp, not the sheet.
+WEEK_V = {'Breakthrough': 'breakthrough', 'Spend Winner': 'spend-winner', 'KPI Winner': 'kpi-winner', 'Loser': 'loser', 'Too early': 'untested'}
+
 def main():
     media = load_media()
     rows = [r for r in build.load_rows() if r[0] == 'VFO']
@@ -200,6 +204,7 @@ def main():
             **vid(c['imp'], c['v3'], c['tp'], c['spend']), imp=int(c['imp']),
             share=round(c['spend'] / total, 4) if total else 0, ads=c['ads'], variants=len(c['names']),
             first=c['first'][:10], last=c['last'][:10], verdict=v, verdict_auto=v_auto,
+            week_verdict=WEEK_V.get((cu.get(c['key']) or {}).get('week_verdict') or '', ''),
             peak_share=round(info['peak_share'], 4), peak_week=info['peak_week'], share_weeks=info['share_weeks'],
             bt_week=info['bt_week'], bt_roas=info['bt_roas'],
             angle=t.get('angle') or 'untagged', avatar=t.get('avatar') or 'untagged', format=fmt,
