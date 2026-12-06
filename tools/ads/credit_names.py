@@ -28,7 +28,7 @@ def set_credit(name):
     return cs, ed
 
 def set_dct(name):
-    m = re.search(r'DCT\s*#?\s*(\d{1,4})', name or '', re.I)
+    m = re.search(r'DCT\s*#?\s*(\d{1,4})', name or '', re.I) or re.match(r'\s*[VN](\d{1,4})_W\d', name or '')   # V1300_W50_... = ClickUp name on the ad set
     return int(m.group(1)) if m else None
 
 def overrides(picks):

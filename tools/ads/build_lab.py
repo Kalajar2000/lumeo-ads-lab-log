@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import build
 from credit_names import manual_verdict
-from build import concept_key, lander_of, lander_split, verdict, enrich, adset_tags, week_of, load_queue, load_clickup, load_adsets
+from build import concept_key, set_concept, page_of, lander_split, verdict, enrich, adset_tags, week_of, load_queue, load_clickup, load_adsets
 
 WORK_MIN = 500   # a week counts as "working" at $500+ spend and ROAS at or above the KPI
 FADE_ROAS = 1.0  # a week "lost money" under this ROAS
@@ -149,6 +149,7 @@ def main():
         m = re.search(r'DCT#\s*(\d+)', aset)
         if m and k in ('New Ad', 'Untitled'):
             k = '#%d' % int(m.group(1))
+        k = set_concept(aset) or k   # the ad set carries the ClickUp name (V1300_W50_...)
         c = concepts.setdefault(k, dict(key=k, spend=0, rev=0, purchases=0, imp=0, v3=0, tp=0, ads=0, first=a['first'], last=a['last'],
                                         names=collections.Counter(), adsets=collections.Counter(), wk=collections.defaultdict(lambda: [0.0, 0.0, 0, 0, 0, 0]), hooks={}, landers={}))
         for wk, v in a['wk'].items():
@@ -157,7 +158,7 @@ def main():
         if aset: c['adsets'][aset] += a['spend']
         for f in ('imp', 'v3', 'tp'): c[f] += a[f]
         c['spend'] += a['spend']; c['rev'] += a['rev']; c['purchases'] += a['pur']; c['ads'] += 1
-        L = c['landers'].setdefault(lander_of(a['name']), [0.0, 0.0, 0, 0]); L[0] += a['spend']; L[1] += a['rev']; L[2] += a['pur']; L[3] += 1
+        L = c['landers'].setdefault(page_of(a['name'], aset), [0.0, 0.0, 0, 0]); L[0] += a['spend']; L[1] += a['rev']; L[2] += a['pur']; L[3] += 1
         c['first'] = min(c['first'], a['first']); c['last'] = max(c['last'], a['last'])
         hn = re.sub(r'\s*-\s*Copy.*$', '', a['name']).strip()
         c['names'][hn] += a['spend']

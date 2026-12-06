@@ -62,8 +62,8 @@ def concept_key(name):
     return base or n
 
 
-# Lander split (Santi, 6 Dec): one ClickUp task / one number per creative; when it runs to more than one page, the ad name
-# ends with the page code ("DCT #1300 - PDP", "DCT #1300 - SL") or carries the ClickUp URL- slot. Spend groups by number
+# Lander split (Santi, 6 Dec): one ClickUp task / one number per creative; when it runs to more than one page, the 2nd
+# AD SET keeps the ClickUp name (V1300_W50_...) with the last part changed to the page (SL). The ad name is a fallback. Spend groups by number
 # for the verdict; the page code only splits that spend so we can see which page did better.
 LANDER_RE = re.compile(r'(?:^|[\s\-_()\[\]/])(vpdp|pdp|sl|lp|quiz|adv|listicle)(?=$|[\s\-_()\[\]/])', re.I)
 def lander_of(name):
@@ -75,6 +75,39 @@ def lander_of(name):
     m = re.search(r'[a-z)](VPDP|PDP|SL)$', n, re.I)   # glued on: "BFCMSL", "(rj)SL"
     if m: return m.group(1).upper()
     return ''
+
+CU_SET = re.compile(r'^\s*([VSN])(\d{1,4})_W\d')
+LANDER_TOKEN = re.compile(r'^(VPDP|PDP|LPS?\d*|QFN?\d*|QFV\d+|SL|LISTICLE(?:\s*#\s*\d+)?|ADV(?:\s*#\s*\d+)?|QUIZ|TRT)\b', re.I)
+def set_concept(aset):
+    """Ad sets carry the ClickUp name (Santi, 6 Dec): V1300_W50_CS-..._URL-..._PG-... (S = static, N = other prefix)."""
+    m = CU_SET.match(aset or '')
+    if not m: return None
+    return ('VS-%03d' if m.group(1) == 'S' else '#%d') % int(m.group(2))
+
+def lander_of_set(aset):
+    """Page code from the ad set name. ClickUp-style: the 2nd ad set keeps the ClickUp name with the last part changed
+    to the page (..._PG-lumeo_SL or ..._URL-sl_...); the URL- slot otherwise. Older sets: what follows the DCT number,
+    'DCT#332 (PDP)', 'DCT#398 - QF', '[DCT#570SL] ...', when it is a page code (PDP, LP2, QF, SL, Listicle #2, ADV#1...)."""
+    n = re.sub(r'\s*-\s*Copy.*$', '', aset or '').strip()
+    if not n: return ''
+    if CU_SET.match(n):
+        segs = n.split('_')
+        last = segs[-1].strip()
+        if last and not re.match(r'^[A-Z]{1,3}-', last): return last.upper()
+        pg = re.search(r'_PG-([A-Za-z0-9-]+)$', n)
+        if pg and LANDER_TOKEN.match(pg.group(1)): return pg.group(1).upper()
+        m = re.search(r'_URL-([A-Za-z0-9-]+)', n)
+        if not m: return ''
+        return m.group(1).upper() if LANDER_TOKEN.fullmatch(m.group(1)) else m.group(1).lower()
+    m = re.search(r'DCT\s*#?\s*\d{1,4}([^\]]*?)(?:\]|$)', n) if n.startswith('[') else re.search(r'DCT\s*#?\s*\d{1,4}(.*)$', n)
+    if not m: return ''
+    rest = re.sub(r'[\[\]()|/]+', ' ', m.group(1)).strip(' -–')
+    t = LANDER_TOKEN.match(rest.strip())
+    return re.sub(r'\s+', '', t.group(1)).upper() if t else ''
+
+def page_of(name, aset):
+    """Ad set code first (that is where the team names it), then the ad name."""
+    return lander_of_set(aset) or lander_of(name)
 
 def lander_split(by):
     """by = {code: [spend, rev, purchases, ads]} -> list for the page, only when 2+ pages got spend."""
@@ -398,12 +431,13 @@ def main():
         m = re.search(r'DCT#\s*(\d+)', aset)
         if m and k in ('New Ad', 'Untitled'):
             k = '#%d' % int(m.group(1))   # generic ad names: the ad set's DCT number is the concept
+        k = set_concept(aset) or k   # the ad set carries the ClickUp name (V1300_W50_...), so it wins
         c = concepts.setdefault(k, dict(key=k, spend=0, rev=0, purchases=0, imp=0, v3=0, tp=0, ads=0, names=collections.Counter(), first=a['first'], last=a['last'], accts=set(), adsets=collections.Counter(), weeks={}, landers={}))
         for wk, (sp, rev) in a['weeks'].items():
             w = c['weeks'].get(wk, (0, 0)); c['weeks'][wk] = (w[0] + sp, w[1] + rev)
         if aset: c['adsets'][aset] += a['spend']
         c['spend'] += a['spend']; c['rev'] += a['rev']; c['purchases'] += a['pur']; c['imp'] += a['imp']; c['v3'] += a['v3']; c['tp'] += a['tp']
-        L = c['landers'].setdefault(lander_of(a['name']), [0.0, 0.0, 0, 0]); L[0] += a['spend']; L[1] += a['rev']; L[2] += a['pur']; L[3] += 1
+        L = c['landers'].setdefault(page_of(a['name'], aset), [0.0, 0.0, 0, 0]); L[0] += a['spend']; L[1] += a['rev']; L[2] += a['pur']; L[3] += 1
         c['ads'] += 1; c['names'][re.sub(r'\s*-\s*Copy.*$', '', a['name'])] += a['spend']
         c['first'] = min(c['first'], a['first']); c['last'] = max(c['last'], a['last']); c['accts'].add(a['acct'])
 

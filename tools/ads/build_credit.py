@@ -23,7 +23,7 @@ import json, os, sys, glob, re, datetime, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from credit_names import set_credit, set_dct
 import growth_guide
-from build import concept_key, lander_of
+from build import concept_key, set_concept, page_of
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BAR, SHARE, GROWTH, MIN_WEEK, MIN_TEST, KPI_MIN_PUR = 1.1, 0.10, 0.10, 500, 100, 3
@@ -114,7 +114,8 @@ def main():
     gg_credit, gg_conf, _ = growth_guide.load()
 
     # verdict per concept: add every ad of one number together (lander and hook variants included)
-    ckey = {n: concept_key(n) for n in tot}
+    home_set = {n: max(set_spend.get(n, {'': 0}).items(), key=lambda z: z[1])[0] for n in tot}
+    ckey = {n: set_concept(home_set[n]) or concept_key(n) for n in tot}   # ClickUp name on the ad set wins
     ctot = collections.defaultdict(lambda: dict(s=0.0, r=0.0, p=0))
     cweeks = collections.defaultdict(lambda: collections.defaultdict(lambda: [0.0, 0.0]))
     for n, t in tot.items():
@@ -154,7 +155,7 @@ def main():
             'spend': round(t['s'], 2), 'rev': round(t['r'], 2), 'pur': t['p'],
             'roas': round(t['r'] / t['s'], 2) if t['s'] else 0,
             'since': since, 'last': last.get(n), 'on': (m.get('active') or 0) > 0 if 'active' in m else None,
-            'verdict': v, 'ad_verdict': v_ad, 'concept': ckey[n], 'lander': lander_of(n), 'peak': round(info['peak_share'], 3),
+            'verdict': v, 'ad_verdict': v_ad, 'concept': ckey[n], 'lander': page_of(n, home or any_set or ''), 'peak': round(info['peak_share'], 3),
             'thumb': (m.get('thumb') or m.get('thumb_src') or '') if t['s'] >= 100 else '',
             'cu': hint, 'sn': {'cs': sc[0], 'ed': sc[1]} if any(sc) else None,
             'sdct': set_dct(home or any_set or ''),
@@ -172,6 +173,7 @@ def main():
     json.dump({'generated_at': res['generated_at'], 'map': {k: v for k, v in keymap.items() if v != k},
                'set_credit': {r['ad']: [r['sn']['cs'], r['sn']['ed']] for r in rows if r['sn']},
                'set_dct': {r['ad']: r['sdct'] for r in rows if r['sdct'] is not None},
+               'set_concept': {r['ad']: r['concept'] for r in rows if set_concept(r['set'] or '')},
                'guide_credit': {r['ad']: [r['gg']['cs'], r['gg']['ed']] for r in rows if r['gg']}},
               open(os.path.join(os.path.dirname(os.path.abspath(out)), 'credit_map.json'), 'w'), separators=(',', ':'))
     vc = collections.Counter(r['verdict'] for r in rows)
