@@ -28,6 +28,7 @@
 
   <section class="tools" aria-label="Search and filters">
     <input id="q" type="search" placeholder="Search ad, ad set or person" autocomplete="off">
+    <label>Page <select id="fPage"><option value="">All</option></select></label>
     <label>Status <select id="fOn"><option value="">All</option><option value="on">On</option><option value="off">Off</option></select></label>
     <label>Credit <select id="fCred"><option value="">All</option><option value="missing">Missing CS or editor</option><option value="done">Fully credited</option></select></label>
     <label>Verdict <select id="fVer"><option value="">All</option><option>Breakthrough</option><option>Spend Winner</option><option>KPI Winner</option><option>Loser</option><option>Too early</option></select></label>
@@ -69,6 +70,7 @@
     <ul>
       <li>Ads, spend and ROAS come from the VFO account, refreshed every morning. Only VFO, the live account.</li>
       <li>On/off is the ad's status in Meta right now.</li>
+      <li>Page is the landing page the ad set sends people to, read from the end of the ad set name (PDP, SL, LP, QUIZ...). When the same creative runs to two pages, each ad shows the spend and ROAS per page under its name. Pick "Same creative on 2+ pages" in the Page filter to see only those. It is one creative, so it gets one verdict and counts once for hit rate; the split only shows which page did better.</li>
       <li>To credit many ads at once, tick them (or tick the box in the header to take every ad in the current filter, shift-click to take a range), then pick CS, editor and/or verdict in the bar and press Apply. Ads in the same ad set share one save. Credit from ClickUp is left alone.</li>
       <li>Any name works: pick "Other (type a name)" to type one, or "No editor" for statics. If a save fails you get a red message and the pick goes back to what it was, so what you see is what is saved.</li>
       <li>The verdict is worked out from the rules below, but you can set it by hand from its dropdown. A verdict set by hand wins everywhere (this page, the scorecards and their ratings, the ads site and lab) and says "set by hand". Pick "Back to auto" to undo it.</li>
