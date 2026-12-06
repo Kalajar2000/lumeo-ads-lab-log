@@ -6,6 +6,7 @@ Inputs
   media.json   scorecards' ad id, on/off (`active` = ACTIVE ads with that name), thumbnail and preview per ad name
   data.json    scorecards' ClickUp tasks (CS / editor per DCT), shown as a hint when nobody picked yet
   raw/names_vfo.json + raw/auto_*.json   ad id -> ad set name (Meta pulls; the auto pull runs on the 1st and 15th)
+  raw/names_daily.json                   ad set names from the daily pull (daily.json "adsets", written by daily_to_raw.py)
   raw/growth_guide.csv   growth guide sheet, Ad Roadmap tab (DCT # -> "CS + editor"), downloaded daily (see growth_guide.py)
 
 Credit key (what a pick is saved under in the scorecards' picks.json)
@@ -97,7 +98,7 @@ def main():
     set_concepts = collections.defaultdict(set)                 # ad set -> concepts
     set_names = collections.defaultdict(set)                    # ad set -> ad names
     early = {}
-    for f in [os.path.join(HERE, 'raw', 'names_vfo.json')] + sorted(glob.glob(os.path.join(HERE, 'raw', 'auto_*.json'))):
+    for f in [os.path.join(HERE, 'raw', 'names_vfo.json')] + sorted(glob.glob(os.path.join(HERE, 'raw', 'auto_*.json'))) + [os.path.join(HERE, 'raw', 'names_daily.json')]:
         if not os.path.exists(f): continue
         for r in json.load(open(f)):
             if len(r) < 11 or not r[9]: continue

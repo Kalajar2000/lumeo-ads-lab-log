@@ -67,7 +67,7 @@ jobs:
           python3 tools/ads/hook_media.py 120
       - name: Commit if changed
         run: |
-          git add ads.json lab.json creative.json credit.json credit_map.json hooks.json thumbs tools/ads/hook_media.json tools/ads/raw/vfo_daily.json tools/ads/raw/growth_guide.csv
+          git add ads.json lab.json creative.json credit.json credit_map.json hooks.json thumbs tools/ads/hook_media.json tools/ads/raw/vfo_daily.json tools/ads/raw/names_daily.json tools/ads/raw/growth_guide.csv
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

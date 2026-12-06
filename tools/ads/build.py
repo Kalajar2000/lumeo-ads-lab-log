@@ -238,7 +238,9 @@ def _real(v):
 
 def load_adsets():
     out = {}
-    for f in sorted(glob.glob(os.path.join(HERE, 'raw', 'names_*.json'))) + sorted(glob.glob(os.path.join(HERE, 'raw', 'auto_*.json'))):
+    daily = os.path.join(HERE, 'raw', 'names_daily.json')   # newest ad set names (daily pull), read last so they win
+    files = [f for f in sorted(glob.glob(os.path.join(HERE, 'raw', 'names_*.json'))) if f != daily] + sorted(glob.glob(os.path.join(HERE, 'raw', 'auto_*.json')))
+    for f in files + ([daily] if os.path.exists(daily) else []):
         for x in json.load(open(f)):
             if len(x) > 10: out[x[0]] = (x[9], x[10])
     return out
