@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import build
 from credit_names import manual_verdict
-from build import concept_key, verdict, enrich, adset_tags, week_of, load_queue, load_clickup, load_adsets
+from build import concept_key, lander_of, lander_split, verdict, enrich, adset_tags, week_of, load_queue, load_clickup, load_adsets
 
 WORK_MIN = 500   # a week counts as "working" at $500+ spend and ROAS at or above the KPI
 FADE_ROAS = 1.0  # a week "lost money" under this ROAS
@@ -150,13 +150,14 @@ def main():
         if m and k in ('New Ad', 'Untitled'):
             k = '#%d' % int(m.group(1))
         c = concepts.setdefault(k, dict(key=k, spend=0, rev=0, purchases=0, imp=0, v3=0, tp=0, ads=0, first=a['first'], last=a['last'],
-                                        names=collections.Counter(), adsets=collections.Counter(), wk=collections.defaultdict(lambda: [0.0, 0.0, 0, 0, 0, 0]), hooks={}))
+                                        names=collections.Counter(), adsets=collections.Counter(), wk=collections.defaultdict(lambda: [0.0, 0.0, 0, 0, 0, 0]), hooks={}, landers={}))
         for wk, v in a['wk'].items():
             w = c['wk'][wk]
             for i in range(6): w[i] += v[i]
         if aset: c['adsets'][aset] += a['spend']
         for f in ('imp', 'v3', 'tp'): c[f] += a[f]
         c['spend'] += a['spend']; c['rev'] += a['rev']; c['purchases'] += a['pur']; c['ads'] += 1
+        L = c['landers'].setdefault(lander_of(a['name']), [0.0, 0.0, 0, 0]); L[0] += a['spend']; L[1] += a['rev']; L[2] += a['pur']; L[3] += 1
         c['first'] = min(c['first'], a['first']); c['last'] = max(c['last'], a['last'])
         hn = re.sub(r'\s*-\s*Copy.*$', '', a['name']).strip()
         c['names'][hn] += a['spend']
@@ -203,7 +204,7 @@ def main():
             angle=t.get('angle') or 'untagged', avatar=t.get('avatar') or 'untagged', format=fmt,
             family=family,
             desc=t.get('desc', ''), tag_src=t.get('src', ''), cs=t.get('cs', ''), editor=t.get('editor', ''), concept=t.get('concept', ''),
-            run=run, top_ads=hooks[:3], tag_conf=manual.get(c['key'], {}).get('conf', ''), tag_conf_on=manual.get(c['key'], {}).get('conf_on', []),
+            run=run, landers=lander_split(c['landers']), top_ads=hooks[:3], tag_conf=manual.get(c['key'], {}).get('conf', ''), tag_conf_on=manual.get(c['key'], {}).get('conf_on', []),
         )
         if c['spend'] >= 1000:
             rec['series'] = series

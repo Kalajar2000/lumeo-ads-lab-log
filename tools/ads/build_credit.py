@@ -13,7 +13,9 @@ Credit key (what a pick is saved under in the scorecards' picks.json)
   among ad sets that hold only one concept (one DCT number). Its key is "set:<ad set name>", so every ad in that set shares
   the credit. Ads that only ever ran in mixed ad sets (zombie / scaling sets with many concepts) are keyed by their ad name.
 
-Verdict per ad, IDGAF rules (same numbers as build.py verdict()), pool = the whole VFO account by Monday week.
+Verdict per concept (one DCT number, build.concept_key, same as the lab, ads site, scorecard and Make), IDGAF rules (same
+numbers as build.py verdict()), pool = the whole VFO account by Monday week. Each ad row shows its concept's verdict;
+ad_verdict keeps the ad on its own.
 
 Usage: build_credit.py <daily.json> <media.json> <data.json> <out credit.json>   (also writes credit_map.json next to it)
 """
@@ -21,13 +23,14 @@ import json, os, sys, glob, re, datetime, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from credit_names import set_credit, set_dct
 import growth_guide
+from build import concept_key, lander_of
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BAR, SHARE, GROWTH, MIN_WEEK, MIN_TEST, KPI_MIN_PUR = 1.1, 0.10, 0.10, 500, 100, 3
 
 def parse_dct(n):
     n = str(n)
-    for p in (r'DCT\s*#?\s*(\d{1,4})', r'^\s*V(\d{1,4})_W\d', r'^\s*Lumeo\s+(\d{2,4})\b', r'^\s*(?:batch\s*#?\s*|ad\s+)?(\d{1,4})(?!\d)'):
+    for p in (r'DCT\s*#?\s*(\d{1,4})', r'^\s*V(\d{1,4})_W\d', r'^\s*V(\d{3,4})(?![\d.])', r'^\s*Lumeo\s+(\d{2,4})\b', r'^\s*(?:batch\s*#?\s*|ad\s+)?(\d{1,4})(?!\d)'):
         m = re.search(p, n, re.I)
         if m: return int(m.group(1))
     return None
@@ -110,6 +113,16 @@ def main():
 
     gg_credit, gg_conf, _ = growth_guide.load()
 
+    # verdict per concept: add every ad of one number together (lander and hook variants included)
+    ckey = {n: concept_key(n) for n in tot}
+    ctot = collections.defaultdict(lambda: dict(s=0.0, r=0.0, p=0))
+    cweeks = collections.defaultdict(lambda: collections.defaultdict(lambda: [0.0, 0.0]))
+    for n, t in tot.items():
+        c = ctot[ckey[n]]; c['s'] += t['s']; c['r'] += t['r']; c['p'] += t['p']
+        for wk, (sp, rev) in weeks[n].items():
+            w = cweeks[ckey[n]][wk]; w[0] += sp; w[1] += rev
+    cverdict = {k: verdict(cweeks[k], acct_weeks, ctot[k]) for k in ctot}
+
     rows, keymap = [], {}
     for n in sorted(tot, key=lambda x: -tot[x]['s']):
         t = tot[n]
@@ -123,7 +136,8 @@ def main():
         named = [s for s in ([home] if home else []) + [s for _, s in sorted(((sp, s) for s, sp in sets.items()), reverse=True)]
                  if s and any(set_credit(s)) and (s == home or (set_dct(s) is not None and set_dct(s) == parse_dct(n)))]
         sc = set_credit(named[0]) if named else ('', '')
-        v, info = verdict(weeks[n], acct_weeks, t)
+        v, info = cverdict[ckey[n]]
+        v_ad = verdict(weeks[n], acct_weeks, t)[0]
         m = media.get(n) or {}
         since = min([x for x in (first.get(n), early.get(n)) if x], default=None)
         dct = parse_dct(n); hint = None
@@ -140,7 +154,7 @@ def main():
             'spend': round(t['s'], 2), 'rev': round(t['r'], 2), 'pur': t['p'],
             'roas': round(t['r'] / t['s'], 2) if t['s'] else 0,
             'since': since, 'last': last.get(n), 'on': (m.get('active') or 0) > 0 if 'active' in m else None,
-            'verdict': v, 'peak': round(info['peak_share'], 3),
+            'verdict': v, 'ad_verdict': v_ad, 'concept': ckey[n], 'lander': lander_of(n), 'peak': round(info['peak_share'], 3),
             'thumb': (m.get('thumb') or m.get('thumb_src') or '') if t['s'] >= 100 else '',
             'cu': hint, 'sn': {'cs': sc[0], 'ed': sc[1]} if any(sc) else None,
             'sdct': set_dct(home or any_set or ''),

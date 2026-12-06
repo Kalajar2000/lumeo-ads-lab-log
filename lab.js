@@ -32,7 +32,7 @@
     C = d.concepts; T = C.filter((c) => c.spend >= MIN);
     document.querySelectorAll('.mintest').forEach((e) => (e.textContent = MIN));
     document.querySelectorAll('.workmin').forEach((e) => (e.textContent = WORK));
-    lede(); kpis(); pulse(); dims('avatar'); matrix('avatar|angle'); strips('all'); hookStats(); scatter('hook_rate'); hookTable(); hookTests(); words(); setupAll(); how();
+    lede(); kpis(); pulse(); dims('avatar'); matrix('avatar|angle'); strips('all'); hookStats(); scatter('hook_rate'); hookTable(); hookTests(); landerTests(); words(); setupAll(); how();
     linkRefs(document.querySelectorAll('#learned .note-card, #next .nx, #lede'));
     fetch('creative.json', { cache: 'no-store' }).then((r) => r.json()).then((x) => { creative(x); linkRefs(document.querySelectorAll('#crnotes .note-card')); }).catch((e) => { $('#crsub').textContent += ' (Could not load creative.json: ' + e.message + ')'; });
     fetch('/lumeo-scorecards/media.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : {}).then((m) => { MEDIA = m || {}; paintThumbs(); }).catch(() => {});
@@ -189,6 +189,7 @@
     d.innerHTML = `${c.desc ? `<p>${esc(c.desc)}</p>` : ''}${c.concept ? `<p><b>Brief:</b> ${esc(c.concept)}</p>` : ''}
       <p class="sub">Live ${dshort(c.first)} to ${dshort(c.last)} · ${c.ads} ads · peak ${Math.round(c.peak_share * 100)}% of account spend${c.peak_week ? ' (week of ' + dshort(c.peak_week) + ')' : ''}${c.cs ? ' · CS ' + esc(c.cs) : ''}${c.editor ? ' · editor ' + esc(c.editor) : ''} · tags from ${esc(c.tag_src || 'rules')}</p>
       <div class="two"><div><b>Hooks and versions</b><table><thead><tr><th>Hook: opening frame and first words</th><th class="n">Spend</th><th class="n">ROAS</th><th class="n">Sales</th><th class="n">Hook / hold</th><th>Live</th></tr></thead><tbody>${hooks}</tbody></table></div>
+      ${c.landers ? `<div><b>By page</b><table><thead><tr><th>Page</th><th class="n">Spend</th><th class="n">ROAS</th><th class="n">Sales</th><th class="n">Ads</th></tr></thead><tbody>${landerRows(c)}</tbody></table></div>` : ''}
       <div><b>Week by week</b><table><thead><tr><th>Week</th><th class="n">Spend</th><th class="n">ROAS</th><th class="n">Share</th><th class="n">Sales</th><th class="n">Hook rate</th></tr></thead><tbody>${weeks}</tbody></table></div></div>`;
     el.appendChild(d); el.setAttribute('aria-expanded', 'true');
   }
@@ -362,6 +363,22 @@
   }
 
   let LIMIT = 40;
+  // Lander split (Santi, 6 Dec): same number run to 2+ pages, page code at the end of the ad name. Built by build.py lander_split().
+  const lname = (code) => code === 'none' ? 'No code' : code;
+  function landerRows(c) {
+    return (c.landers || []).map((l) => `<tr><td>${esc(lname(l.code))}</td><td class="n">${money(l.spend)}</td><td class="n ${roasCls(l.roas)}">${rx(l.roas)}</td><td class="n">${l.pur}</td><td class="n">${l.ads}</td></tr>`).join('');
+  }
+  function landerTests() {
+    const tests = C.filter((c) => c.landers && c.landers.length >= 2).sort((a, b) => b.last.localeCompare(a.last) || b.spend - a.spend).slice(0, 20);
+    const col = (r) => r >= BAR ? 'var(--work)' : r >= 1 ? 'var(--meh)' : 'var(--loss)';
+    $('#landertests').innerHTML = tests.map((c) => {
+      const tot = c.landers.reduce((a, l) => a + l.spend, 0);
+      return `<div class="ht"><div class="id">${esc(c.key)}<small>${money(c.spend)} · ${esc(lab('verdict', c.verdict))} · live ${dshort(c.first)} to ${dshort(c.last)}</small></div>
+        <div class="htbar">${c.landers.map((l) => `<span style="flex:${l.spend / tot};background:${col(l.roas)}" title="${esc(lname(l.code))}: ${money(l.spend)} at ${rx(l.roas)} ROAS, ${l.pur} sales, ${l.ads} ads">${l.spend / tot > 0.12 ? esc(lname(l.code)) + ' ' + rx(l.roas) : ''}</span>`).join('')}</div>
+        <table><thead><tr><th>Page</th><th class="n">Spend</th><th class="n">ROAS</th><th class="n">Sales</th><th class="n">Ads</th></tr></thead><tbody>${landerRows(c)}</tbody></table></div>`;
+    }).join('') || '<p class="sub">No creative has run to two pages yet.</p>';
+  }
+
   function setupAll() {
     const opt = (id, dim, vals) => { $(id).innerHTML = `<option value="">${{ avatar: 'All avatars', angle: 'All angles', family: 'Static and video', verdict: 'All verdicts' }[dim]}</option>` + vals.map((v) => `<option value="${esc(v)}">${esc(lab(dim, v))}</option>`).join(''); };
     opt('#fAvatar', 'avatar', group('avatar').map((r) => r.k));
@@ -380,7 +397,7 @@
     $('#allsub').textContent = `${rows.length} concepts · ${money(sp)} spend.`;
     const tag = (dim, v, cf) => `<span class="tag${v === 'untagged' ? ' untagged' : ''}"${cf ? ` title="Tagged from the ad copy, confidence ${cf}"` : ''}>${esc(lab(dim, v))}${cf ? `<sup class="cf cf-${cf}">${cf[0]}</sup>` : ''}</span>`;
     $('#alltbl').innerHTML = `<thead><tr><th>Concept</th><th>Verdict</th><th>Tags</th><th class="n">Spend</th><th class="n">ROAS</th><th class="n">Sales</th><th>Run</th><th>Live</th></tr></thead><tbody>` +
-      rows.slice(0, LIMIT).map((c) => `<tr><td class="k">${esc(c.key)}</td><td>${pill(c.verdict)}</td><td>${tag('avatar', c.avatar, (c.tag_conf_on || []).includes('avatar') && c.tag_conf)}${tag('angle', c.angle, (c.tag_conf_on || []).includes('angle') && c.tag_conf)}${tag('format', c.format)}</td>
+      rows.slice(0, LIMIT).map((c) => `<tr><td class="k">${esc(c.key)}${c.landers ? `<small class="lsplit">${c.landers.map((l) => esc(lname(l.code)) + ' ' + rx(l.roas)).join(' · ')}</small>` : ''}</td><td>${pill(c.verdict)}</td><td>${tag('avatar', c.avatar, (c.tag_conf_on || []).includes('avatar') && c.tag_conf)}${tag('angle', c.angle, (c.tag_conf_on || []).includes('angle') && c.tag_conf)}${tag('format', c.format)}</td>
         <td class="n">${money(c.spend)}</td><td class="n ${roasCls(c.roas)}">${rx(c.roas)}</td><td class="n">${c.purchases}</td><td>${c.spend >= MIN ? esc(runText(c)[0]) : ''}</td><td>${dshort(c.first)} to ${dshort(c.last)}</td></tr>`).join('') + '</tbody>';
     $('#more').hidden = rows.length <= LIMIT;
   }
@@ -434,6 +451,7 @@
       <p><b>How long it worked.</b> A working week = $${r.work_min}+ spend at ${r.bar}+ ROAS. Still working = the latest week${D.last_week_partial ? ' (or the one before, since this week is partial)' : ''} is a working week. Stopped working = it kept spending $${r.work_min}+ a week after its last working week, below KPI. Spend pulled = it went quiet without a losing stretch. A concept can be "Did not win" on lifetime ROAS and still have had working weeks.</p>
       <p><b>Tags.</b> Avatar, angle and format come from hand tags, ClickUp, the Brief Queue and ad set name codes, in that order; keyword matches fill some gaps (marked as my read in each concept's details). On 29 Nov the remaining gaps were filled from each ad's primary text and headline, read in Ads Manager; those tags carry a letter in the table: H high (copy is unique and says one thing), M medium (points one way but shared or mixed), L low (the ad runs the shared default text, so the creative may say something else). Hook rate and hold rate come from the same daily pull (3-second views, ThruPlays, impressions). Static vs video uses Meta's own video flag when the format tag was only a guess. Taxonomy follows the avatar and angle docs in the project (1_Lumeo_Avatars_v4, 20_Lumeo_Angles_v3).</p>
       <p><b>What the ads show and say</b> (section 7). Every tested ad was downloaded from Ads Manager on 29 Nov 2026 (view only), frames from each video and every image were looked at by eye, and the videos were transcribed with faster-whisper (small.en). Tags live in <code>tools/ads/creative_tags.json</code>, transcripts in <code>tools/ads/creative_transcripts.json</code>, and <code>tools/ads/build_creative.py</code> joins them to the verdicts above into <code>creative.json</code>. It runs in the daily rebuild, so section 7's verdicts, spend and ROAS stay current. The tags themselves are a one-time read, so concepts launched after 29 Nov show up there only once someone downloads and tags them.</p>
+      <p><b>Same creative, different page.</b> One ClickUp task and one number per creative. When it runs to more than one page, the page code goes at the end of the ad name (<code>DCT #1300 - PDP</code>, <code>DCT #1300 - SL</code>) or comes from the <code>URL-</code> part of a ClickUp name. Spend still adds up by number for the verdict and hit rate, the code only splits it.</p>
       <p><b>Hooks as a picture and in words.</b> Every hook (one ad name: H1, H2, V1…) with $50+ in a tested concept gets its opening frame (1 second in) and its opening words: what is said in the first 3 seconds (faster-whisper on the first 8 seconds) and what is written on the frame (rapidocr, with the text printed on the pack left out). Statics also show what the picture shows and the headline they ran. <code>tools/ads/hook_media.py</code> keeps these in <code>hooks.json</code> and <code>thumbs/</code>. It runs in the daily rebuild and only works on hooks it has not seen, using the ad media links from the scorecards. The first 225 came from the ads downloaded on 29 Nov. Hover, focus or tap any #number in the text to see that concept's top hook.</p>
       <p><b>Thumbnails</b> in the run strips come from the scorecards' ad previews where no frame is saved yet.</p>`;
   }
