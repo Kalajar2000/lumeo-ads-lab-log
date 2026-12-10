@@ -1,0 +1,12 @@
+{
+  "_note": "ClickUp member id -> name + Discord user id. Empty discord id = shown by name, no ping.",
+  "119420929": {"name": "Victor", "discord": "363424110854012929"},
+  "212524934": {"name": "Santi", "discord": "727540643009789992"},
+  "252191468": {"name": "Joel", "discord": "357380218945536001"},
+  "26394838":  {"name": "Richard", "discord": ""},
+  "124257736": {"name": "Alex", "discord": "1018621204518666340"},
+  "100710544": {"name": "Hamid", "discord": "556129244800090133"},
+  "87877723":  {"name": "Techkidd", "discord": "1362484645865980147"},
+  "119434694": {"name": "Daly", "discord": "1090560104534909010"},
+  "318614680": {"name": "Joe", "discord": "1425114106159038584"}
+}
