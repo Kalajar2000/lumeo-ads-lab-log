@@ -1,6 +1,6 @@
-name: Overdue pings
+name: ClickUp overdue and stuck pings
 
-# Once a day: Discord message that @mentions whoever has overdue Creative Forge tasks in ClickUp,
+# Once a day: Discord message that @mentions whoever has Creative Forge tasks past due or stuck too long in one stage,
 # (read only on ClickUp). Several cron times because GitHub can delay
 # or skip scheduled runs; ping.py posts only once per Madrid day (tools/overdue/state.json).
 # Needs repo secrets CLICKUP_TOKEN and DISCORD_WEBHOOK.
