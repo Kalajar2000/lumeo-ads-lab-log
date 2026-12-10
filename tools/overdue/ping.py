@@ -2,14 +2,13 @@
 """Daily overdue pings for the Lumeo Creative Forge list.
 
 Reads open tasks with a due date in the past from ClickUp, posts one Discord message
-(via a channel webhook) that @mentions each assignee with their overdue tasks, and flags
-tasks that sit in video editing 3+ days past due as Urgent priority (red flag in ClickUp).
-When such a task leaves editing or gets a new due date, the bot puts back the priority it had.
+(via a channel webhook) that @mentions each assignee with their overdue tasks.
+Read only on ClickUp: Urgent priority for late editing tasks is done by native ClickUp automations.
 
 Env:
   CLICKUP_TOKEN    ClickUp personal API token (pk_...)
   DISCORD_WEBHOOK  Discord channel webhook URL
-  DRY_RUN=1        print the message and planned priority changes, change nothing
+  DRY_RUN=1        print the message, post nothing
   FORCE=1          post even if today's message was already sent
 
 Posts at most once per Madrid day (state.json keeps the date), so the workflow can fire
@@ -27,8 +26,6 @@ from zoneinfo import ZoneInfo
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIST_ID = "1100330000174593"          # Creative Forge
 TZ = ZoneInfo("Europe/Madrid")
-URGENT_AFTER_DAYS = 3                 # Alex's ask: overdue 3+ days in editing -> red
-URGENT_STATUS_WORDS = ("editing",)    # status names containing any of these
 SKIP_STATUS_WORDS = ("testing", "winner", "loser", "fatigued", "hide", "live", "launched", "complete", "closed")
 API = "https://api.clickup.com/api/v2"
 
@@ -91,8 +88,7 @@ def build_message(rows, people, today):
 
     def line(task, days, status):
         late = "due today" if days <= 0 else f"{days}d late"
-        flag = " **(red)**" if days >= URGENT_AFTER_DAYS and any(w in status for w in URGENT_STATUS_WORDS) else ""
-        return f"- [{short_name(task)}](<{task['url']}>) {status}, {late}{flag}"
+        return f"- [{short_name(task)}](<{task['url']}>) {status}, {late}"
 
     blocks = []
     for pid, items in sorted(by_person.items(), key=lambda kv: -max(d for _, d, _ in kv[1])):
@@ -136,7 +132,6 @@ def main():
     people = json.load(open(os.path.join(HERE, "people.json")))
     state_path = os.path.join(HERE, "state.json")
     state = json.load(open(state_path))
-    flagged = state.setdefault("flagged", {})   # task id -> priority it had before the bot set Urgent
 
     now = datetime.now(TZ)
     today = now.date().isoformat()
@@ -144,24 +139,6 @@ def main():
     rows = [(t, days_late(t["due_date"], now), (t["status"]["status"] or "").lower()) for t in tasks]
     rows = [r for r in rows if r[1] >= 1]   # only tasks whose due day has fully passed
     print(f"{len(rows)} overdue open tasks")
-
-    # Priority: Urgent for editing tasks 3+ days late; restore once they no longer qualify.
-    should_flag = {t["id"]: t for t, d, s in rows
-                   if d >= URGENT_AFTER_DAYS and any(w in s for w in URGENT_STATUS_WORDS)}
-    for tid, t in should_flag.items():
-        prio = (t.get("priority") or {}).get("id")
-        if tid in flagged or str(prio) == "1":
-            continue
-        print(f"flag Urgent: {t['name'][:60]} (was {prio})")
-        if not dry:
-            clickup("PUT", f"/task/{tid}", {"priority": 1})
-            flagged[tid] = int(prio) if prio else None
-    for tid in [k for k in flagged if k not in should_flag]:
-        before = flagged[tid]
-        print(f"unflag {tid} -> priority {before}")
-        if not dry:
-            clickup("PUT", f"/task/{tid}", {"priority": before})
-            del flagged[tid]
 
     if state.get("last_post") == today and not force:
         print("Already posted today, skipping Discord")
