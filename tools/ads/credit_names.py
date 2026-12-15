@@ -24,11 +24,12 @@ def set_credit(name):
     if not cs:   # "ED-Daly/Richard" or "ED-Hamid//Joel": a bare name right after the ED token is the CS
         m = re.search(r'ED-[A-Za-z]+/{1,2}([A-Za-z]+)\b(?!-)', n)
         if m and m.group(1).lower() in PEOPLE: cs = PEOPLE[m.group(1).lower()]
+    if not cs and re.match(r'\s*Alex_', n, re.I): cs = 'Alex'   # Alex's own series (Alex_DCT#017...), the natives (Santi, 15 Dec)
     if cs == 'none': cs = ''
     return cs, ed
 
 def set_dct(name):
-    m = re.search(r'DCT\s*#?\s*(\d{1,4})', name or '', re.I)
+    m = re.search(r'DCT\s*#?\s*(\d{1,4})', name or '', re.I) or re.match(r'\s*[VN](\d{1,4})_W\d', name or '')   # V1300_W50_... = ClickUp name on the ad set
     return int(m.group(1)) if m else None
 
 def overrides(picks):

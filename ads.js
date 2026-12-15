@@ -8,9 +8,9 @@
   const day = (s) => s ? s.slice(0, 10) : '';
 
   const LABEL = {
-    angle: { volume: 'Volume / load size', her: 'Her (partner)', age: 'Age / decline', hard: 'Harder / stamina', medical: 'Medical / condition', failed: 'Failed solutions', mechanism: 'Mechanism', timeline: 'Timeline / results', offer: 'Offer / urgency', gummy: 'Gummy format', proof: 'Proof / guarantee', curiosity: 'Curiosity / pattern interrupt', taste: 'Taste / flavor', size: 'Size / girth', benefits: 'Product benefits', untagged: 'Not tagged yet' },
+    angle: { volume: 'Volume / load size', her: 'Her (partner)', age: 'Age / decline', hard: 'Harder / stamina', medical: 'Medical / condition', failed: 'Failed solutions', mechanism: 'Mechanism', timeline: 'Timeline / results', offer: 'Offer / urgency', gummy: 'Gummy format', proof: 'Proof / guarantee', curiosity: 'Curiosity / pattern interrupt', taste: 'Taste / flavor', girth: 'Girth / size', benefits: 'Product benefits', untagged: 'Not tagged yet' },
     format: { 'static-image': 'Static image', 'static-whiteboard': 'Static whiteboard', 'static-native': 'Static native (comment, screenshot)', animation: 'Animation / claymation', video: 'Video', 'creator-ugc': 'Creator UGC', ugc: 'UGC', 'ai-ugc': 'AI UGC', podcast: 'Podcast clip', 'talking-head': 'Talking head', untagged: 'Not tagged yet' },
-    avatar: { 'faded-firehose': 'Faded Firehose', 'partner-pleaser': 'Partner Pleaser', amplifier: 'Amplifier', 'the-partner': 'The Partner', untagged: 'Not tagged yet' },
+    avatar: { 'faded-firehose': 'Faded Firehose', 'partner-pleaser': 'Partner Pleaser', amplifier: 'Amplifier', 'the-partner': 'The Partner', 'increase-girth': 'Increase girth', untagged: 'Not tagged yet' },
     verdict: { breakthrough: 'Breakthrough', 'spend-winner': 'Spend winner', 'kpi-winner': 'KPI winner', loser: 'Did not win', untested: 'Under test spend' }
   };
   const lab = (dim, v) => (LABEL[dim] && LABEL[dim][v || 'untagged']) || v || 'Not tagged yet';

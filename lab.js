@@ -9,14 +9,14 @@
   const dshort = (s) => s ? (+s.slice(8, 10)) + ' ' + MON[+s.slice(5, 7) - 1] : '';
 
   const LABEL = {
-    angle: { volume: 'Volume / load size', her: 'Her (partner reaction)', age: 'Age / decline', hard: 'Harder / stamina', medical: 'Medical (vasectomy, Rx, prostate)', failed: 'Failed solutions', mechanism: 'Mechanism', timeline: 'Timeline / results', offer: 'Offer / urgency', gummy: 'Gummy format', proof: 'Proof / reviews', curiosity: 'Curiosity / pattern interrupt', taste: 'Taste', size: 'Size / girth', benefits: 'Product benefits', untagged: 'Not tagged yet' },
+    angle: { volume: 'Volume / load size', her: 'Her (partner reaction)', age: 'Age / decline', hard: 'Harder / stamina', medical: 'Medical (vasectomy, Rx, prostate)', failed: 'Failed solutions', mechanism: 'Mechanism', timeline: 'Timeline / results', offer: 'Offer / urgency', gummy: 'Gummy format', proof: 'Proof / reviews', curiosity: 'Curiosity / pattern interrupt', taste: 'Taste', girth: 'Girth / size', benefits: 'Product benefits', untagged: 'Not tagged yet' },
     format: { 'static-image': 'Static image', 'static-whiteboard': 'Static whiteboard', 'static-native': 'Static native (comment, screenshot)', static: 'Static', native: 'Native', animation: 'Animation (Lego, skeleton, cartoon)', video: 'Video', 'creator-ugc': 'Creator UGC', ugc: 'UGC', 'ai-ugc': 'AI UGC', podcast: 'Podcast clip', 'talking-head': 'Talking head', expert: 'Expert', untagged: 'Not tagged yet' },
-    avatar: { 'faded-firehose': 'Faded Firehose', 'partner-pleaser': 'Partner-Pleaser', amplifier: 'Amplifier', 'the-partner': 'The Partner', untagged: 'Not tagged yet' },
+    avatar: { 'faded-firehose': 'Faded Firehose', 'partner-pleaser': 'Partner-Pleaser', amplifier: 'Amplifier', 'the-partner': 'The Partner', 'increase-girth': 'Increase girth', untagged: 'Not tagged yet' },
     family: { static: 'Static', video: 'Video', untagged: 'Not tagged yet' },
     verdict: { breakthrough: 'Breakthrough', 'spend-winner': 'Spend winner', 'kpi-winner': 'KPI winner', loser: 'Did not win', untested: 'Under test spend' }
   };
   const SUBLINE = {
-    avatar: { 'faded-firehose': 'Get back what I used to have', 'partner-pleaser': 'Impress and satisfy my partner', amplifier: "Nothing's wrong, I want more", 'the-partner': 'A better experience for us' }
+    avatar: { 'faded-firehose': 'Get back what I used to have', 'partner-pleaser': 'Impress and satisfy my partner', amplifier: "Nothing's wrong, I want more", 'the-partner': 'A better experience for us', 'increase-girth': 'Believes girth pleases his partner' }
   };
   const lab = (dim, v) => (LABEL[dim] && LABEL[dim][v || 'untagged']) || v || 'Not tagged yet';
   const WIN = new Set(['breakthrough', 'spend-winner', 'kpi-winner']);
@@ -32,7 +32,7 @@
     C = d.concepts; T = C.filter((c) => c.spend >= MIN);
     document.querySelectorAll('.mintest').forEach((e) => (e.textContent = MIN));
     document.querySelectorAll('.workmin').forEach((e) => (e.textContent = WORK));
-    lede(); kpis(); pulse(); dims('avatar'); matrix('avatar|angle'); strips('all'); hookStats(); scatter('hook_rate'); hookTable(); hookTests(); words(); setupAll(); how();
+    lede(); kpis(); pulse(); girth(); dims('avatar'); matrix('avatar|angle'); strips('all'); hookStats(); scatter('hook_rate'); hookTable(); hookTests(); landerTests(); words(); setupAll(); how();
     linkRefs(document.querySelectorAll('#learned .note-card, #next .nx, #lede'));
     fetch('creative.json', { cache: 'no-store' }).then((r) => r.json()).then((x) => { creative(x); linkRefs(document.querySelectorAll('#crnotes .note-card')); }).catch((e) => { $('#crsub').textContent += ' (Could not load creative.json: ' + e.message + ')'; });
     fetch('/lumeo-scorecards/media.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : {}).then((m) => { MEDIA = m || {}; paintThumbs(); }).catch(() => {});
@@ -76,6 +76,30 @@
     w.forEach((x, i) => { s += `<circle class="pdot" cx="${pl + i * bw + bw / 2}" cy="${y2(rs[i])}" r="4"><title>${rx(rs[i])} ROAS</title></circle><text x="${pl + i * bw + bw / 2}" y="${y2(rs[i]) - 9}" text-anchor="middle" style="fill:var(--gold1)">${rx(rs[i])}</text>`; });
     s += '</svg>';
     $('#pulsechart').innerHTML = s;
+  }
+
+  // Girth angle (Santi, 15 Dec): the new round (W49 on, launched from 1 Dec) next to the earlier size/girth tests
+  function girth() {
+    const G = C.filter((c) => c.angle === 'girth'), NEW = '2026-12-01';
+    const stat = (cs) => {
+      const sp = cs.reduce((a, c) => a + c.spend, 0), rev = cs.reduce((a, c) => a + c.revenue, 0), tested = cs.filter((c) => c.spend >= MIN), wins = tested.filter((c) => WIN.has(c.verdict));
+      return { n: cs.length, sp, roas: sp ? rev / sp : 0, tested: tested.length, wins: wins.length, pur: cs.reduce((a, c) => a + c.purchases, 0) };
+    };
+    const nw = stat(G.filter((c) => c.first >= NEW)), old = stat(G.filter((c) => c.first < NEW));
+    const k = [
+      [nw.n, 'new girth concepts (since 1 Dec)'],
+      [money(nw.sp), 'spend, new round'],
+      [rx(nw.roas), 'ROAS, new round (KPI ' + BAR + ')'],
+      [nw.wins + ' of ' + nw.tested, 'winners of tested ($' + MIN + '+), new round'],
+      [old.wins + ' of ' + old.tested, 'winners, earlier size/girth tests'],
+      [rx(old.roas), 'ROAS, earlier tests (' + money(old.sp) + ')'],
+    ];
+    $('#girthkpis').innerHTML = k.map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+    const rows = G.filter((c) => c.first >= NEW).sort((a, b) => b.spend - a.spend);
+    $('#girthtbl').innerHTML = `<thead><tr><th>Concept</th><th>Verdict</th><th>CS</th><th>Editor</th><th>Type</th><th>First spend</th><th class="n">Spend</th><th class="n">ROAS</th><th class="n">Purchases</th></tr></thead><tbody>` +
+      (rows.length ? rows.map((c) => `<tr><td class="k">${esc(c.key)}</td><td>${pill(c.verdict)}</td><td>${esc(c.cs)}</td><td>${esc(c.editor)}</td><td>${esc(lab('family', c.family))}</td><td>${dshort(c.first)}</td><td class="n">${money(c.spend)}</td><td class="n ${roasCls(c.roas)}">${rx(c.roas)}</td><td class="n">${c.purchases}</td></tr>`).join('')
+        : '<tr><td colspan="9">No girth concept has spent since 1 Dec yet.</td></tr>') + '</tbody>';
+    $('#girthsub').innerHTML += ` Data to ${dshort(D.window.last)}. Under $${MIN} counts as still in test.`;
   }
 
   function group(dim) {
@@ -158,7 +182,7 @@
       const tags = [lab('avatar', c.avatar), lab('angle', c.angle), lab('format', c.format)].filter((x) => x !== 'Not tagged yet').join(' · ');
       h += `<div class="strip" data-key="${esc(c.key)}" tabindex="0" role="button" aria-expanded="false">
         <div class="thumb" data-names="${esc(JSON.stringify(c.top_ads || []))}">${esc(c.family === 'video' ? 'video' : 'static')}</div>
-        <div class="id">${esc(c.key)} ${pill(c.verdict)}<small>${esc(tags || 'Not tagged yet')}<br>${money(c.spend)} · <span class="${roasCls(c.roas)}">${rx(c.roas)}</span> ROAS · ${c.purchases} sales</small></div>
+        <div class="id">${esc(c.key)} ${pill(c.verdict)}${c.week_verdict ? ` <small class="wk">last week</small> ${pill(c.week_verdict)}` : ''}<small>${esc(tags || 'Not tagged yet')}<br>${money(c.spend)} · <span class="${roasCls(c.roas)}">${rx(c.roas)}</span> ROAS · ${c.purchases} sales</small></div>
         <div class="weeks-wrap"><div class="weeks" style="${cols}">${WEEKS.map((w) => { const x = byW[w]; return `<i class="${weekCls(x)}" title="${dshort(w)}: ${x ? money(x.spend) + ' at ' + rx(x.rev / x.spend) + ', ' + Math.round(x.share * 100) + '% of account' : 'not running'}"></i>`; }).join('')}</div></div>
         <div class="verdict st-${c.run.status}"><b>${esc(rt)}</b>${esc(rs)}</div></div>`;
     });
@@ -189,6 +213,7 @@
     d.innerHTML = `${c.desc ? `<p>${esc(c.desc)}</p>` : ''}${c.concept ? `<p><b>Brief:</b> ${esc(c.concept)}</p>` : ''}
       <p class="sub">Live ${dshort(c.first)} to ${dshort(c.last)} · ${c.ads} ads · peak ${Math.round(c.peak_share * 100)}% of account spend${c.peak_week ? ' (week of ' + dshort(c.peak_week) + ')' : ''}${c.cs ? ' · CS ' + esc(c.cs) : ''}${c.editor ? ' · editor ' + esc(c.editor) : ''} · tags from ${esc(c.tag_src || 'rules')}</p>
       <div class="two"><div><b>Hooks and versions</b><table><thead><tr><th>Hook: opening frame and first words</th><th class="n">Spend</th><th class="n">ROAS</th><th class="n">Sales</th><th class="n">Hook / hold</th><th>Live</th></tr></thead><tbody>${hooks}</tbody></table></div>
+      ${c.landers ? `<div><b>By page</b><table><thead><tr><th>Page</th><th class="n">Spend</th><th class="n">ROAS</th><th class="n">Sales</th><th class="n">Ads</th></tr></thead><tbody>${landerRows(c)}</tbody></table></div>` : ''}
       <div><b>Week by week</b><table><thead><tr><th>Week</th><th class="n">Spend</th><th class="n">ROAS</th><th class="n">Share</th><th class="n">Sales</th><th class="n">Hook rate</th></tr></thead><tbody>${weeks}</tbody></table></div></div>`;
     el.appendChild(d); el.setAttribute('aria-expanded', 'true');
   }
@@ -362,25 +387,43 @@
   }
 
   let LIMIT = 40;
+  // Lander split (Santi, 6 Dec): same number run to 2+ pages, page code at the end of the ad name. Built by build.py lander_split().
+  const lname = (code) => code === 'none' ? 'No code' : code;
+  function landerRows(c) {
+    return (c.landers || []).map((l) => `<tr><td>${esc(lname(l.code))}</td><td class="n">${money(l.spend)}</td><td class="n ${roasCls(l.roas)}">${rx(l.roas)}</td><td class="n">${l.pur}</td><td class="n">${l.ads}</td></tr>`).join('');
+  }
+  function landerTests() {
+    const tests = C.filter((c) => c.landers && c.landers.length >= 2).sort((a, b) => b.last.localeCompare(a.last) || b.spend - a.spend).slice(0, 20);
+    const col = (r) => r >= BAR ? 'var(--work)' : r >= 1 ? 'var(--meh)' : 'var(--loss)';
+    $('#landertests').innerHTML = tests.map((c) => {
+      const tot = c.landers.reduce((a, l) => a + l.spend, 0);
+      return `<div class="ht"><div class="id">${esc(c.key)}<small>${money(c.spend)} · ${esc(lab('verdict', c.verdict))} · live ${dshort(c.first)} to ${dshort(c.last)}</small></div>
+        <div class="htbar">${c.landers.map((l) => `<span style="flex:${l.spend / tot};background:${col(l.roas)}" title="${esc(lname(l.code))}: ${money(l.spend)} at ${rx(l.roas)} ROAS, ${l.pur} sales, ${l.ads} ads">${l.spend / tot > 0.12 ? esc(lname(l.code)) + ' ' + rx(l.roas) : ''}</span>`).join('')}</div>
+        <table><thead><tr><th>Page</th><th class="n">Spend</th><th class="n">ROAS</th><th class="n">Sales</th><th class="n">Ads</th></tr></thead><tbody>${landerRows(c)}</tbody></table></div>`;
+    }).join('') || '<p class="sub">No creative has run to two pages yet.</p>';
+  }
+
   function setupAll() {
     const opt = (id, dim, vals) => { $(id).innerHTML = `<option value="">${{ avatar: 'All avatars', angle: 'All angles', family: 'Static and video', verdict: 'All verdicts' }[dim]}</option>` + vals.map((v) => `<option value="${esc(v)}">${esc(lab(dim, v))}</option>`).join(''); };
     opt('#fAvatar', 'avatar', group('avatar').map((r) => r.k));
     opt('#fAngle', 'angle', group('angle').map((r) => r.k));
     opt('#fFamily', 'family', group('family').map((r) => r.k));
     opt('#fVerdict', 'verdict', ['breakthrough', 'spend-winner', 'kpi-winner', 'loser', 'untested']);
-    ['#q', '#fAvatar', '#fAngle', '#fFamily', '#fVerdict'].forEach((s) => $(s).addEventListener('input', () => { LIMIT = 40; allTable(); }));
+    opt('#fWeek', 'verdict', ['breakthrough', 'spend-winner', 'kpi-winner', 'loser', 'untested']);
+    $('#fWeek').options[0].textContent = 'Any last week';
+    ['#q', '#fAvatar', '#fAngle', '#fFamily', '#fVerdict', '#fWeek'].forEach((s) => $(s).addEventListener('input', () => { LIMIT = 40; allTable(); }));
     $('#more').addEventListener('click', () => { LIMIT += 60; allTable(); });
     allTable();
   }
   function allTable() {
-    const q = $('#q').value.trim().toLowerCase(), fa = $('#fAvatar').value, fg = $('#fAngle').value, ff = $('#fFamily').value, fv = $('#fVerdict').value;
-    const rows = C.filter((c) => (!fa || c.avatar === fa) && (!fg || c.angle === fg) && (!ff || c.family === ff) && (!fv || c.verdict === fv) &&
+    const q = $('#q').value.trim().toLowerCase(), fa = $('#fAvatar').value, fg = $('#fAngle').value, ff = $('#fFamily').value, fv = $('#fVerdict').value, fw = $('#fWeek').value;
+    const rows = C.filter((c) => (!fa || c.avatar === fa) && (!fg || c.angle === fg) && (!ff || c.family === ff) && (!fv || c.verdict === fv) && (!fw || c.week_verdict === fw) &&
       (!q || [c.key, c.desc, c.concept, c.cs, c.editor, ...(c.top_ads || [])].join(' ').toLowerCase().includes(q)));
     const sp = rows.reduce((a, c) => a + c.spend, 0);
     $('#allsub').textContent = `${rows.length} concepts · ${money(sp)} spend.`;
     const tag = (dim, v, cf) => `<span class="tag${v === 'untagged' ? ' untagged' : ''}"${cf ? ` title="Tagged from the ad copy, confidence ${cf}"` : ''}>${esc(lab(dim, v))}${cf ? `<sup class="cf cf-${cf}">${cf[0]}</sup>` : ''}</span>`;
-    $('#alltbl').innerHTML = `<thead><tr><th>Concept</th><th>Verdict</th><th>Tags</th><th class="n">Spend</th><th class="n">ROAS</th><th class="n">Sales</th><th>Run</th><th>Live</th></tr></thead><tbody>` +
-      rows.slice(0, LIMIT).map((c) => `<tr><td class="k">${esc(c.key)}</td><td>${pill(c.verdict)}</td><td>${tag('avatar', c.avatar, (c.tag_conf_on || []).includes('avatar') && c.tag_conf)}${tag('angle', c.angle, (c.tag_conf_on || []).includes('angle') && c.tag_conf)}${tag('format', c.format)}</td>
+    $('#alltbl').innerHTML = `<thead><tr><th>Concept</th><th>Verdict (all time)</th><th>Last week</th><th>Tags</th><th class="n">Spend</th><th class="n">ROAS</th><th class="n">Sales</th><th>Run</th><th>Live</th></tr></thead><tbody>` +
+      rows.slice(0, LIMIT).map((c) => `<tr><td class="k">${esc(c.key)}${c.landers ? `<small class="lsplit">${c.landers.map((l) => esc(lname(l.code)) + ' ' + rx(l.roas)).join(' · ')}</small>` : ''}</td><td>${pill(c.verdict)}</td><td>${c.week_verdict ? pill(c.week_verdict) : ''}</td><td>${tag('avatar', c.avatar, (c.tag_conf_on || []).includes('avatar') && c.tag_conf)}${tag('angle', c.angle, (c.tag_conf_on || []).includes('angle') && c.tag_conf)}${tag('format', c.format)}</td>
         <td class="n">${money(c.spend)}</td><td class="n ${roasCls(c.roas)}">${rx(c.roas)}</td><td class="n">${c.purchases}</td><td>${c.spend >= MIN ? esc(runText(c)[0]) : ''}</td><td>${dshort(c.first)} to ${dshort(c.last)}</td></tr>`).join('') + '</tbody>';
     $('#more').hidden = rows.length <= LIMIT;
   }
@@ -434,6 +477,7 @@
       <p><b>How long it worked.</b> A working week = $${r.work_min}+ spend at ${r.bar}+ ROAS. Still working = the latest week${D.last_week_partial ? ' (or the one before, since this week is partial)' : ''} is a working week. Stopped working = it kept spending $${r.work_min}+ a week after its last working week, below KPI. Spend pulled = it went quiet without a losing stretch. A concept can be "Did not win" on lifetime ROAS and still have had working weeks.</p>
       <p><b>Tags.</b> Avatar, angle and format come from hand tags, ClickUp, the Brief Queue and ad set name codes, in that order; keyword matches fill some gaps (marked as my read in each concept's details). On 29 Nov the remaining gaps were filled from each ad's primary text and headline, read in Ads Manager; those tags carry a letter in the table: H high (copy is unique and says one thing), M medium (points one way but shared or mixed), L low (the ad runs the shared default text, so the creative may say something else). Hook rate and hold rate come from the same daily pull (3-second views, ThruPlays, impressions). Static vs video uses Meta's own video flag when the format tag was only a guess. Taxonomy follows the avatar and angle docs in the project (1_Lumeo_Avatars_v4, 20_Lumeo_Angles_v3).</p>
       <p><b>What the ads show and say</b> (section 7). Every tested ad was downloaded from Ads Manager on 29 Nov 2026 (view only), frames from each video and every image were looked at by eye, and the videos were transcribed with faster-whisper (small.en). Tags live in <code>tools/ads/creative_tags.json</code>, transcripts in <code>tools/ads/creative_transcripts.json</code>, and <code>tools/ads/build_creative.py</code> joins them to the verdicts above into <code>creative.json</code>. It runs in the daily rebuild, so section 7's verdicts, spend and ROAS stay current. The tags themselves are a one-time read, so concepts launched after 29 Nov show up there only once someone downloads and tags them.</p>
+      <p><b>Same creative, different page.</b> One ClickUp task and one number per creative. When it runs to more than one page, the 2nd ad set keeps the ClickUp name with the last part changed to the page (SL). The page comes from the ad set name (that part, the <code>URL-</code> slot, or the code after the number on older sets like <code>DCT#332 (PDP)</code>), else the ad name. Ad set names come from the Meta pull on the 1st and 15th. Spend still adds up by number for the verdict and hit rate, the code only splits it.</p>
       <p><b>Hooks as a picture and in words.</b> Every hook (one ad name: H1, H2, V1…) with $50+ in a tested concept gets its opening frame (1 second in) and its opening words: what is said in the first 3 seconds (faster-whisper on the first 8 seconds) and what is written on the frame (rapidocr, with the text printed on the pack left out). Statics also show what the picture shows and the headline they ran. <code>tools/ads/hook_media.py</code> keeps these in <code>hooks.json</code> and <code>thumbs/</code>. It runs in the daily rebuild and only works on hooks it has not seen, using the ad media links from the scorecards. The first 225 came from the ads downloaded on 29 Nov. Hover, focus or tap any #number in the text to see that concept's top hook.</p>
       <p><b>Thumbnails</b> in the run strips come from the scorecards' ad previews where no frame is saved yet.</p>`;
   }

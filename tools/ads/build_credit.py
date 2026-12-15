@@ -6,6 +6,7 @@ Inputs
   media.json   scorecards' ad id, on/off (`active` = ACTIVE ads with that name), thumbnail and preview per ad name
   data.json    scorecards' ClickUp tasks (CS / editor per DCT), shown as a hint when nobody picked yet
   raw/names_vfo.json + raw/auto_*.json   ad id -> ad set name (Meta pulls; the auto pull runs on the 1st and 15th)
+  raw/names_daily.json                   ad set names from the daily pull (daily.json "adsets", written by daily_to_raw.py)
   raw/growth_guide.csv   growth guide sheet, Ad Roadmap tab (DCT # -> "CS + editor"), downloaded daily (see growth_guide.py)
 
 Credit key (what a pick is saved under in the scorecards' picks.json)
@@ -13,7 +14,9 @@ Credit key (what a pick is saved under in the scorecards' picks.json)
   among ad sets that hold only one concept (one DCT number). Its key is "set:<ad set name>", so every ad in that set shares
   the credit. Ads that only ever ran in mixed ad sets (zombie / scaling sets with many concepts) are keyed by their ad name.
 
-Verdict per ad, IDGAF rules (same numbers as build.py verdict()), pool = the whole VFO account by Monday week.
+Verdict per concept (one DCT number, build.concept_key, same as the lab, ads site, scorecard and Make), IDGAF rules (same
+numbers as build.py verdict()), pool = the whole VFO account by Monday week. Each ad row shows its concept's verdict;
+ad_verdict keeps the ad on its own.
 
 Usage: build_credit.py <daily.json> <media.json> <data.json> <out credit.json>   (also writes credit_map.json next to it)
 """
@@ -21,18 +24,21 @@ import json, os, sys, glob, re, datetime, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from credit_names import set_credit, set_dct
 import growth_guide
+from build import concept_key, set_concept, page_of
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BAR, SHARE, GROWTH, MIN_WEEK, MIN_TEST, KPI_MIN_PUR = 1.1, 0.10, 0.10, 500, 100, 3
 
 def parse_dct(n):
     n = str(n)
-    for p in (r'DCT\s*#?\s*(\d{1,4})', r'^\s*V(\d{1,4})_W\d', r'^\s*Lumeo\s+(\d{2,4})\b', r'^\s*(?:batch\s*#?\s*|ad\s+)?(\d{1,4})(?!\d)'):
+    for p in (r'DCT\s*#?\s*(\d{1,4})', r'^\s*V(\d{1,4})_W\d', r'^\s*V(\d{3,4})(?![\d.])', r'^\s*Lumeo\s+(\d{2,4})\b', r'^\s*(?:batch\s*#?\s*|ad\s+)?(\d{1,4})(?!\d)'):
         m = re.search(p, n, re.I)
         if m: return int(m.group(1))
     return None
 
 def concept(n):
+    m = re.match(r'\s*S(\d{1,4})_V\d', n)   # S1110_V2: static series, its own numbers (one ad set per S task)
+    if m: return 'S' + m.group(1)
     d = parse_dct(n)
     return d if d is not None else 'name:' + n.strip().lower()
 
@@ -66,6 +72,18 @@ def verdict(weeks, acct_weeks, tot):
     if tot['s'] and tot['r'] / tot['s'] >= BAR and tot['p'] >= KPI_MIN_PUR: return 'KPI Winner', info
     return 'Loser', info
 
+VIDEO_F = re.compile(r'F-(video|animation|cartoon|ugc|aiugc|ai-ugc|podcast|pod|broll|sitcom|song|aisong|skellie|claymation|pixar)', re.I)
+
+def is_static(n, aset, ckey, task_name, m):
+    """Statics (Santi, 15 Dec): the CS who briefed a static also made it, so the CS gets the editor credit too.
+    Static = the concept is an S-series task (VS-), the ad set or ClickUp task is named S<n>_W.., or the ad set says F-static.
+    Otherwise, when nothing names it a video, Meta's own flag: a thumbnail and no video."""
+    aset = aset or ''
+    if str(ckey).startswith('VS-') or re.match(r'\s*S\d{1,4}_W\d', aset) or re.match(r'S\d{1,4}_W\d', task_name or ''): return True
+    if re.search(r'F-static', aset, re.I): return True
+    if re.match(r'\s*V\d{1,4}_W\d', aset) or VIDEO_F.search(aset) or re.match(r'V\d{1,4}_W\d', task_name or ''): return False
+    return bool(m.get('thumb_src') or m.get('thumb')) and not m.get('video_id') and not m.get('video_src')
+
 def main():
     daily = json.load(open(sys.argv[1]))
     media = json.load(open(sys.argv[2])) if os.path.exists(sys.argv[2]) else {}
@@ -94,7 +112,7 @@ def main():
     set_concepts = collections.defaultdict(set)                 # ad set -> concepts
     set_names = collections.defaultdict(set)                    # ad set -> ad names
     early = {}
-    for f in [os.path.join(HERE, 'raw', 'names_vfo.json')] + sorted(glob.glob(os.path.join(HERE, 'raw', 'auto_*.json'))):
+    for f in [os.path.join(HERE, 'raw', 'names_vfo.json')] + sorted(glob.glob(os.path.join(HERE, 'raw', 'auto_*.json'))) + [os.path.join(HERE, 'raw', 'names_daily.json')]:
         if not os.path.exists(f): continue
         for r in json.load(open(f)):
             if len(r) < 11 or not r[9]: continue
@@ -110,6 +128,17 @@ def main():
 
     gg_credit, gg_conf, _ = growth_guide.load()
 
+    # verdict per concept: add every ad of one number together (lander and hook variants included)
+    home_set = {n: max(set_spend.get(n, {'': 0}).items(), key=lambda z: z[1])[0] for n in tot}
+    ckey = {n: set_concept(home_set[n]) or concept_key(n) for n in tot}   # ClickUp name on the ad set wins
+    ctot = collections.defaultdict(lambda: dict(s=0.0, r=0.0, p=0))
+    cweeks = collections.defaultdict(lambda: collections.defaultdict(lambda: [0.0, 0.0]))
+    for n, t in tot.items():
+        c = ctot[ckey[n]]; c['s'] += t['s']; c['r'] += t['r']; c['p'] += t['p']
+        for wk, (sp, rev) in weeks[n].items():
+            w = cweeks[ckey[n]][wk]; w[0] += sp; w[1] += rev
+    cverdict = {k: verdict(cweeks[k], acct_weeks, ctot[k]) for k in ctot}
+
     rows, keymap = [], {}
     for n in sorted(tot, key=lambda x: -tot[x]['s']):
         t = tot[n]
@@ -123,10 +152,13 @@ def main():
         named = [s for s in ([home] if home else []) + [s for _, s in sorted(((sp, s) for s, sp in sets.items()), reverse=True)]
                  if s and any(set_credit(s)) and (s == home or (set_dct(s) is not None and set_dct(s) == parse_dct(n)))]
         sc = set_credit(named[0]) if named else ('', '')
-        v, info = verdict(weeks[n], acct_weeks, t)
+        if not any(sc) and re.match(r'\s*Alex_', n, re.I): sc = set_credit(n)   # Alex_ ad copied into a mixed set (LP Champion)
+        v, info = cverdict[ckey[n]]
+        v_ad = verdict(weeks[n], acct_weeks, t)[0]
         m = media.get(n) or {}
         since = min([x for x in (first.get(n), early.get(n)) if x], default=None)
         dct = parse_dct(n); hint = None
+        tname = tasks[dct][0].get('name', '') if dct and len(tasks.get(dct, [])) == 1 else ''
         if dct and len(tasks.get(dct, [])) == 1:
             tk = tasks[dct][0]
             ok = dct >= 1000
@@ -135,21 +167,42 @@ def main():
                 ok = since >= (bd - datetime.timedelta(days=3)).isoformat()
             ow = growth_guide.series_owner(n)   # Alex_DCT#009 or CS-victor [DCT#011] is not Santi's V9 / V11 task
             if ow and ow != '?' and ow != (tk.get('cs') or '').lower(): ok = False
+            if re.match(r'\s*Alex_', n, re.I) and (tk.get('cs') or '').lower() != 'alex': ok = False   # Alex's own numbers collide with old tasks
             if ok and (tk.get('cs') or tk.get('editor')):
                 hint = {'cs': tk.get('cs') or '', 'ed': tk.get('editor') or '', 'url': tk.get('url') or ''}
         g = growth_guide.credit_for(n, dct, since, gg_credit, tasks)
+        static = is_static(n, home or any_set or '', ckey[n], tname, m)
+        if static and not (hint and hint.get('cs')) and not sc[0]:
+            # Statics (Santi, 15 Dec): every static gets the CS who briefed it. Ads named 1, 2, TEMPLATE# sit in a set like
+            # "[DCT#597] ...CS-Richard" that the number check above skips, so take the CS from any of its sets, then the
+            # growth guide row of the set's own DCT.
+            for _, s in sorted(((sp, s) for s, sp in sets.items()), reverse=True):
+                if s and set_credit(s)[0]: sc = (set_credit(s)[0], sc[1] or set_credit(s)[1]); break
+            if not sc[0] and not (g and g[0]):
+                sd = set_dct(home or any_set or '')
+                g2 = gg_credit.get(sd) if sd else None
+                if g2 and g2[0]: g = g2
         rows.append({
             'ad': n, 'set': home or any_set or '', 'key': key, 'mixed': not home and bool(any_set),
             'spend': round(t['s'], 2), 'rev': round(t['r'], 2), 'pur': t['p'],
             'roas': round(t['r'] / t['s'], 2) if t['s'] else 0,
             'since': since, 'last': last.get(n), 'on': (m.get('active') or 0) > 0 if 'active' in m else None,
-            'verdict': v, 'peak': round(info['peak_share'], 3),
+            'verdict': v, 'ad_verdict': v_ad, 'concept': ckey[n], 'lander': page_of(n, home or any_set or ''), 'peak': round(info['peak_share'], 3),
             'thumb': (m.get('thumb') or m.get('thumb_src') or '') if t['s'] >= 100 else '',
             'cu': hint, 'sn': {'cs': sc[0], 'ed': sc[1]} if any(sc) else None,
             'sdct': set_dct(home or any_set or ''),
             'gg': {'cs': g[0], 'ed': g[1], 'dct': dct} if g else None,
             'ggx': gg_conf.get(dct) if dct and dct in gg_conf and not growth_guide.OWN_SERIES.search(n) else None,
+            'static': static,
         })
+    # Statics copied into other sets ("5 - Copy 2" in Zombie6) take the CS of the original ad (Santi, 15 Dec)
+    csof = lambda r: ((r['cu'] or {}).get('cs') or (r['sn'] or {}).get('cs') or (r['gg'] or {}).get('cs') or '')
+    by_name = {r['ad']: r for r in rows}
+    for r in rows:
+        if not r['static'] or csof(r): continue
+        base = re.sub(r'(\s*-\s*Copy(\s*\d+)?)+\s*$', '', r['ad'], flags=re.I)
+        o = by_name.get(base)
+        if o and o is not r and csof(o): r['sn'] = {'cs': csof(o), 'ed': ''}
     # how many ads share each key, so the page can say "credit for the whole ad set (3 ads)"
     cnt = collections.Counter(keymap.values())
     for r in rows: r['n'] = cnt[r['key']]
@@ -161,11 +214,14 @@ def main():
     json.dump({'generated_at': res['generated_at'], 'map': {k: v for k, v in keymap.items() if v != k},
                'set_credit': {r['ad']: [r['sn']['cs'], r['sn']['ed']] for r in rows if r['sn']},
                'set_dct': {r['ad']: r['sdct'] for r in rows if r['sdct'] is not None},
+               'set_concept': {r['ad']: r['concept'] for r in rows if set_concept(r['set'] or '')},
                'guide_credit': {r['ad']: [r['gg']['cs'], r['gg']['ed']] for r in rows if r['gg']},
-               'clickup_credit': {r['ad']: [r['cu']['cs'], r['cu']['ed']] for r in rows if r['cu']}},
+               'static': sorted(r['ad'] for r in rows if r['static']),
+               'clickup_credit': {r['ad']: [r['cu']['cs'], r['cu']['ed']] for r in rows if r['cu']}},   # CS = maker on statics (Santi, 15 Dec)
               open(os.path.join(os.path.dirname(os.path.abspath(out)), 'credit_map.json'), 'w'), separators=(',', ':'))
     vc = collections.Counter(r['verdict'] for r in rows)
     print('growth guide:', len(gg_credit), 'DCT numbers credited,', len(gg_conf), 'conflicting;', sum(1 for r in rows if r['gg']), 'ads get a growth guide credit')
+    print('statics:', sum(1 for r in rows if r['static']), 'ads,', round(sum(r['spend'] for r in rows if r['static'])), 'spend')
     print(out, len(rows), 'ads', sum(1 for r in rows if r['key'].startswith('set:')), 'keyed by ad set', dict(vc))
 
 if __name__ == '__main__':
