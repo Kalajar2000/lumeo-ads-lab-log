@@ -49,7 +49,7 @@ function credit(row) {
     else out[f] = {v: '', from: ''};
   }
   // Statics (Santi, 15 Dec): the CS who briefed it also made it, so an empty or "no editor" credit takes the CS.
-  if (row.static && out.cs.v && (!out.ed.v || /^none$/i.test(out.ed.v))) out.ed = {v: out.cs.v, from: 'static'};
+  if (row.static && out.cs.v) out.ed = {v: out.cs.v, from: 'static'};   // always, even over an editor pick
   return out;
 }
 /* Verdict shown: one set by hand on this page wins over the computed one. */

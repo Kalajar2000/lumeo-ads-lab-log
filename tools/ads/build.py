@@ -349,7 +349,7 @@ def enrich(c, manual, queue, cu):
         if m.get(f) and m[f] != 'untagged': tag[f] = m[f]
     if m.get('src'): tag['src'] = [m['src']] + [s for s in tag['src'] if s.startswith('Brief') or s == 'ClickUp']
     if not tag['avatar'] and tag['angle']: tag['avatar'] = AVATAR_FROM_ANGLE.get(tag['angle'])
-    if (tag['format'] or '').startswith('static') and tag['cs'] and not tag['editor']:
+    if (tag['format'] or '').startswith('static') and tag['cs']:
         tag['editor'] = tag['cs']   # statics: the CS who briefed it also made it (Santi, 15 Dec)
     tag['src'] = '; '.join(dict.fromkeys(tag['src']))
     return tag
