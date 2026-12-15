@@ -168,6 +168,17 @@ def main():
             if ok and (tk.get('cs') or tk.get('editor')):
                 hint = {'cs': tk.get('cs') or '', 'ed': tk.get('editor') or '', 'url': tk.get('url') or ''}
         g = growth_guide.credit_for(n, dct, since, gg_credit, tasks)
+        static = is_static(n, home or any_set or '', ckey[n], tname, m)
+        if static and not (hint and hint.get('cs')) and not sc[0]:
+            # Statics (Santi, 15 Dec): every static gets the CS who briefed it. Ads named 1, 2, TEMPLATE# sit in a set like
+            # "[DCT#597] ...CS-Richard" that the number check above skips, so take the CS from any of its sets, then the
+            # growth guide row of the set's own DCT.
+            for _, s in sorted(((sp, s) for s, sp in sets.items()), reverse=True):
+                if s and set_credit(s)[0]: sc = (set_credit(s)[0], sc[1] or set_credit(s)[1]); break
+            if not sc[0] and not (g and g[0]):
+                sd = set_dct(home or any_set or '')
+                g2 = gg_credit.get(sd) if sd else None
+                if g2 and g2[0]: g = g2
         rows.append({
             'ad': n, 'set': home or any_set or '', 'key': key, 'mixed': not home and bool(any_set),
             'spend': round(t['s'], 2), 'rev': round(t['r'], 2), 'pur': t['p'],
@@ -179,8 +190,16 @@ def main():
             'sdct': set_dct(home or any_set or ''),
             'gg': {'cs': g[0], 'ed': g[1], 'dct': dct} if g else None,
             'ggx': gg_conf.get(dct) if dct and dct in gg_conf and not growth_guide.OWN_SERIES.search(n) else None,
-            'static': is_static(n, home or any_set or '', ckey[n], tname, m),
+            'static': static,
         })
+    # Statics copied into other sets ("5 - Copy 2" in Zombie6) take the CS of the original ad (Santi, 15 Dec)
+    csof = lambda r: ((r['cu'] or {}).get('cs') or (r['sn'] or {}).get('cs') or (r['gg'] or {}).get('cs') or '')
+    by_name = {r['ad']: r for r in rows}
+    for r in rows:
+        if not r['static'] or csof(r): continue
+        base = re.sub(r'(\s*-\s*Copy(\s*\d+)?)+\s*$', '', r['ad'], flags=re.I)
+        o = by_name.get(base)
+        if o and o is not r and csof(o): r['sn'] = {'cs': csof(o), 'ed': ''}
     # how many ads share each key, so the page can say "credit for the whole ad set (3 ads)"
     cnt = collections.Counter(keymap.values())
     for r in rows: r['n'] = cnt[r['key']]

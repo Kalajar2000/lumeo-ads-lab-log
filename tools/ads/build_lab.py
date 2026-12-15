@@ -198,7 +198,7 @@ def main():
                 if fam == 'static' and fmt not in STATIC: fmt = 'static-image'
                 if fam == 'video' and fmt in STATIC: fmt = 'video'
                 family = fam
-        if family == 'static' and t.get('cs') and (not t.get('editor') or t.get('editor') == 'none'):
+        if family == 'static' and t.get('cs'):
             t['editor'] = t['cs']   # statics: the CS who briefed it also made it (Santi, 15 Dec)
         rec = dict(
             key=c['key'], spend=round(c['spend'], 2), revenue=round(c['rev'], 2), roas=round(c['roas'], 3),
