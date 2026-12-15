@@ -37,6 +37,8 @@ def parse_dct(n):
     return None
 
 def concept(n):
+    m = re.match(r'\s*S(\d{1,4})_V\d', n)   # S1110_V2: static series, its own numbers (one ad set per S task)
+    if m: return 'S' + m.group(1)
     d = parse_dct(n)
     return d if d is not None else 'name:' + n.strip().lower()
 
@@ -161,6 +163,7 @@ def main():
             ok = dct >= 1000
             if not ok and tk.get('created') and since:
                 ok = since >= (datetime.datetime.fromtimestamp(int(tk['created']) / 1000, datetime.timezone.utc).date() - datetime.timedelta(days=3)).isoformat()
+            if re.match(r'\s*Alex_', n, re.I) and (tk.get('cs') or '').lower() != 'alex': ok = False   # Alex's own numbers collide with old tasks
             if ok and (tk.get('cs') or tk.get('editor')):
                 hint = {'cs': tk.get('cs') or '', 'ed': tk.get('editor') or '', 'url': tk.get('url') or ''}
         g = growth_guide.credit_for(n, dct, since, gg_credit, tasks)

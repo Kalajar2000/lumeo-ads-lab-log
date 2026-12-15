@@ -24,6 +24,7 @@ def set_credit(name):
     if not cs:   # "ED-Daly/Richard" or "ED-Hamid//Joel": a bare name right after the ED token is the CS
         m = re.search(r'ED-[A-Za-z]+/{1,2}([A-Za-z]+)\b(?!-)', n)
         if m and m.group(1).lower() in PEOPLE: cs = PEOPLE[m.group(1).lower()]
+    if not cs and re.match(r'\s*Alex_', n, re.I): cs = 'Alex'   # Alex's own series (Alex_DCT#017...), the natives (Santi, 15 Dec)
     if cs == 'none': cs = ''
     return cs, ed
 
