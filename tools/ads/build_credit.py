@@ -152,6 +152,7 @@ def main():
         named = [s for s in ([home] if home else []) + [s for _, s in sorted(((sp, s) for s, sp in sets.items()), reverse=True)]
                  if s and any(set_credit(s)) and (s == home or (set_dct(s) is not None and set_dct(s) == parse_dct(n)))]
         sc = set_credit(named[0]) if named else ('', '')
+        if not any(sc) and re.match(r'\s*Alex_', n, re.I): sc = set_credit(n)   # Alex_ ad copied into a mixed set (LP Champion)
         v, info = cverdict[ckey[n]]
         v_ad = verdict(weeks[n], acct_weeks, t)[0]
         m = media.get(n) or {}
