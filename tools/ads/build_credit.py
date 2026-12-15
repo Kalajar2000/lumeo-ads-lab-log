@@ -80,7 +80,8 @@ def is_static(n, aset, ckey, task_name, m):
     Otherwise, when nothing names it a video, Meta's own flag: a thumbnail and no video."""
     aset = aset or ''
     if str(ckey).startswith('VS-') or re.match(r'\s*S\d{1,4}_W\d', aset) or re.match(r'S\d{1,4}_W\d', task_name or ''): return True
-    if re.search(r'F-static', aset, re.I): return True
+    if re.search(r'F-(static|image|still|carousel|meme|comic|\d+-panel|panel)', aset, re.I): return True
+    if re.search(r'_F-(static|image|carousel|meme|comic|\d+-panel)', task_name or '', re.I): return True
     if re.match(r'\s*V\d{1,4}_W\d', aset) or VIDEO_F.search(aset) or re.match(r'V\d{1,4}_W\d', task_name or ''): return False
     return bool(m.get('thumb_src') or m.get('thumb')) and not m.get('video_id') and not m.get('video_src')
 
@@ -158,6 +159,8 @@ def main():
         m = media.get(n) or {}
         since = min([x for x in (first.get(n), early.get(n)) if x], default=None)
         dct = parse_dct(n); hint = None
+        sd = set_dct(home or any_set or '')
+        if sd and sd >= 1000 and (parse_dct(n) or 0) < 100 and not re.search(r'DCT|^\s*[VS]\d', n, re.I): dct = sd   # ads "5", "10" in [DCT#1035SL] are variants of ClickUp task S1035
         tname = tasks[dct][0].get('name', '') if dct and len(tasks.get(dct, [])) == 1 else ''
         if dct and len(tasks.get(dct, [])) == 1:
             tk = tasks[dct][0]
