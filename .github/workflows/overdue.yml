@@ -36,7 +36,7 @@ jobs:
           python-version: '3.12'
       - name: Ping overdue tasks
         env:
-          CLICKUP_TOKEN: ${{ secrets.CLICKUP_TOKEN }}
+          CLICKUP_TOKEN: ${{ secrets.CLICKUP_TOKEN || secrets.CLICKUPLUMEO }}
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
           FORCE: ${{ inputs.force && '1' || '0' }}
