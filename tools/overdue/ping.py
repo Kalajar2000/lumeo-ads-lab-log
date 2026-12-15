@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Daily Discord pings for the Lumeo Creative Forge list.
+"""Daily overdue and stuck pings for the Lumeo Creative Forge list, in Slack #lumeo-editing.
 
-Each day it posts one Discord message (channel webhook) that @mentions each assignee with
-their tasks that are either:
+Each day it tags each task's assignees (the CS and the editor) on their tasks that are either:
   - overdue: the due day has passed, or
   - slow: sitting in the same status for longer than that status allows (STAGE_LIMITS),
     e.g. "V560 video - editing, 5d in this stage, 3d past due".
@@ -12,9 +11,18 @@ automations, not here.
 Days in status come from ClickUp's time-in-status API (Total time in Status ClickApp);
 if that is off, from the "Stage Entered" date field.
 
+Slack: with SLACK_BOT_TOKEN + SLACK_EDITING_CHANNEL every task gets its own thread in
+#lumeo-editing, started with the task's full ClickUp name (V1300_W50_...), and each day's ping is
+a reply in that thread that tags the CS and editor. A short summary goes in the channel. With only
+SLACK_EDITING_WEBHOOK it posts one message, no threads. Old Discord mode is used only when no
+Slack secret is set.
+
 Env:
-  CLICKUP_TOKEN    ClickUp personal API token (pk_...)
-  DISCORD_WEBHOOK  Discord channel webhook URL
+  CLICKUP_TOKEN          ClickUp personal API token (pk_...)
+  SLACK_BOT_TOKEN        Slack bot token (xoxb-..., chat:write), with
+  SLACK_EDITING_CHANNEL  channel id of #lumeo-editing (C...)
+  SLACK_EDITING_WEBHOOK  or a #lumeo-editing webhook URL instead (no threads)
+  DISCORD_WEBHOOK        old Discord channel webhook (fallback)
   DRY_RUN=1        print the message, post nothing
   FORCE=1          post even if today's message was already sent
 
@@ -30,6 +38,9 @@ import urllib.request
 import urllib.error
 from datetime import datetime
 from zoneinfo import ZoneInfo
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "slack"))
+from slack import Slack, mention, link  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIST_ID = "1100330000174593"          # Creative Forge
@@ -189,6 +200,57 @@ def post_discord(chunks, mention_ids):
         time.sleep(1)
 
 
+def row_bits(row):
+    t, status, in_status, late = row
+    bits = [status]
+    if in_status is not None:
+        bits.append(f"{in_status}d in this stage")
+    if late:
+        bits.append(f"{late}d past due")
+    return ", ".join(bits)
+
+
+def row_people(row, people):
+    out = []
+    for a in row[0].get("assignees", []):
+        p = people.get(str(a["id"])) or {"name": a.get("username") or str(a["id"])}
+        out.append(p)
+    return out
+
+
+def post_slack(sl, rows, people, state, now):
+    """One thread per task (parent = full ClickUp name), daily ping as a reply tagging CS + editor."""
+    threads = state.setdefault("slack_threads", {})
+    score = lambda r: max(r[3] or 0, (r[2] or 0) - stage_limit(r[1]))  # noqa: E731
+    rows = sorted(rows, key=score, reverse=True)
+    counts = {}
+    for r in rows:
+        for p in row_people(r, people) or [{"name": "No assignee"}]:
+            counts[mention(p)] = counts.get(mention(p), 0) + 1
+    who = ", ".join(f"{m} ({n})" for m, n in sorted(counts.items(), key=lambda kv: -kv[1]))
+    head = (f"*ClickUp check, {now:%a %d %b}*: {len(rows)} tasks are past due or stuck too long in one stage. "
+            f"Each one has its own thread, move them forward today or fix the due date if it's wrong.\n{who}")
+    if not sl.threads:   # webhook: one message with every task listed
+        lines = [f"- {link(r[0]['url'], short_name(r[0]))} {row_bits(r)} "
+                 f"{' '.join(mention(p) for p in row_people(r, people))}" for r in rows]
+        text = head + "\n\n" + "\n".join(lines)
+        for i in range(0, len(text), 3500):
+            sl.post(text[i:i + 3500])
+        return
+    sl.post(head)
+    for r in rows:
+        t = r[0]
+        ts = (threads.get(t["id"]) or {}).get("ts")
+        if not ts:
+            ts = sl.post(f"*{t['name']}*\n{link(t['url'], 'Open in ClickUp')}")
+        tags = " ".join(mention(p) for p in row_people(r, people)) or "No assignee"
+        sl.post(f"{tags} this one is {row_bits(r)}. Can you move it forward today?", thread_ts=ts)
+        threads[t["id"]] = {"ts": ts, "name": t["name"], "last": now.date().isoformat()}
+    # forget threads not pinged for 60 days so state.json stays small
+    for tid in [k for k, v in threads.items() if (now.date() - datetime.fromisoformat(v["last"]).date()).days > 60]:
+        del threads[tid]
+
+
 def main():
     dry = os.environ.get("DRY_RUN") == "1"
     force = os.environ.get("FORCE") == "1"
@@ -210,15 +272,21 @@ def main():
                        if people.get(str(a["id"]), {}).get("discord")}
         print("\n---\n".join(chunks))
         if not dry:
-            post_discord(chunks, mention_ids)
+            sl = Slack("SLACK_EDITING_CHANNEL", "SLACK_EDITING_WEBHOOK")
+            if sl.ready:
+                post_slack(sl, rows, people, state, now)
+            else:
+                post_discord(chunks, mention_ids)
     if not dry:
         state["last_post"] = today
         json.dump(state, open(state_path, "w"), indent=1, sort_keys=True)
 
 
 if __name__ == "__main__":
-    need = ("CLICKUP_TOKEN",) if os.environ.get("DRY_RUN") == "1" else ("CLICKUP_TOKEN", "DISCORD_WEBHOOK")
-    for k in need:
-        if not os.environ.get(k):
-            sys.exit(f"Missing {k}. Add it under the repo's Settings > Secrets and variables > Actions.")
+    if not os.environ.get("CLICKUP_TOKEN"):
+        sys.exit("Missing CLICKUP_TOKEN. Add it under the repo's Settings > Secrets and variables > Actions.")
+    has_slack = (os.environ.get("SLACK_BOT_TOKEN") and os.environ.get("SLACK_EDITING_CHANNEL")) \
+        or os.environ.get("SLACK_EDITING_WEBHOOK")
+    if os.environ.get("DRY_RUN") != "1" and not has_slack and not os.environ.get("DISCORD_WEBHOOK"):
+        sys.exit("Missing Slack secrets: SLACK_BOT_TOKEN + SLACK_EDITING_CHANNEL (or SLACK_EDITING_WEBHOOK).")
     main()
