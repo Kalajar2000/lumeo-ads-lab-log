@@ -162,8 +162,11 @@ def main():
         if dct and len(tasks.get(dct, [])) == 1:
             tk = tasks[dct][0]
             ok = dct >= 1000
-            if not ok and tk.get('created') and since:
-                ok = since >= (datetime.datetime.fromtimestamp(int(tk['created']) / 1000, datetime.timezone.utc).date() - datetime.timedelta(days=3)).isoformat()
+            bd = growth_guide.brief_date(tk)
+            if not ok and bd and since:
+                ok = since >= (bd - datetime.timedelta(days=3)).isoformat()
+            ow = growth_guide.series_owner(n)   # Alex_DCT#009 or CS-victor [DCT#011] is not Santi's V9 / V11 task
+            if ow and ow != '?' and ow != (tk.get('cs') or '').lower(): ok = False
             if re.match(r'\s*Alex_', n, re.I) and (tk.get('cs') or '').lower() != 'alex': ok = False   # Alex's own numbers collide with old tasks
             if ok and (tk.get('cs') or tk.get('editor')):
                 hint = {'cs': tk.get('cs') or '', 'ed': tk.get('editor') or '', 'url': tk.get('url') or ''}
@@ -213,7 +216,8 @@ def main():
                'set_dct': {r['ad']: r['sdct'] for r in rows if r['sdct'] is not None},
                'set_concept': {r['ad']: r['concept'] for r in rows if set_concept(r['set'] or '')},
                'guide_credit': {r['ad']: [r['gg']['cs'], r['gg']['ed']] for r in rows if r['gg']},
-               'static': sorted(r['ad'] for r in rows if r['static'])},   # CS = maker on statics (Santi, 15 Dec)
+               'static': sorted(r['ad'] for r in rows if r['static']),
+               'clickup_credit': {r['ad']: [r['cu']['cs'], r['cu']['ed']] for r in rows if r['cu']}},   # CS = maker on statics (Santi, 15 Dec)
               open(os.path.join(os.path.dirname(os.path.abspath(out)), 'credit_map.json'), 'w'), separators=(',', ':'))
     vc = collections.Counter(r['verdict'] for r in rows)
     print('growth guide:', len(gg_credit), 'DCT numbers credited,', len(gg_conf), 'conflicting;', sum(1 for r in rows if r['gg']), 'ads get a growth guide credit')

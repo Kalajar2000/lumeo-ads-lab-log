@@ -1,6 +1,6 @@
 """CS / editor per DCT number from the growth guide sheet (Ad Roadmap tab, column F "AUTHOR", e.g. "Joel + Daly").
-Joel pointed us to it on 4 Dec 2026. The daily workflow downloads the tab as CSV to raw/growth_guide.csv (the sheet is
-link-shared); if the download fails, the last committed copy is used.
+Joel pointed us to it on 4 Dec 2026. Santi: a one-time source, so raw/growth_guide.csv is a frozen copy of the tab
+taken 4 Dec 2026 and is not downloaded again. New ads get credit from ClickUp, picks and ad set names.
 
 Rules (Santi: credits only from real sources, no loose matching):
   - "Joel + Daly", "Richard+techkid", "Richard_Hamid", "Suleiman (+Daly)" -> CS, editor. "Joel" alone -> CS only, editor unknown.
@@ -20,6 +20,17 @@ ALIAS = {'joel': 'Joel', 'richard': 'Richard', 'ricahrd': 'Richard', 'rich': 'Ri
          'techkidd': 'techkidd', 'ibad': 'Ibaad', 'ibaad': 'Ibaad', 'marcos': 'Marcos', 'eren': 'Eren', 'joe': 'Joe'}
 
 OWN_SERIES = re.compile(r'^\s*(SAN_|SANTI|S_DCT|ALEX_|JKX|BFCM|W\d+_DCT|V\d+_W\d)|CS-[a-z]|trybe=|_Lumeo', re.I)
+
+def series_owner(name):
+    """CS whose own numbering an ad name uses ('santi', 'alex', 'victor', 'joel'), '?' for an own series with no known owner, '' for the shared series."""
+    n = name or ''
+    if re.match(r'^\s*(SAN_|SANTI|S_DCT)', n, re.I): return 'santi'
+    if re.match(r'^\s*ALEX_', n, re.I): return 'alex'
+    m = re.search(r'CS-([a-z]+)', n, re.I)
+    if m: return m.group(1).lower()
+    if re.match(r'^\s*JKX', n, re.I): return 'joel'
+    if OWN_SERIES.search(n): return '?'
+    return ''
 
 def _person(s):
     return ALIAS.get(re.sub(r'[^a-z]', '', (s or '').lower()))
@@ -63,15 +74,21 @@ def load(path=CSV):
         ok[d] = (css.pop(), eds.pop() if eds else '')
     return ok, conf, bad
 
-def _brief_date(t):
-    ms = t.get('started') or t.get('created')
-    if not ms: return None
-    return datetime.datetime.fromtimestamp(int(ms) / 1000, datetime.timezone.utc).date()
+def brief_date(t):
+    """Same rule as the scorecard (app.js briefDate): Started date, else the Monday of the _W<week>_ in the task name, else Created.
+    Created alone is late for tasks rebuilt from the Brief Queue on 2 Dec."""
+    if t.get('started'): return datetime.datetime.fromtimestamp(int(t['started']) / 1000, datetime.timezone.utc).date()
+    m = re.search(r'_W(\d{1,2})_', t.get('name') or '')
+    if m:
+        y = datetime.datetime.fromtimestamp(int(t.get('created') or 0) / 1000, datetime.timezone.utc).year if t.get('created') else datetime.date.today().year
+        return datetime.date.fromisocalendar(y, int(m.group(1)), 1)
+    if t.get('created'): return datetime.datetime.fromtimestamp(int(t['created']) / 1000, datetime.timezone.utc).date()
+    return None
 
 def credit_for(name, dct, since, credit, tasks):
     """Growth guide credit for one ad -> (cs, ed) or None. tasks = {dct: [ClickUp tasks]}, since = first spend day (iso)."""
     if not dct or dct not in credit or OWN_SERIES.search(name or ''): return None
     for t in tasks.get(dct, []):
-        b = _brief_date(t)
+        b = brief_date(t)
         if not b or not since or since >= (b - datetime.timedelta(days=3)).isoformat(): return None
     return credit[dct]
