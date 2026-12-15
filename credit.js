@@ -48,6 +48,8 @@ function credit(row) {
     else if (norm(gg[f])) out[f] = {v: norm(gg[f]), from: 'guide'};
     else out[f] = {v: '', from: ''};
   }
+  // Statics (Santi, 15 Dec): the CS who briefed it also made it, so an empty or "no editor" credit takes the CS.
+  if (row.static && out.cs.v && (!out.ed.v || /^none$/i.test(out.ed.v))) out.ed = {v: out.cs.v, from: 'static'};
   return out;
 }
 /* Verdict shown: one set by hand on this page wins over the computed one. */
@@ -117,7 +119,7 @@ function picker(row, f, c) {
   }
   const team = f === 'cs' ? CS : ED;
   const known = team.some(([v]) => v === cur.v) || (f === 'ed' && cur.v === 'none');
-  let h = `<select data-key="${esc(row.key)}" data-f="${f}" aria-label="${f === 'cs' ? 'CS' : 'Editor'} for ${esc(row.ad)}" class="${cur.v ? '' : 'empty'}" title="${cur.from === 'set' ? 'From the ad set name. Pick to change it.' : cur.from === 'guide' ? 'From the growth guide sheet (DCT ' + (row.gg && row.gg.dct) + '). Pick to change it.' : ''}">`;
+  let h = `<select data-key="${esc(row.key)}" data-f="${f}" aria-label="${f === 'cs' ? 'CS' : 'Editor'} for ${esc(row.ad)}" class="${cur.v ? '' : 'empty'}" title="${cur.from === 'set' ? 'From the ad set name. Pick to change it.' : cur.from === 'guide' ? 'From the growth guide sheet (DCT ' + (row.gg && row.gg.dct) + '). Pick to change it.' : cur.from === 'static' ? 'Static: the CS who briefed it also made it. Pick to change it.' : ''}">`;
   h += `<option value="">Pick…</option>`;
   h += team.map(([v, l]) => `<option value="${esc(v)}"${v === cur.v ? ' selected' : ''}>${esc(l)}</option>`).join('');
   if (f === 'ed') h += `<option value="none"${cur.v === 'none' ? ' selected' : ''}>No editor</option>`;
@@ -125,6 +127,7 @@ function picker(row, f, c) {
   h += `<option value="__other">Other (type a name)…</option></select>`;
   if (cur.from === 'set') h += `<div class="from">from ad set name</div>`;
   if (cur.from === 'guide') h += `<div class="from">from growth guide</div>`;
+  if (cur.from === 'static') h += `<div class="from">static: CS made it</div>`;
   if (!cur.v && f === 'cs' && row.ggx) h += `<div class="from" title="The growth guide lists this DCT number more than once with different people, so it gives no credit.">growth guide disagrees: ${esc(row.ggx.join(' / '))}</div>`;
   return h;
 }
