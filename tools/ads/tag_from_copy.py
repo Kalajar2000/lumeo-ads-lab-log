@@ -30,9 +30,9 @@ BODY = {
  16: ('failed', 'faded-firehose', 'medium', '800 refund requests came from fakes'),
  21: ('failed', 'faded-firehose', 'medium', 'refund warning: fakes, not real customers'),
  43: ('failed', 'amplifier', 'medium', "'stop buying five products', the stack in 2 gummies"),
- 10: ('size', 'amplifier', 'high', "'28 years telling men size gains were impossible'"),
- 18: ('size', 'amplifier', 'high', "'28 years telling men size gains were impossible'"),
- 51: ('size', 'amplifier', 'medium', 'clinical doses day-by-day, blood flow and fullness'),
+ 10: ('girth', 'amplifier', 'high', "'28 years telling men size gains were impossible'"),
+ 18: ('girth', 'amplifier', 'high', "'28 years telling men size gains were impossible'"),
+ 51: ('girth', 'amplifier', 'medium', 'clinical doses day-by-day, blood flow and fullness'),
  23: ('medical', 'faded-firehose', 'high', 'husband on TRT tells his doctor about dribbles'),
  41: ('medical', 'faded-firehose', 'high', "'got the snip and now there's barely anything there'"),
  24: ('age', 'faded-firehose', 'high', "'after 35, seminal volume drops every single year'"),
@@ -65,10 +65,10 @@ BODY = {
  28: ('gummy', 'the-partner', 'high', "woman voice: 'I tasted the difference, get these for your man'"),
 }
 # headline index -> angle that wins over the body when the headline is specific
-HEAD = {7: ('size', 'amplifier', "headline 'Every Inch Counts. Stretch Her Out Today.'"),
+HEAD = {7: ('girth', 'amplifier', "headline 'Every Inch Counts. Stretch Her Out Today.'"),
         23: ('medical', 'faded-firehose', "headline '6ft Ropes, Even After A Vasectomy'"),
         14: ('mechanism', 'amplifier', "headline 'Four Markers. Most Men Know None Of Them'")}
-AV_FOR_ANGLE = {'size': 'amplifier', 'offer': None, 'failed': 'faded-firehose', 'medical': 'faded-firehose', 'age': 'faded-firehose',
+AV_FOR_ANGLE = {'girth': 'amplifier', 'offer': None, 'failed': 'faded-firehose', 'medical': 'faded-firehose', 'age': 'faded-firehose',
                 'her': 'partner-pleaser', 'hard': 'partner-pleaser', 'gummy': None, 'taste': None, 'timeline': None, 'proof': None, 'curiosity': None}
 
 def main(lab_path, out_path):

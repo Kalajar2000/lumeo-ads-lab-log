@@ -23,6 +23,10 @@ const toast = (m, ms) => { const t = $('#toast'); t.textContent = m; t.classList
 let C, PICKS = {};
 try { C = await (await fetch('credit.json?t=' + Date.now())).json(); }
 catch (e) { $('#count').textContent = 'Could not load the ad list. Refresh in a minute.'; return; }
+// Angle per concept from the lab (lab.json, rebuilt by the same daily workflow). Girth added 15 Dec.
+const ANGLE = {}, ALABEL = {volume: 'Volume', her: 'Her reaction', age: 'Age / decline', hard: 'Harder / stamina', medical: 'Medical', failed: 'Failed solutions', mechanism: 'Mechanism', timeline: 'Timeline', offer: 'Offer', gummy: 'Gummy', proof: 'Proof', curiosity: 'Curiosity', taste: 'Taste', girth: 'Girth', benefits: 'Benefits'};
+try { const L = await (await fetch('lab.json?t=' + Date.now())).json(); for (const c of L.concepts || []) if (c.angle && c.angle !== 'untagged') ANGLE[c.key] = c.angle; } catch (e) {}
+const angleOf = r => (r.concept && ANGLE[r.concept]) || '';
 
 async function loadPicks() {
   try { const r = await fetch(PICKS_API, {headers:{Accept:'application/vnd.github.raw+json'}, cache:'no-store'}); if (!r.ok) throw 0; return await r.json(); }
@@ -44,6 +48,8 @@ function credit(row) {
     else if (norm(gg[f])) out[f] = {v: norm(gg[f]), from: 'guide'};
     else out[f] = {v: '', from: ''};
   }
+  // Statics (Santi, 15 Dec): the CS who briefed it also made it, so an empty or "no editor" credit takes the CS.
+  if (row.static && out.cs.v && (!out.ed.v || /^none$/i.test(out.ed.v))) out.ed = {v: out.cs.v, from: 'static'};
   return out;
 }
 /* Verdict shown: one set by hand on this page wins over the computed one. */
@@ -71,14 +77,18 @@ const splitOf = r => { const c = r.concept && PAGES[r.concept]; if (!c) return n
   const opts = Object.keys(seen).sort((a, b) => seen[b] - seen[a]);
   $('#fPage').innerHTML = '<option value="">All</option><option value="__split">Same creative on 2+ pages</option>' +
     opts.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('') + '<option value="__none">No page code</option>';
+  const an = {}; ROWS.forEach(r => { const a = angleOf(r); if (a) an[a] = (an[a] || 0) + (r.spend || 0); });
+  $('#fAng').innerHTML = '<option value="">All</option>' + Object.keys(an).sort((a, b) => (b === 'girth') - (a === 'girth') || an[b] - an[a]).map(a => `<option value="${esc(a)}">${esc(ALABEL[a] || a)}</option>`).join('') + '<option value="__none">No angle tag</option>';
 })();
 function filtered() {
-  const q = $('#q').value.trim().toLowerCase(), pg = $('#fPage').value, on = $('#fOn').value, cr = $('#fCred').value, ver = $('#fVer').value, min = +$('#fMin').value;
+  const q = $('#q').value.trim().toLowerCase(), ang = $('#fAng').value, pg = $('#fPage').value, on = $('#fOn').value, cr = $('#fCred').value, ver = $('#fVer').value, min = +$('#fMin').value;
   return ROWS.filter(r => {
     if (r.spend < min) return false;
     if (on === 'on' && !r.on) return false;
     if (on === 'off' && r.on) return false;
     if (ver && verdictOf(r) !== ver) return false;
+    if (ang === '__none' && angleOf(r)) return false;
+    if (ang && ang !== '__none' && angleOf(r) !== ang) return false;
     if (pg === '__split' && !splitOf(r)) return false;
     if (pg === '__none' && pageOf(r)) return false;
     if (pg && pg[0] !== '_' && pageOf(r) !== pg) return false;
@@ -109,7 +119,7 @@ function picker(row, f, c) {
   }
   const team = f === 'cs' ? CS : ED;
   const known = team.some(([v]) => v === cur.v) || (f === 'ed' && cur.v === 'none');
-  let h = `<select data-key="${esc(row.key)}" data-f="${f}" aria-label="${f === 'cs' ? 'CS' : 'Editor'} for ${esc(row.ad)}" class="${cur.v ? '' : 'empty'}" title="${cur.from === 'set' ? 'From the ad set name. Pick to change it.' : cur.from === 'guide' ? 'From the growth guide sheet (DCT ' + (row.gg && row.gg.dct) + '). Pick to change it.' : ''}">`;
+  let h = `<select data-key="${esc(row.key)}" data-f="${f}" aria-label="${f === 'cs' ? 'CS' : 'Editor'} for ${esc(row.ad)}" class="${cur.v ? '' : 'empty'}" title="${cur.from === 'set' ? 'From the ad set name. Pick to change it.' : cur.from === 'guide' ? 'From the growth guide sheet (DCT ' + (row.gg && row.gg.dct) + '). Pick to change it.' : cur.from === 'static' ? 'Static: the CS who briefed it also made it. Pick to change it.' : ''}">`;
   h += `<option value="">Pick…</option>`;
   h += team.map(([v, l]) => `<option value="${esc(v)}"${v === cur.v ? ' selected' : ''}>${esc(l)}</option>`).join('');
   if (f === 'ed') h += `<option value="none"${cur.v === 'none' ? ' selected' : ''}>No editor</option>`;
@@ -117,6 +127,7 @@ function picker(row, f, c) {
   h += `<option value="__other">Other (type a name)…</option></select>`;
   if (cur.from === 'set') h += `<div class="from">from ad set name</div>`;
   if (cur.from === 'guide') h += `<div class="from">from growth guide</div>`;
+  if (cur.from === 'static') h += `<div class="from">static: CS made it</div>`;
   if (!cur.v && f === 'cs' && row.ggx) h += `<div class="from" title="The growth guide lists this DCT number more than once with different people, so it gives no credit.">growth guide disagrees: ${esc(row.ggx.join(' / '))}</div>`;
   return h;
 }
@@ -134,7 +145,8 @@ function rowHtml(r) {
   const roasCls = r.roas >= 1.1 ? 'roas-good' : r.roas >= 0.9 ? 'roas-mid' : 'roas-low';
   const scope = r.key.startsWith('set:') ? (r.n > 1 ? ` <em>· credit for all ${r.n} ads in this set</em>` : '') : (r.mixed ? ' <em>· mixed set, credited per ad</em>' : '');
   const set = r.set ? esc(r.set) : 'ad set not pulled yet';
-  const pg = pageOf(r) ? ` <span class="pg" title="Landing page, from the end of the ad set name">${esc(pageOf(r))}</span>` : '';
+  const pg = (pageOf(r) ? ` <span class="pg" title="Landing page, from the end of the ad set name">${esc(pageOf(r))}</span>` : '') +
+    (angleOf(r) ? ` <span class="pg" title="Angle, from the lab">${esc(ALABEL[angleOf(r)] || angleOf(r))}</span>` : '');
   const sp = splitOf(r);
   const split = sp ? `<div class="lsplit" title="Same creative (${esc(r.concept)}) run to more than one page. Spend and ROAS per page, all its ads.">Same creative on ${sp.length} pages: ` +
     sp.map(([p, v]) => `<b>${esc(pageName(p))}</b> ${money(v.s)} · ${v.s ? (v.r / v.s).toFixed(2) : '–'}`).join(' &nbsp;|&nbsp; ') + `</div>` : '';
@@ -171,7 +183,7 @@ function render() {
   document.querySelectorAll('th').forEach(th => { th.classList.toggle('sorted', th.dataset.k === sortK); th.classList.toggle('asc', th.dataset.k === sortK && asc); });
   renderKpis();
 }
-['#q', '#fPage', '#fOn', '#fCred', '#fVer', '#fMin'].forEach(s => $(s).addEventListener('input', () => { limit = 150; render(); }));
+['#q', '#fAng', '#fPage', '#fOn', '#fCred', '#fVer', '#fMin'].forEach(s => $(s).addEventListener('input', () => { limit = 150; render(); }));
 document.querySelectorAll('th[data-k]').forEach(th => th.addEventListener('click', () => {
   const k = th.dataset.k; if (sortK === k) asc = !asc; else { sortK = k; asc = ['ad', 'cs', 'ed', 'verdict', 'on'].includes(k); } render();
 }));
