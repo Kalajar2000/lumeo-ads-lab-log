@@ -6,7 +6,12 @@ name: Rebuild ads data
 # Also runs when Make drops a new raw pull or the builders or tags change.
 on:
   schedule:
+    # GitHub often starts scheduled runs hours late (on 15 Dec the 11:30 run started at 08:49 the next day, so the
+    # page was 3 days behind). Three tries a day, all after the scorecards' daily data lands (~10:05 UTC); a run with
+    # nothing new commits nothing.
+    - cron: '20 10 * * *'
     - cron: '30 11 * * *'
+    - cron: '40 15 * * *'
   push:
     branches: [main]   # not on work branches: there it only builds data nobody uses and can fail on push races
     paths:

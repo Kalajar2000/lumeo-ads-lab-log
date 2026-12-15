@@ -118,6 +118,7 @@ def lander_split(by):
 
 ANGLE_KW = [
   ('medical', r'vasectom|\btrt\b|snip|finasteride|prescription'),
+  ('girth', r'girth|thick|\binch(es)?\b|size ?up|condom'),   # girth angle (Santi, 15 Dec): before her/volume so "+2.3 inches of girth" lands here
   ('offer', r'offer|sale|deadline|bfcm|black ?friday|price|discount|stock|last ?call|subscribe|value|risk ?free'),
   ('failed', r'pill|other brand|counterfeit|scam|\bvs\b|stack|tried|nobody tests|tested ?5|ruined|dont get|do ?not recommend|blue ?pill'),
   ('hard', r'hard|\bed\b|soft|stay ?hard|premature|last ?longer|erect|wood|morning'),
@@ -140,7 +141,8 @@ FORMAT_KW = [
 CU_ANGLE = {'more-is-better':'volume','ropes-not-drops':'volume','measurable-result':'volume','her-reaction':'her','buy-it-for-him':'her',
   'hard-and-lasting':'hard','goes-soft':'hard','blood-flow':'mechanism','the-marker-nobody-checks':'mechanism','decline-not-age':'age','after-35-drop':'age',
   'get-back-what-you-lost':'age','failed-solutions':'failed','diy-stack':'failed','other-brands':'failed','offer':'offer','side-effect':'medical','vasectomy':'medical',
-  'week-by-week':'timeline','taste':'gummy','the-gummy':'gummy'}
+  'week-by-week':'timeline','taste':'gummy','the-gummy':'gummy',
+  'increases-girth':'girth','increase-girth':'girth','girth':'girth','size':'girth'}   # girth angle (Santi, 15 Dec)
 AVATAR_FROM_ANGLE = {'age':'faded-firehose','medical':'faded-firehose','her':'partner-pleaser','hard':'partner-pleaser','volume':'amplifier'}
 
 def kw(text, table):
@@ -196,7 +198,7 @@ def load_clickup():
     cnt = collections.Counter(k for k, _ in keyed)
     return {k: t for k, t in keyed if cnt[k] == 1}
 
-AS_ANGLE = {'size':'size','girth':'size','erection':'hard','lastlonger':'hard','confidence':'hard',
+AS_ANGLE = {'size':'girth','girth':'girth','increasesgirth':'girth','erection':'hard','lastlonger':'hard','confidence':'hard',
  'vasec':'medical','vasectomy':'medical','fin':'medical','finasteride':'medical','prostate':'medical','fertility':'medical','sperm':'medical','trtballs':'medical','fillballs':'medical',
  'fakes':'failed','tierlist':'failed','comparison':'failed','alternative':'failed','scam':'failed','failedsolutions':'failed',
  'impressher':'her','herdesire':'her','herdesires':'her','sexorloads':'her','caught':'her','apology':'her','hyperspermia':'her',
@@ -208,7 +210,23 @@ AS_FORMAT = {'static':'static-image','image':'static-image','timeline':'static-i
 AS_AVATAR = {'partner':'the-partner','dads':'faded-firehose','malevasectomy':'faded-firehose','bph':'faded-firehose','trt':'faded-firehose'}
 
 def adset_tags(name):
+    """Old ad set codes ([DCT#583] P-eros//PE-male//A-girth//F-static) and, since W49, the ClickUp task name on the ad set
+    (S1110_W50_CS-victor_ED-_PE-believes-girth-pleases-partner_A-increases-girth, measurable-result_AW-problem_T-..._F-static)."""
     t = {}
+    n = name or ''
+    if re.match(r'[VS]\d{1,4}_W\d', n):
+        m = re.search(r'_A-([^_]*)', n)
+        if m:
+            angs = [CU_ANGLE.get(a.strip().lower()) for a in m.group(1).split(',')]
+            angs = [a for a in angs if a]
+            if angs: t['angle'] = 'girth' if 'girth' in angs else angs[0]
+        m = re.search(r'_F-([a-z0-9-]+)', n, re.I)
+        if m:
+            f = m.group(1).lower().replace('-', '')
+            if AS_FORMAT.get(f): t['format'] = AS_FORMAT[f]
+        m = re.search(r'_PE-([a-z0-9-]+)', n, re.I)
+        if m and 'girth' in m.group(1).lower(): t['avatar'] = 'increase-girth'
+        return t
     m = re.search(r'/A-([a-z0-9]+)', name or '')
     if m and AS_ANGLE.get(m.group(1)): t['angle'] = AS_ANGLE[m.group(1)]
     m = re.search(r'/F-([a-z0-9]+)', name or '')
@@ -269,9 +287,9 @@ def enrich(c, manual, queue, cu):
     if t and not task_fits(t, c.get('first')): t = None   # old ad that reused a ClickUp number
     if t:
         if t.get('angle'):
-            for a in t['angle'].split(','):
-                a = CU_ANGLE.get(a.strip())
-                if a: tag['angle'] = a; break
+            angs = [CU_ANGLE.get(a.strip()) for a in t['angle'].split(',')]
+            angs = [a for a in angs if a]
+            if angs: tag['angle'] = 'girth' if 'girth' in angs else angs[0]   # girth wins when the task lists it (Santi, 15 Dec)
         if t.get('avatar'): tag['avatar'] = t['avatar']
         if t.get('format'): tag['format'] = t['format'].split(',')[0].strip()
         tag['cs'] = (t.get('cs') or '').title(); tag['editor'] = (t.get('editor') or '')

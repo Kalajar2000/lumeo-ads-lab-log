@@ -9,14 +9,14 @@
   const dshort = (s) => s ? (+s.slice(8, 10)) + ' ' + MON[+s.slice(5, 7) - 1] : '';
 
   const LABEL = {
-    angle: { volume: 'Volume / load size', her: 'Her (partner reaction)', age: 'Age / decline', hard: 'Harder / stamina', medical: 'Medical (vasectomy, Rx, prostate)', failed: 'Failed solutions', mechanism: 'Mechanism', timeline: 'Timeline / results', offer: 'Offer / urgency', gummy: 'Gummy format', proof: 'Proof / reviews', curiosity: 'Curiosity / pattern interrupt', taste: 'Taste', size: 'Size / girth', benefits: 'Product benefits', untagged: 'Not tagged yet' },
+    angle: { volume: 'Volume / load size', her: 'Her (partner reaction)', age: 'Age / decline', hard: 'Harder / stamina', medical: 'Medical (vasectomy, Rx, prostate)', failed: 'Failed solutions', mechanism: 'Mechanism', timeline: 'Timeline / results', offer: 'Offer / urgency', gummy: 'Gummy format', proof: 'Proof / reviews', curiosity: 'Curiosity / pattern interrupt', taste: 'Taste', girth: 'Girth / size', benefits: 'Product benefits', untagged: 'Not tagged yet' },
     format: { 'static-image': 'Static image', 'static-whiteboard': 'Static whiteboard', 'static-native': 'Static native (comment, screenshot)', static: 'Static', native: 'Native', animation: 'Animation (Lego, skeleton, cartoon)', video: 'Video', 'creator-ugc': 'Creator UGC', ugc: 'UGC', 'ai-ugc': 'AI UGC', podcast: 'Podcast clip', 'talking-head': 'Talking head', expert: 'Expert', untagged: 'Not tagged yet' },
-    avatar: { 'faded-firehose': 'Faded Firehose', 'partner-pleaser': 'Partner-Pleaser', amplifier: 'Amplifier', 'the-partner': 'The Partner', untagged: 'Not tagged yet' },
+    avatar: { 'faded-firehose': 'Faded Firehose', 'partner-pleaser': 'Partner-Pleaser', amplifier: 'Amplifier', 'the-partner': 'The Partner', 'increase-girth': 'Increase girth', untagged: 'Not tagged yet' },
     family: { static: 'Static', video: 'Video', untagged: 'Not tagged yet' },
     verdict: { breakthrough: 'Breakthrough', 'spend-winner': 'Spend winner', 'kpi-winner': 'KPI winner', loser: 'Did not win', untested: 'Under test spend' }
   };
   const SUBLINE = {
-    avatar: { 'faded-firehose': 'Get back what I used to have', 'partner-pleaser': 'Impress and satisfy my partner', amplifier: "Nothing's wrong, I want more", 'the-partner': 'A better experience for us' }
+    avatar: { 'faded-firehose': 'Get back what I used to have', 'partner-pleaser': 'Impress and satisfy my partner', amplifier: "Nothing's wrong, I want more", 'the-partner': 'A better experience for us', 'increase-girth': 'Believes girth pleases his partner' }
   };
   const lab = (dim, v) => (LABEL[dim] && LABEL[dim][v || 'untagged']) || v || 'Not tagged yet';
   const WIN = new Set(['breakthrough', 'spend-winner', 'kpi-winner']);
@@ -32,7 +32,7 @@
     C = d.concepts; T = C.filter((c) => c.spend >= MIN);
     document.querySelectorAll('.mintest').forEach((e) => (e.textContent = MIN));
     document.querySelectorAll('.workmin').forEach((e) => (e.textContent = WORK));
-    lede(); kpis(); pulse(); dims('avatar'); matrix('avatar|angle'); strips('all'); hookStats(); scatter('hook_rate'); hookTable(); hookTests(); landerTests(); words(); setupAll(); how();
+    lede(); kpis(); pulse(); girth(); dims('avatar'); matrix('avatar|angle'); strips('all'); hookStats(); scatter('hook_rate'); hookTable(); hookTests(); landerTests(); words(); setupAll(); how();
     linkRefs(document.querySelectorAll('#learned .note-card, #next .nx, #lede'));
     fetch('creative.json', { cache: 'no-store' }).then((r) => r.json()).then((x) => { creative(x); linkRefs(document.querySelectorAll('#crnotes .note-card')); }).catch((e) => { $('#crsub').textContent += ' (Could not load creative.json: ' + e.message + ')'; });
     fetch('/lumeo-scorecards/media.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : {}).then((m) => { MEDIA = m || {}; paintThumbs(); }).catch(() => {});
@@ -76,6 +76,30 @@
     w.forEach((x, i) => { s += `<circle class="pdot" cx="${pl + i * bw + bw / 2}" cy="${y2(rs[i])}" r="4"><title>${rx(rs[i])} ROAS</title></circle><text x="${pl + i * bw + bw / 2}" y="${y2(rs[i]) - 9}" text-anchor="middle" style="fill:var(--gold1)">${rx(rs[i])}</text>`; });
     s += '</svg>';
     $('#pulsechart').innerHTML = s;
+  }
+
+  // Girth angle (Santi, 15 Dec): the new round (W49 on, launched from 1 Dec) next to the earlier size/girth tests
+  function girth() {
+    const G = C.filter((c) => c.angle === 'girth'), NEW = '2026-12-01';
+    const stat = (cs) => {
+      const sp = cs.reduce((a, c) => a + c.spend, 0), rev = cs.reduce((a, c) => a + c.revenue, 0), tested = cs.filter((c) => c.spend >= MIN), wins = tested.filter((c) => WIN.has(c.verdict));
+      return { n: cs.length, sp, roas: sp ? rev / sp : 0, tested: tested.length, wins: wins.length, pur: cs.reduce((a, c) => a + c.purchases, 0) };
+    };
+    const nw = stat(G.filter((c) => c.first >= NEW)), old = stat(G.filter((c) => c.first < NEW));
+    const k = [
+      [nw.n, 'new girth concepts (since 1 Dec)'],
+      [money(nw.sp), 'spend, new round'],
+      [rx(nw.roas), 'ROAS, new round (KPI ' + BAR + ')'],
+      [nw.wins + ' of ' + nw.tested, 'winners of tested ($' + MIN + '+), new round'],
+      [old.wins + ' of ' + old.tested, 'winners, earlier size/girth tests'],
+      [rx(old.roas), 'ROAS, earlier tests (' + money(old.sp) + ')'],
+    ];
+    $('#girthkpis').innerHTML = k.map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+    const rows = G.filter((c) => c.first >= NEW).sort((a, b) => b.spend - a.spend);
+    $('#girthtbl').innerHTML = `<thead><tr><th>Concept</th><th>Verdict</th><th>CS</th><th>Editor</th><th>Type</th><th>First spend</th><th class="n">Spend</th><th class="n">ROAS</th><th class="n">Purchases</th></tr></thead><tbody>` +
+      (rows.length ? rows.map((c) => `<tr><td class="k">${esc(c.key)}</td><td>${pill(c.verdict)}</td><td>${esc(c.cs)}</td><td>${esc(c.editor)}</td><td>${esc(lab('family', c.family))}</td><td>${dshort(c.first)}</td><td class="n">${money(c.spend)}</td><td class="n ${roasCls(c.roas)}">${rx(c.roas)}</td><td class="n">${c.purchases}</td></tr>`).join('')
+        : '<tr><td colspan="9">No girth concept has spent since 1 Dec yet.</td></tr>') + '</tbody>';
+    $('#girthsub').innerHTML += ` Data to ${dshort(D.window.last)}. Under $${MIN} counts as still in test.`;
   }
 
   function group(dim) {
