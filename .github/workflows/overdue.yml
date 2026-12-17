@@ -1,9 +1,9 @@
 name: ClickUp overdue and stuck pings
 
-# Once a day: Discord message that @mentions whoever has Creative Forge tasks past due or stuck too long in one stage,
+# Once a day: Slack #lumeo-editing, one thread per task tagging the CS and editor, for has Creative Forge tasks past due or stuck too long in one stage,
 # (read only on ClickUp). Several cron times because GitHub can delay
 # or skip scheduled runs; ping.py posts only once per Madrid day (tools/overdue/state.json).
-# Needs repo secrets CLICKUP_TOKEN and DISCORD_WEBHOOK.
+# Needs repo secrets CLICKUP_TOKEN (or CLICKUPLUMEO) and SLACK_BOT_TOKEN (channel id is in tools/slack/slack.py). DISCORD_WEBHOOK is only used when no Slack secret is set.
 on:
   schedule:
     - cron: '0 8 * * *'    # 9:00 Madrid
@@ -37,6 +37,9 @@ jobs:
       - name: Ping overdue tasks
         env:
           CLICKUP_TOKEN: ${{ secrets.CLICKUP_TOKEN || secrets.CLICKUPLUMEO }}
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          SLACK_EDITING_CHANNEL: ${{ secrets.SLACK_EDITING_CHANNEL }}
+          SLACK_EDITING_WEBHOOK: ${{ secrets.SLACK_EDITING_WEBHOOK }}
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
           FORCE: ${{ inputs.force && '1' || '0' }}
