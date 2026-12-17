@@ -37,7 +37,7 @@ jobs:
       - name: Post to Slack
         env:
           CLICKUP_TOKEN: ${{ secrets.CLICKUP_TOKEN || secrets.CLICKUPLUMEO }}
-          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN || secrets.LUMEO_SLACK_BOT }}
           SLACK_BRIEFS_CHANNEL: ${{ secrets.SLACK_BRIEFS_CHANNEL }}
           SLACK_RESULTS_CHANNEL: ${{ secrets.SLACK_RESULTS_CHANNEL }}
           SLACK_BOTS_CHANNEL: ${{ secrets.SLACK_BOTS_CHANNEL }}
