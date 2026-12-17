@@ -14,8 +14,8 @@ Runs a few times a day from .github/workflows/slack.yml. Each run:
 The first run only records where every task is (no flood of old posts).
 State lives in tools/slack/state.json (committed by the workflow).
 
-Env: CLICKUP_TOKEN, SLACK_BOT_TOKEN, SLACK_BRIEFS_CHANNEL, SLACK_RESULTS_CHANNEL,
-     SLACK_BOTS_CHANNEL (optional), DRY_RUN=1 (print only).
+Env: CLICKUP_TOKEN, SLACK_BOT_TOKEN, DRY_RUN=1 (print only). Channel ids are built into
+tools/slack/slack.py; SLACK_*_CHANNEL secrets override them.
 """
 import json
 import os
@@ -188,7 +188,7 @@ def main():
     briefs = Slack("SLACK_BRIEFS_CHANNEL", "SLACK_BRIEFS_WEBHOOK")
     results = Slack("SLACK_RESULTS_CHANNEL", "SLACK_RESULTS_WEBHOOK")
     if not DRY and not (briefs.ready and results.ready):
-        sys.exit("Missing Slack secrets: SLACK_BOT_TOKEN + SLACK_BRIEFS_CHANNEL + SLACK_RESULTS_CHANNEL")
+        sys.exit("Missing the SLACK_BOT_TOKEN secret (Lumeo Bot app, OAuth & Permissions page).")
     try:
         run(state, people, briefs, results, datetime.now(TZ))
     except Exception:

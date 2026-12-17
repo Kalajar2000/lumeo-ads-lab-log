@@ -4,8 +4,7 @@ name: Slack pipeline posts
 #   #lumeo-briefs  one thread per ad (ClickUp name), CS + editor tagged, every stage change as a reply
 #   #lumeo-results went-live posts, new winners/breakthroughs, daily scorecard + lab links
 #   #lumeo-bots    errors
-# Needs repo secrets CLICKUP_TOKEN (or CLICKUPLUMEO), SLACK_BOT_TOKEN, SLACK_BRIEFS_CHANNEL,
-# SLACK_RESULTS_CHANNEL and optionally SLACK_BOTS_CHANNEL (channel ids, C...).
+# Needs repo secrets CLICKUP_TOKEN (or CLICKUPLUMEO) and SLACK_BOT_TOKEN. Channel ids are in tools/slack/slack.py.
 on:
   schedule:
     - cron: '10 7-19/2 * * 1-6'   # every 2 hours, 8:10 to 20:10 Madrid, Mon to Sat

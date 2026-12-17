@@ -20,7 +20,7 @@ Slack secret is set.
 Env:
   CLICKUP_TOKEN          ClickUp personal API token (pk_...)
   SLACK_BOT_TOKEN        Slack bot token (xoxb-..., chat:write), with
-  SLACK_EDITING_CHANNEL  channel id of #lumeo-editing (C...)
+  SLACK_EDITING_CHANNEL  channel id of #lumeo-editing (default built in, see tools/slack/slack.py)
   SLACK_EDITING_WEBHOOK  or a #lumeo-editing webhook URL instead (no threads)
   DISCORD_WEBHOOK        old Discord channel webhook (fallback)
   DRY_RUN=1        print the message, post nothing
@@ -285,8 +285,7 @@ def main():
 if __name__ == "__main__":
     if not os.environ.get("CLICKUP_TOKEN"):
         sys.exit("Missing CLICKUP_TOKEN. Add it under the repo's Settings > Secrets and variables > Actions.")
-    has_slack = (os.environ.get("SLACK_BOT_TOKEN") and os.environ.get("SLACK_EDITING_CHANNEL")) \
-        or os.environ.get("SLACK_EDITING_WEBHOOK")
+    has_slack = os.environ.get("SLACK_BOT_TOKEN") or os.environ.get("SLACK_EDITING_WEBHOOK")
     if os.environ.get("DRY_RUN") != "1" and not has_slack and not os.environ.get("DISCORD_WEBHOOK"):
-        sys.exit("Missing Slack secrets: SLACK_BOT_TOKEN + SLACK_EDITING_CHANNEL (or SLACK_EDITING_WEBHOOK).")
+        sys.exit("Missing the SLACK_BOT_TOKEN secret (Lumeo Bot app, OAuth & Permissions page).")
     main()

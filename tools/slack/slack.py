@@ -10,6 +10,16 @@ import os
 import time
 import urllib.request
 import urllib.error
+import urllib.request as _ur
+
+# Lumeo Team workspace (lumeo-team-workspace.slack.com) channel ids, used when no *_CHANNEL secret is set.
+CHANNELS = {
+    "SLACK_EDITING_CHANNEL": "C0CT7ABLMST",   # #lumeo-editing
+    "SLACK_BRIEFS_CHANNEL": "C0CTSCP2HS8",    # #lumeo-briefs
+    "SLACK_RESULTS_CHANNEL": "C0CTLNT07AS",   # #lumeo-results
+    "SLACK_BOTS_CHANNEL": "C0CTNGP8U02",      # #lumeo-bots (private, Lumeo Bot invited)
+}
+_USERS = None
 
 
 def _post(url, body, token=None):
@@ -41,7 +51,7 @@ def _post(url, body, token=None):
 class Slack:
     def __init__(self, channel_env, webhook_env):
         self.token = os.environ.get("SLACK_BOT_TOKEN", "").strip()
-        self.channel = os.environ.get(channel_env, "").strip()
+        self.channel = os.environ.get(channel_env, "").strip() or CHANNELS.get(channel_env, "")
         self.webhook = os.environ.get(webhook_env, "").strip()
         self.threads = bool(self.token and self.channel)
 
@@ -63,10 +73,44 @@ class Slack:
         return None
 
 
+def _slack_users():
+    """name (lowercase, no spaces) -> Slack user id, from users.list (bot scope users:read)."""
+    global _USERS
+    if _USERS is not None:
+        return _USERS
+    _USERS = {}
+    token = os.environ.get("SLACK_BOT_TOKEN", "").strip()
+    if not token:
+        return _USERS
+    try:
+        req = _ur.Request("https://slack.com/api/users.list?limit=500",
+                          headers={"Authorization": "Bearer " + token, "User-Agent": "lumeo-slack-bot"})
+        res = json.loads(_ur.urlopen(req, timeout=30).read())
+    except Exception as e:  # tagging by name still works without it
+        print(f"users.list failed: {e}")
+        return _USERS
+    for u in res.get("members", []):
+        if u.get("deleted") or u.get("is_bot"):
+            continue
+        prof = u.get("profile") or {}
+        for n in (u.get("name"), prof.get("display_name"), prof.get("real_name"),
+                  (prof.get("real_name") or "").split(" ")[0]):
+            if n:
+                _USERS.setdefault(n.lower().replace(" ", ""), u["id"])
+    return _USERS
+
+
 def mention(person):
-    """<@U123> when we know the Slack id, else the plain name."""
-    sid = (person or {}).get("slack")
-    return f"<@{sid}>" if sid else (person or {}).get("name", "someone")
+    """<@U123> when we know the Slack id (people.json, else matched by name in the workspace), else the name."""
+    person = person or {}
+    sid = person.get("slack")
+    if not sid and person.get("name"):
+        users = _slack_users()
+        for k in [person["name"]] + person.get("aliases", []):
+            sid = users.get(k.lower().replace(" ", ""))
+            if sid:
+                break
+    return f"<@{sid}>" if sid else person.get("name", "someone")
 
 
 def link(url, text):

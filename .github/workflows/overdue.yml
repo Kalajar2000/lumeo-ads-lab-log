@@ -3,8 +3,7 @@ name: ClickUp overdue and stuck pings
 # Once a day: Slack #lumeo-editing, one thread per task tagging the CS and editor, for has Creative Forge tasks past due or stuck too long in one stage,
 # (read only on ClickUp). Several cron times because GitHub can delay
 # or skip scheduled runs; ping.py posts only once per Madrid day (tools/overdue/state.json).
-# Needs repo secrets CLICKUP_TOKEN (or CLICKUPLUMEO), SLACK_BOT_TOKEN and SLACK_EDITING_CHANNEL
-# (or SLACK_EDITING_WEBHOOK). DISCORD_WEBHOOK is only used when no Slack secret is set.
+# Needs repo secrets CLICKUP_TOKEN (or CLICKUPLUMEO) and SLACK_BOT_TOKEN (channel id is in tools/slack/slack.py). DISCORD_WEBHOOK is only used when no Slack secret is set.
 on:
   schedule:
     - cron: '0 8 * * *'    # 9:00 Madrid
