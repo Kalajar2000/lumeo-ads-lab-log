@@ -37,7 +37,7 @@ jobs:
       - name: Ping overdue tasks
         env:
           CLICKUP_TOKEN: ${{ secrets.CLICKUP_TOKEN || secrets.CLICKUPLUMEO }}
-          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN || secrets.LUMEO_SLACK_BOT }}
           SLACK_EDITING_CHANNEL: ${{ secrets.SLACK_EDITING_CHANNEL }}
           SLACK_EDITING_WEBHOOK: ${{ secrets.SLACK_EDITING_WEBHOOK }}
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
