@@ -1,8 +1,9 @@
 name: Slack pipeline posts
 
 # ClickUp Creative Forge + lab -> Lumeo Slack (tools/slack/pipeline.py):
-#   #lumeo-briefs  one thread per ad (ClickUp name), CS + editor tagged, every stage change as a reply
-#   #lumeo-results went-live posts, new winners/breakthroughs, daily scorecard + lab links
+#   #lumeo-editing one thread per video/static: Start editing, then review, revision, ready to launch
+#                  and the daily overdue/stuck check as replies
+#   #lumeo-results Monday podium with thumbnails + instant winner/breakthrough alerts
 #   #lumeo-bots    errors
 # Needs repo secrets CLICKUP_TOKEN (or CLICKUPLUMEO) and SLACK_BOT_TOKEN. Channel ids are in tools/slack/slack.py.
 on:
@@ -17,6 +18,10 @@ on:
         description: 'Only print what it would post'
         type: boolean
         default: false
+      test:
+        description: 'Post sample messages tagging Santi and Richard'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -29,8 +34,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -42,7 +45,7 @@ jobs:
           SLACK_RESULTS_CHANNEL: ${{ secrets.SLACK_RESULTS_CHANNEL }}
           SLACK_BOTS_CHANNEL: ${{ secrets.SLACK_BOTS_CHANNEL }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
-        run: python3 tools/slack/pipeline.py
+        run: python3 tools/slack/${{ inputs.test && 'test_posts.py' || 'pipeline.py' }}
       - name: Save state
         if: always()
         run: |
