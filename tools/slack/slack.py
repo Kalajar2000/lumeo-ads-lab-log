@@ -59,10 +59,12 @@ class Slack:
     def ready(self):
         return self.threads or bool(self.webhook)
 
-    def post(self, text, thread_ts=None):
-        """Posts text; returns the message ts when a bot token is used (else None)."""
+    def post(self, text, thread_ts=None, blocks=None):
+        """Posts text (and optional Block Kit blocks); returns the message ts when a bot token is used."""
         if self.threads:
             body = {"channel": self.channel, "text": text, "unfurl_links": False, "unfurl_media": False}
+            if blocks:
+                body["blocks"] = blocks
             if thread_ts:
                 body["thread_ts"] = thread_ts
             res = _post("https://slack.com/api/chat.postMessage", body, self.token)

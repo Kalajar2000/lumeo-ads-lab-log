@@ -1,15 +1,13 @@
 #!/usr/bin/env python3
-"""Lumeo Slack pipeline bot: ClickUp Creative Forge + the lab -> Slack, one thread per ad.
+"""Lumeo Slack pipeline bot: ClickUp Creative Forge + the lab -> Slack.
 
-Runs a few times a day from .github/workflows/slack.yml. Each run:
-  1. #lumeo-briefs: when a task first reaches editing or static design (brief handed to the editor),
-     it starts a thread named after the task's ClickUp name (V1300_W50_...) tagging the CS and editor.
-     Every later stage change (review, revision, ready to launch, testing, winner...) is a reply in
-     that same thread, so the whole life of the ad sits in one place.
-  2. #lumeo-results: "went live" post when a task first reaches testing, a post when the lab marks
-     a concept as a spend winner, KPI winner or breakthrough for the first time, and once a day the
-     scorecard + lab links.
-  3. #lumeo-bots: errors, if SLACK_BOTS_CHANNEL is set.
+Runs every 2 hours from .github/workflows/slack.yml. Each run:
+  #lumeo-editing  one thread per video/static. The first message is "Start editing" (task reaches an
+                  editing or design status) tagging the editor and CS. Review, revision, ready to launch
+                  and the daily overdue/stuck check are replies in that same thread.
+  #lumeo-results  Monday podium (top 3 of last week, with thumbnails) and an instant alert when the lab
+                  marks a concept a spend winner, KPI winner or breakthrough for the first time.
+  #lumeo-bots     errors.
 
 The first run only records where every task is (no flood of old posts).
 State lives in tools/slack/state.json (committed by the workflow).
@@ -24,7 +22,7 @@ import time
 import traceback
 import urllib.error
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -37,9 +35,10 @@ API = "https://api.clickup.com/api/v2"
 TZ = ZoneInfo("Europe/Madrid")
 SCORECARDS = "https://kalajar2000.github.io/lumeo-scorecards/"
 LAB = "https://kalajar2000.github.io/lumeo-ads-lab-log/"
-HANDOFF_WORDS = ("editing", "design")          # brief is done and with the editor
-LIVE_WORDS = ("testing",)
-WIN_VERDICTS = {"spend-winner": "Spend winner", "kpi-winner": "KPI winner", "breakthrough": "Breakthrough"}
+EDIT_WORDS = ("editing", "design")            # brief is done and with the editor
+THUMBS = LAB
+WIN_VERDICTS = {"spend-winner": ("💰", "Spend winner"), "kpi-winner": ("🎯", "KPI winner"),
+                "breakthrough": ("🔥", "Breakthrough")}
 DRY = os.environ.get("DRY_RUN") == "1"
 
 
@@ -116,37 +115,106 @@ def has(status, words):
     return any(w in status for w in words)
 
 
-def run(state, people, briefs, results, now):
+def stage_reply(status, cs, ed):
+    """Thread reply for a stage change, or None when that stage gets no post."""
+    c = " ".join(mention(p) for p in cs) or "CS"
+    e = " ".join(mention(p) for p in ed) or "editor"
+    if "revision" in status:
+        return f"✏️ *Revision needed*. {e} back to you."
+    if "review" in status:
+        return f"👀 *Ready for review*. {c} take a look."
+    if "ready to launch" in status:
+        return f"🚀 *Ready to launch*. {c} it's yours to launch."
+    if has(status, EDIT_WORDS):
+        return f"🎬 *Back in editing*. {e}"
+    return None
+
+
+def start_thread(ed_sl, t, status, cs, ed):
+    e = " ".join(mention(p) for p in ed) or "no editor set"
+    c = " ".join(mention(p) for p in cs) or "no CS set"
+    return post(ed_sl, f"🎬 *Start editing: {t['name']}*\nEditor {e}, you're up. CS {c}. "
+                       f"{link(t['url'], 'Brief in ClickUp')}")
+
+
+def run_tasks(state, people, editing, now):
     seen = state.setdefault("tasks", {})
     first_run = not seen
     tasks = all_tasks()
     print(f"{len(tasks)} tasks")
     for t in tasks:
         tid, status = t["id"], (t["status"]["status"] or "").lower()
-        rec = seen.get(tid)
-        if first_run or (rec is None and not has(status, HANDOFF_WORDS + LIVE_WORDS)):
-            seen[tid] = {"status": status, "name": t["name"]}
+        rec = seen.get(tid) or {"name": t["name"]}
+        changed = rec.get("status") != status
+        rec.update(name=t["name"])
+        if first_run or not changed:
+            rec["status"] = status
+            seen[tid] = rec
             continue
-        if rec and rec["status"] == status:
-            continue
-        rec = rec or {"name": t["name"]}
         cs, ed = crew(t, people)
-        url = t["url"]
-        # 1. brief thread in #lumeo-briefs
-        if not rec.get("thread") and has(status, HANDOFF_WORDS + LIVE_WORDS):
-            rec["thread"] = post(briefs, f"*{t['name']}*\nBrief is ready and with the editor ({status}). "
-                                         f"{tags(cs, ed)}. {link(url, 'Open in ClickUp')}") or "posted"
-        elif rec.get("thread"):
-            th = None if rec["thread"] in ("posted", "dry") else rec["thread"]
-            post(briefs, f"{'' if th else '*' + t['name'] + '* '}moved to *{status}*. {tags(cs, ed)}", thread=th)
-        # 2. went live in #lumeo-results
-        if has(status, LIVE_WORDS) and not rec.get("live"):
-            post(results, f"Went live: *{t['name']}* ({tags(cs, ed)}). {link(url, 'ClickUp')}")
-            rec["live"] = now.date().isoformat()
-        rec.update(status=status, name=t["name"])
+        if not rec.get("thread"):
+            if has(status, EDIT_WORDS):
+                rec["thread"] = start_thread(editing, t, status, cs, ed)
+        else:
+            msg = stage_reply(status, cs, ed)
+            if msg:
+                post(editing, msg, thread=rec["thread"])
+        rec["status"] = status
         seen[tid] = rec
-    # 3. winners from the lab
+    if first_run:
+        print("First run: recorded every task stage, no posts")
+    return tasks
+
+
+def run_overdue(state, people, editing, tasks, now):
+    """Once per Madrid day from 9:00: overdue/stuck reply in each task's thread."""
+    today = now.date().isoformat()
+    if state.get("overdue_day") == today or now.hour < 9:
+        return
+    sys.path.insert(0, os.path.join(ROOT, "tools", "overdue"))
+    import ping  # noqa: E402
+    active = [t for t in tasks if ping.is_active(t)]
+    rows = ping.find_flagged(active, ping.status_since(active), now)
+    print(f"{len(active)} active tasks, {len(rows)} past due or slow")
+    seen = state.setdefault("tasks", {})
+    for r in sorted(rows, key=lambda r: -(r[3] or 0)):
+        t = r[0]
+        rec = seen.setdefault(t["id"], {"name": t["name"], "status": r[1]})
+        cs, ed = crew(t, people)
+        if not rec.get("thread"):
+            rec["thread"] = start_thread(editing, t, r[1], cs, ed)
+        tags = " ".join(mention(p) for p in (ed + [p for p in cs if p not in ed])) or "No assignee"
+        post(editing, f"⏰ *{ping.row_bits(r)}*. {tags} can you move it forward today?", thread=rec["thread"])
+    state["overdue_day"] = today
+
+
+def thumb(c, hooks):
+    """Public URL of a frame of the concept's top ad (lab thumbs), or None."""
+    ads = {n: a for n, a in hooks.items() if a.get("k") == c["key"] and a.get("t")}
+    for name in c.get("top_ads", []) + list(ads):
+        if name in ads:
+            return THUMBS + ads[name]["t"]
+    return None
+
+
+def code_of(c):
+    return ("S" if c.get("family") == "static" else "V") + c["key"].lstrip("#")
+
+
+def ad_block(c, hooks, people, line):
+    ppl = tags([person(c.get("cs"), people)] if c.get("cs") else [],
+               [person(c.get("editor"), people)] if c.get("editor") else [])
+    b = {"type": "section", "text": {"type": "mrkdwn", "text": f"{line}\n{ppl}"}}
+    url = thumb(c, hooks)
+    if url:
+        b["accessory"] = {"type": "image", "image_url": url, "alt_text": code_of(c)}
+    return b
+
+
+def run_results(state, people, results, now):
     lab = json.load(open(os.path.join(ROOT, "lab.json")))
+    hooks = (json.load(open(os.path.join(ROOT, "hooks.json"))) or {}).get("ads", {})
+    # instant winner / breakthrough alerts
     won = state.setdefault("verdicts", {})
     seed = not won
     for c in lab.get("concepts", []):
@@ -156,27 +224,65 @@ def run(state, people, briefs, results, now):
         won[c["key"]] = v
         if seed:
             continue
-        code = ("S" if c.get("family") == "static" else "V") + c["key"].lstrip("#")
-        ppl = tags([person(c.get("cs"), people)] if c.get("cs") else [],
-                   [person(c.get("editor"), people)] if c.get("editor") else [])
+        emo, label = WIN_VERDICTS[v]
         roas = f"{c['roas']:.2f}" if c.get("roas") is not None else "n/a"
-        post(results, f"*{WIN_VERDICTS[v]}*: {code} ({c.get('angle') or 'no angle'}), "
-                      f"${c['spend']:,.0f} spent at {roas} ROAS. {ppl}. {link(LAB, 'Lab')}")
-    # 4. daily links, once per Madrid day after 10:00
-    today = now.date().isoformat()
-    if state.get("links_day") != today and now.hour >= 10:
-        post(results, f"Daily refresh, {now:%a %d %b}: {link(SCORECARDS, 'Scorecards')} and {link(LAB, 'Lab')} "
-                      f"(data through {lab.get('window', {}).get('last', '?')}).")
-        state["links_day"] = today
-    if first_run:
-        print("First run: recorded every task stage, no stage posts")
+        line = (f"{emo} *{label}: {code_of(c)}* ({c.get('angle') or 'no angle'})\n"
+                f"${c['spend']:,.0f} spent at {roas} ROAS, {c.get('share', 0):.0%} of account spend")
+        post(results, f"{emo} {label}: {code_of(c)}", blocks=[ad_block(c, hooks, people, line)])
+    # Monday podium, once per week, after the lab has the full week
+    week = lab.get("last_week")
+    if lab.get("last_week_partial"):
+        week = (datetime.fromisoformat(week) - timedelta(days=7)).date().isoformat()
+    if now.weekday() != 0 or now.hour < 10 or state.get("podium_week") == week:
+        return
+    rows = []
+    for c in lab.get("concepts", []):
+        s = next((x for x in c.get("series", []) if x["w"] == week), None)
+        if s and s["spend"] >= 100:
+            rows.append((c, s))
+    kpi = [r for r in rows if r[1]["rev"] >= lab["rules"]["bar"] * r[1]["spend"]]
+    top = sorted(kpi or rows, key=lambda r: -r[1]["spend"])[:3]
+    if not top:
+        return
+    total = sum(r[1]["spend"] for r in rows)
+    blocks = [{"type": "header", "text": {"type": "plain_text", "text": f"🏆 Podium, week of {week}"}},
+              {"type": "context", "elements": [{"type": "mrkdwn", "text":
+               f"Top {len(top)} ads at {lab['rules']['bar']} ROAS or better by spend. {link(LAB, 'Full lab')}"}]}]
+    for medal, (c, s) in zip(("🥇", "🥈", "🥉"), top):
+        roas = s["rev"] / s["spend"] if s["spend"] else 0
+        line = (f"{medal} *{code_of(c)}* ({c.get('angle') or 'no angle'})\n"
+                f"${s['spend']:,.0f} spent at {roas:.2f} ROAS, {s['spend'] / total:.0%} of spend")
+        blocks.append(ad_block(c, hooks, people, line))
+    post(results, f"🏆 Podium, week of {week}", blocks=blocks)
+    state["podium_week"] = week
 
 
-def post(sl, text, thread=None):
-    print(("  [thread] " if thread else "") + text.replace("\n", " | "))
+def run(state, people, editing, results, now):
+    tasks = run_tasks(state, people, editing, now)
+    run_overdue(state, people, editing, tasks, now)
+    run_results(state, people, results, now)
+
+
+def post(sl, text, thread=None, blocks=None):
+    print(("  [thread] " if thread else "") + text.replace("\n", " | ") + (" [+blocks]" if blocks else ""))
     if DRY:
         return thread or "dry"
-    return sl.post(text, thread_ts=thread)
+    return sl.post(text, thread_ts=thread, blocks=blocks)
+
+
+def migrate(state):
+    """v2: briefs threads are gone; reuse the overdue bot's #lumeo-editing threads (17 Dec)."""
+    if state.get("v") == 2:
+        return
+    for rec in state.get("tasks", {}).values():
+        rec.pop("thread", None)
+        rec.pop("live", None)
+    old = os.path.join(ROOT, "tools", "overdue", "state.json")
+    if os.path.exists(old):
+        for tid, v in (json.load(open(old)).get("slack_threads") or {}).items():
+            state.setdefault("tasks", {}).setdefault(tid, {"name": v.get("name")})["thread"] = v["ts"]
+    state.pop("links_day", None)
+    state["v"] = 2
 
 
 def main():
@@ -185,12 +291,13 @@ def main():
     people = json.load(open(os.path.join(ROOT, "tools", "overdue", "people.json")))
     state_path = os.path.join(HERE, "state.json")
     state = json.load(open(state_path)) if os.path.exists(state_path) else {}
-    briefs = Slack("SLACK_BRIEFS_CHANNEL", "SLACK_BRIEFS_WEBHOOK")
-    results = Slack("SLACK_RESULTS_CHANNEL", "SLACK_RESULTS_WEBHOOK")
-    if not DRY and not (briefs.ready and results.ready):
+    editing = Slack("SLACK_EDITING_CHANNEL", "")
+    results = Slack("SLACK_RESULTS_CHANNEL", "")
+    migrate(state)
+    if not DRY and not (editing.threads and results.threads):
         sys.exit("Missing the SLACK_BOT_TOKEN secret (Lumeo Bot app, OAuth & Permissions page).")
     try:
-        run(state, people, briefs, results, datetime.now(TZ))
+        run(state, people, editing, results, datetime.now(TZ))
     except Exception:
         err = traceback.format_exc()
         bots = Slack("SLACK_BOTS_CHANNEL", "SLACK_BOTS_WEBHOOK")
