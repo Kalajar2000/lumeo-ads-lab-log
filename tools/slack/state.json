@@ -1,5 +1,5 @@
 {
-"overdue_day": "2026-12-19",
+"overdue_day": "2026-12-20",
 "tasks": {
 "z8qu5dej8x": {
 "name": "V96_W47_CS-santi_ED-hamid_PE-_A-_AW-_T-net new_F-_URL-_PG-",
@@ -123,7 +123,8 @@
 },
 "z8qu5dh3tt": {
 "name": "V135_W47_CS-victor_ED-hamid_PE-cant-stay-hard_A-week-by-week_AW-solution_T-imitation_F-talking-head, animation_URL-pdp-volume-enhancer_PG-lumeo",
-"status": "video - review"
+"status": "video - review",
+"thread": "1797781531.686709"
 },
 "z8qu5dh3tu": {
 "name": "V136_W48_CS-victor_ED-hamid_PE-impress-her_A-her-reaction_AW-solution_T-imitation_F-talking-head_URL-pdp-volume-enhancer_PG-lumeo",
@@ -977,27 +978,33 @@
 },
 "z8qu5dnghe": {
 "name": "V1124_W51_CS-victor_ED-dalydee_PE-believes-girth-pleases-partner_A-increases-girth, her-reaction, week-by-week_AW-unaware_T-imitation_F-drama_URL-size-lander_PG-lumeo",
-"status": "video - editing"
+"status": "video - editing",
+"thread": "1797781527.965929"
 },
 "z8qu5dnghf": {
 "name": "V1125_W51_CS-victor_ED-hamid_PE-believes-girth-pleases-partner_A-increases-girth, her-reaction_AW-solution_T-imitation_F-ugc_URL-size-lander_PG-lumeo",
-"status": "video - editing"
+"status": "video - editing",
+"thread": "1797781525.480319"
 },
 "z8qu5dnghg": {
 "name": "V1126_W51_CS-victor_ED-joe_PE-age-decline_A-increases-girth, blood-flow, decline-not-age_AW-problem_T-imitation_F-animation_URL-size-lander_PG-lumeo",
-"status": "video - editing"
+"status": "video - editing",
+"thread": "1797781523.006289"
 },
 "z8qu5dnghh": {
 "name": "V1127_W51_CS-victor_ED-joe_PE-believes-girth-pleases-partner_A-increases-girth, week-by-week_AW-product_T-imitation_F-animation_URL-size-lander_PG-lumeo",
-"status": "video - editing"
+"status": "video - editing",
+"thread": "1797781520.525379"
 },
 "z8qu5dnghj": {
 "name": "V1128_W51_CS-victor_ED-hamid_PE-believes-girth-pleases-partner_A-increases-girth, sale, holiday_AW-most_T-imitation_F-ugc_URL-size-lander_PG-lumeo",
-"status": "video - editing"
+"status": "video - editing",
+"thread": "1797781518.050029"
 },
 "z8qu5dnghk": {
 "name": "V1129_W51_CS-victor_ED-joe_PE-age-decline_A-increases-girth, blood-flow_AW-problem_T-imitation_F-animation_URL-size-lander_PG-lumeo",
-"status": "video - editing"
+"status": "video - editing",
+"thread": "1797781515.588899"
 },
 "z8qu5dnnhh": {
 "name": "V1081_W51_CS-richard_ED-techkidd_PE-believes-girth-pleases-partner_A-increases-girth, her-reaction_AW-solution_T-net new_F-animation_URL-size-lander_PG-lumeo",
@@ -1042,6 +1049,22 @@
 "name": "V1089-BH-LUMEO-W1-TOF-V05",
 "status": "video - editing",
 "thread": "1797685941.097049"
+},
+"z8qu5dp6cn": {
+"name": "S1090_W51_CS-richard_ED-_PE-believes-girth-pleases-partner_A-increases-girth, her-reaction, week-by-week_AW-problem_T-iteration_F-static_URL-size-lander_PG-lumeo",
+"status": "idea"
+},
+"z8qu5dp6dj": {
+"name": "S1091_W51_CS-richard_ED-_PE-believes-girth-pleases-partner_A-increases-girth, her-reaction, week-by-week_AW-problem_T-iteration_F-static_URL-size-lander_PG-lumeo",
+"status": "idea"
+},
+"z8qu5dp6dk": {
+"name": "S1092_W51_CS-richard_ED-_PE-general-performance-girth-lead_A-increases-girth, measurable-result, blood-flow_AW-product_T-net new_F-static_URL-size-lander_PG-lumeo",
+"status": "idea"
+},
+"z8qu5dp6dp": {
+"name": "S1093_W51_CS-richard_ED-_PE-general-performance-girth-lead_A-increases-girth, measurable-result, week-by-week, blood-flow_AW-product_T-net new_F-static_URL-size-lander_PG-lumeo",
+"status": "idea"
 }
 },
 "v": 2,
@@ -1091,6 +1114,7 @@
 "#577": "kpi-winner",
 "#585": "kpi-winner",
 "#604": "kpi-winner",
+"#7": "kpi-winner",
 "ALEX-016": "kpi-winner",
 "BFCM-005": "kpi-winner",
 "BFCM-010": "kpi-winner",
@@ -1101,6 +1125,7 @@
 "Lumeo Gummies_ A Whiteboard Transformation": "kpi-winner",
 "Org": "kpi-winner",
 "SAN-311": "kpi-winner",
+"VS-1040": "kpi-winner",
 "VS-1068": "kpi-winner",
 "VS-1100": "kpi-winner",
 "VS-1107": "kpi-winner",
