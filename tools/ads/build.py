@@ -76,13 +76,32 @@ def lander_of(name):
     if m: return m.group(1).upper()
     return ''
 
-CU_SET = re.compile(r'^\s*([VSN])(\d{1,4})_W\d')
+CU_SET = re.compile(r'^\s*([VSN])(\d{1,4})[A-Z]*_W\d')   # letters after the number = page: V1066PDP_W50_...
 LANDER_TOKEN = re.compile(r'^(VPDP|PDP|LPS?\d*|QFN?\d*|QFV\d+|SL|LISTICLE(?:\s*#\s*\d+)?|ADV(?:\s*#\s*\d+)?|QUIZ|TRT)\b', re.I)
-def set_concept(aset):
-    """Ad sets carry the ClickUp name (Santi, 6 Dec): V1300_W50_CS-..._URL-..._PG-... (S = static, N = other prefix)."""
+STATIC_SET = re.compile(r'/F-(?:static|image|carousel|meme|comic|timeline)\b', re.I)
+def set_number(aset, name):
+    """The number the AD SET gives this ad, when the set is the authority, else None (then the ad name decides).
+    - ClickUp-style set, V1033_W49_... or V1066PDP_W50_...: always.
+    - [DCT#1035SL] ...: ClickUp numbers from 1000 up are unique, so always.
+    - [DCT#576] ... holding an ad whose own number is under 100 ("DCT 57 V1", "8", "10"): those are variant numbers or typos,
+      not the old concepts 8, 10 or 57 (22 Dec: they were credited to Santi's V9 / V12 and split S1035 into five concepts)."""
     m = CU_SET.match(aset or '')
+    if m: return int(m.group(2))
+    m = re.match(r'\s*\[DCT\s*#?\s*(\d{3,4})', aset or '', re.I)
     if not m: return None
-    return ('VS-%03d' if m.group(1) == 'S' else '#%d') % int(m.group(2))
+    n = int(m.group(1))
+    if n >= 1000: return n
+    k = re.match(r'#(\d{1,2})$', concept_key(name or ''))
+    return n if k else None
+
+def set_concept(aset, name=''):
+    """Ad sets carry the ClickUp name (Santi, 6 Dec): V1300_W50_CS-..._URL-..._PG-... (S = static, N = other prefix).
+    Older [DCT#n] sets: see set_number()."""
+    n = set_number(aset, name)
+    if n is None: return None
+    m = CU_SET.match(aset)
+    static = m.group(1) == 'S' if m else n >= 1000 and bool(STATIC_SET.search(aset))   # S numbers exist from 1000 up in [DCT#] sets
+    return ('VS-%03d' if static else '#%d') % n
 
 def lander_of_set(aset):
     """Page code from the ad set name. ClickUp-style: the 2nd ad set keeps the ClickUp name with the last part changed
@@ -214,7 +233,7 @@ def adset_tags(name):
     (S1110_W50_CS-victor_ED-_PE-believes-girth-pleases-partner_A-increases-girth, measurable-result_AW-problem_T-..._F-static)."""
     t = {}
     n = name or ''
-    if re.match(r'[VS]\d{1,4}_W\d', n):
+    if re.match(r'[VS]\d{1,4}[A-Z]*_W\d', n):
         m = re.search(r'_A-([^_]*)', n)
         if m:
             angs = [CU_ANGLE.get(a.strip().lower()) for a in m.group(1).split(',')]
@@ -238,6 +257,7 @@ def adset_tags(name):
 _PK = None
 GUIDE = {}
 VFO_NAMES = set()
+SETCON = {}   # VFO ad name -> concept, when the ad set decides it (build_credit.py)
 CUCRED = {}   # VFO ad name -> [cs, ed] from a ClickUp task that passed the brief-date check (build_credit.py)
 
 def load_picks():
@@ -249,7 +269,7 @@ def load_picks():
         except Exception: picks = {}
         try: VFO_NAMES.update(r['ad'] for r in json.load(open(os.path.join(root, 'credit.json'))).get('rows', []))
         except Exception: pass
-        try: cm = json.load(open(os.path.join(root, 'credit_map.json'))); cmap = cm.get('map', {}); GUIDE.update(cm.get('guide_credit') or {}); CUCRED.update(cm.get('clickup_credit') or {})
+        try: cm = json.load(open(os.path.join(root, 'credit_map.json'))); cmap = cm.get('map', {}); GUIDE.update(cm.get('guide_credit') or {}); CUCRED.update(cm.get('clickup_credit') or {}); SETCON.update(cm.get('set_concept') or {})
         except Exception: cmap = {}
         _PK = (picks, cmap, overrides(picks))
     return _PK
@@ -302,7 +322,9 @@ def enrich(c, manual, queue, cu):
             tag['cs'] = (t.get('cs') or '').title(); tag['editor'] = (t.get('editor') or '')
         tag['src'].append('ClickUp')
     load_picks()
-    hit = next((CUCRED[n] for n in c['names'] if n in CUCRED), None)   # VFO: ClickUp task per ad, brief date checked
+    # VFO: ClickUp task per ad, brief date checked. Ad names like "7" repeat: when the ad's set puts it in another concept (S1092),
+    # that task says nothing about the old concept #7.
+    hit = next((CUCRED[n] for n in c['names'] if n in CUCRED and SETCON.get(n, k) == k), None)
     if hit:
         tag['cs'] = (hit[0] or '').title(); tag['editor'] = hit[1] or ''
         if 'ClickUp' not in tag['src']: tag['src'].append('ClickUp')
@@ -465,7 +487,7 @@ def main():
         m = re.search(r'DCT#\s*(\d+)', aset)
         if m and k in ('New Ad', 'Untitled'):
             k = '#%d' % int(m.group(1))   # generic ad names: the ad set's DCT number is the concept
-        k = set_concept(aset) or k   # the ad set carries the ClickUp name (V1300_W50_...), so it wins
+        k = set_concept(aset, a['name']) or k   # the ad set carries the ClickUp name (V1300_W50_...), so it wins
         c = concepts.setdefault(k, dict(key=k, spend=0, rev=0, purchases=0, imp=0, v3=0, tp=0, ads=0, names=collections.Counter(), first=a['first'], last=a['last'], accts=set(), adsets=collections.Counter(), weeks={}, landers={}))
         for wk, (sp, rev) in a['weeks'].items():
             w = c['weeks'].get(wk, (0, 0)); c['weeks'][wk] = (w[0] + sp, w[1] + rev)

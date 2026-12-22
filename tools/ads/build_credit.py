@@ -24,7 +24,7 @@ import json, os, sys, glob, re, datetime, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from credit_names import set_credit, set_dct
 import growth_guide
-from build import concept_key, set_concept, page_of
+from build import concept_key, set_concept, set_number, page_of
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BAR, SHARE, GROWTH, MIN_WEEK, MIN_TEST, KPI_MIN_PUR = 1.1, 0.10, 0.10, 500, 100, 3
@@ -79,10 +79,10 @@ def is_static(n, aset, ckey, task_name, m):
     Static = the concept is an S-series task (VS-), the ad set or ClickUp task is named S<n>_W.., or the ad set says F-static.
     Otherwise, when nothing names it a video, Meta's own flag: a thumbnail and no video."""
     aset = aset or ''
-    if str(ckey).startswith('VS-') or re.match(r'\s*S\d{1,4}_W\d', aset) or re.match(r'S\d{1,4}_W\d', task_name or ''): return True
+    if str(ckey).startswith('VS-') or re.match(r'\s*S\d{1,4}[A-Z]*_W\d', aset) or re.match(r'S\d{1,4}_W\d', task_name or ''): return True
     if re.search(r'F-(static|image|still|carousel|meme|comic|\d+-panel|panel)', aset, re.I): return True
     if re.search(r'_F-(static|image|carousel|meme|comic|\d+-panel)', task_name or '', re.I): return True
-    if re.match(r'\s*V\d{1,4}_W\d', aset) or VIDEO_F.search(aset) or re.match(r'V\d{1,4}_W\d', task_name or ''): return False
+    if re.match(r'\s*V\d{1,4}[A-Z]*_W\d', aset) or VIDEO_F.search(aset) or re.match(r'V\d{1,4}_W\d', task_name or ''): return False
     return bool(m.get('thumb_src') or m.get('thumb')) and not m.get('video_id') and not m.get('video_src')
 
 def main():
@@ -131,7 +131,7 @@ def main():
 
     # verdict per concept: add every ad of one number together (lander and hook variants included)
     home_set = {n: max(set_spend.get(n, {'': 0}).items(), key=lambda z: z[1])[0] for n in tot}
-    ckey = {n: set_concept(home_set[n]) or concept_key(n) for n in tot}   # ClickUp name on the ad set wins
+    ckey = {n: set_concept(home_set[n], n) or concept_key(n) for n in tot}   # ClickUp name on the ad set wins
     ctot = collections.defaultdict(lambda: dict(s=0.0, r=0.0, p=0))
     cweeks = collections.defaultdict(lambda: collections.defaultdict(lambda: [0.0, 0.0]))
     for n, t in tot.items():
@@ -148,10 +148,11 @@ def main():
         any_set = max(((sp, s) for s, sp in sets.items()), default=(0, None))[1]
         home = max(pure, default=(0, None))[1]
         key = 'set:' + home if home else n
+        auth = set_number(any_set, n)   # the ad set's own number beats the ad name (ad "12" in S1077_W50_... is S1077, not V12)
         keymap[n] = key
         # CS / editor written in the ad set name: home set first, else the ad's biggest set that names this DCT
-        named = [s for s in ([home] if home else []) + [s for _, s in sorted(((sp, s) for s, sp in sets.items()), reverse=True)]
-                 if s and any(set_credit(s)) and (s == home or (set_dct(s) is not None and set_dct(s) == parse_dct(n)))]
+        named = [s for s in ([any_set] if auth else []) + ([home] if home else []) + [s for _, s in sorted(((sp, s) for s, sp in sets.items()), reverse=True)]
+                 if s and any(set_credit(s)) and (s == home or (auth and s == any_set) or (set_dct(s) is not None and set_dct(s) == parse_dct(n)))]
         sc = set_credit(named[0]) if named else ('', '')
         if not any(sc) and re.match(r'\s*Alex_', n, re.I): sc = set_credit(n)   # Alex_ ad copied into a mixed set (LP Champion)
         v, info = cverdict[ckey[n]]
@@ -159,8 +160,7 @@ def main():
         m = media.get(n) or {}
         since = min([x for x in (first.get(n), early.get(n)) if x], default=None)
         dct = parse_dct(n); hint = None
-        sd = set_dct(home or any_set or '')
-        if sd and sd >= 1000 and (parse_dct(n) or 0) < 100 and not re.search(r'DCT|^\s*[VS]\d', n, re.I): dct = sd   # ads "5", "10" in [DCT#1035SL] are variants of ClickUp task S1035
+        if auth: dct = auth
         tname = tasks[dct][0].get('name', '') if dct and len(tasks.get(dct, [])) == 1 else ''
         if dct and len(tasks.get(dct, [])) == 1:
             tk = tasks[dct][0]
@@ -174,7 +174,7 @@ def main():
             if ok and (tk.get('cs') or tk.get('editor')):
                 hint = {'cs': tk.get('cs') or '', 'ed': tk.get('editor') or '', 'url': tk.get('url') or ''}
         g = growth_guide.credit_for(n, dct, since, gg_credit, tasks)
-        static = is_static(n, home or any_set or '', ckey[n], tname, m)
+        static = is_static(n, (any_set if auth else home or any_set) or '', ckey[n], tname, m)
         if static and not (hint and hint.get('cs')) and not sc[0]:
             # Statics (Santi, 15 Dec): every static gets the CS who briefed it. Ads named 1, 2, TEMPLATE# sit in a set like
             # "[DCT#597] ...CS-Richard" that the number check above skips, so take the CS from any of its sets, then the
@@ -193,7 +193,7 @@ def main():
             'verdict': v, 'ad_verdict': v_ad, 'concept': ckey[n], 'lander': page_of(n, home or any_set or ''), 'peak': round(info['peak_share'], 3),
             'thumb': (m.get('thumb') or m.get('thumb_src') or '') if t['s'] >= 100 else '',
             'cu': hint, 'sn': {'cs': sc[0], 'ed': sc[1]} if any(sc) else None,
-            'sdct': set_dct(home or any_set or ''),
+            'sdct': auth or set_dct(home or any_set or ''),
             'gg': {'cs': g[0], 'ed': g[1], 'dct': dct} if g else None,
             'ggx': gg_conf.get(dct) if dct and dct in gg_conf and not growth_guide.OWN_SERIES.search(n) else None,
             'static': static,
@@ -217,7 +217,7 @@ def main():
     json.dump({'generated_at': res['generated_at'], 'map': {k: v for k, v in keymap.items() if v != k},
                'set_credit': {r['ad']: [r['sn']['cs'], r['sn']['ed']] for r in rows if r['sn']},
                'set_dct': {r['ad']: r['sdct'] for r in rows if r['sdct'] is not None},
-               'set_concept': {r['ad']: r['concept'] for r in rows if set_concept(r['set'] or '')},
+               'set_concept': {r['ad']: r['concept'] for r in rows if r['concept'] != concept_key(r['ad'])},
                'guide_credit': {r['ad']: [r['gg']['cs'], r['gg']['ed']] for r in rows if r['gg']},
                'static': sorted(r['ad'] for r in rows if r['static']),
                'clickup_credit': {r['ad']: [r['cu']['cs'], r['cu']['ed']] for r in rows if r['cu']}},   # CS = maker on statics (Santi, 15 Dec)

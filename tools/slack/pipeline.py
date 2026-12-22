@@ -205,7 +205,7 @@ def thumb(c, hooks):
 
 
 def code_of(c):
-    return ("S" if c.get("family") == "static" else "V") + c["key"].lstrip("#")
+    return ("S" if c.get("family") == "static" else "V") + re.sub(r"^(#|VS-)", "", c["key"])   # static keys are VS-1035: S1035, not SVS-1035
 
 
 def ad_block(c, hooks, people, line):

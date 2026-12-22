@@ -153,7 +153,7 @@ def main():
         m = re.search(r'DCT#\s*(\d+)', aset)
         if m and k in ('New Ad', 'Untitled'):
             k = '#%d' % int(m.group(1))
-        k = set_concept(aset) or k   # the ad set carries the ClickUp name (V1300_W50_...)
+        k = set_concept(aset, a['name']) or k   # the ad set carries the ClickUp name (V1300_W50_...)
         c = concepts.setdefault(k, dict(key=k, spend=0, rev=0, purchases=0, imp=0, v3=0, tp=0, ads=0, first=a['first'], last=a['last'],
                                         names=collections.Counter(), adsets=collections.Counter(), wk=collections.defaultdict(lambda: [0.0, 0.0, 0, 0, 0, 0]), hooks={}, landers={}))
         for wk, v in a['wk'].items():
