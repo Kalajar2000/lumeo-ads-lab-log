@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import build
 from credit_names import manual_verdict
-from build import concept_key, set_concept, page_of, lander_split, verdict, enrich, adset_tags, week_of, load_queue, load_clickup, load_adsets
+from build import VIEW_RATE, concept_key, set_concept, page_of, lander_split, verdict, enrich, adset_tags, week_of, load_queue, load_clickup, load_adsets
 
 WORK_MIN = 500   # a week counts as "working" at $500+ spend and ROAS at or above the KPI
 FADE_ROAS = 1.0  # a week "lost money" under this ROAS
@@ -194,6 +194,7 @@ def main():
         mv = [bool(media[n].get('video_id')) for n in hooks[:5] if n in media and (media[n].get('thumb_src') or media[n].get('video_id'))]
         if mv and fmt in ('video', 'static-image', 'untagged'):   # only fix generic or guessed formats, never a hand/ClickUp tag
             fam = 'video' if sum(mv) * 2 >= len(mv) else 'static'
+            if fam == 'static' and c['imp'] and c['v3'] / c['imp'] >= VIEW_RATE: fam = 'video'   # people watched it, so Meta's flag is wrong (#397)
             if fam != family:
                 if fam == 'static' and fmt not in STATIC: fmt = 'static-image'
                 if fam == 'video' and fmt in STATIC: fmt = 'video'

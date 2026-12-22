@@ -26,3 +26,6 @@ Every VFO ad in one table: spend, ROAS, live since, on/off, CS, editor and verdi
 - ClickUp credit wins where a unique ClickUp task exists for the DCT (same rule as the scorecard), and the page shows it read only.
 - Ad set names come from the Meta pulls on the 1st and 15th, so ads launched since the last pull show "ad set not pulled yet" and are credited by ad name until then.
 - The ad set's own number beats the ad name when the set is `V1033_W49_...` / `S1077_W50_...` / `V1066PDP_W50_...`, `[DCT#1000+]`, or `[DCT#n]` holding an ad numbered under 100 ("8", "10", "DCT 57 V1"). Rule: `set_number()` in `tools/ads/build.py`. It decides the concept, the ClickUp task and so the CS / editor on every page.
+- Creator ads (names with `_Lumeo®..._trybe=`) are credited to nobody. Every page shows "Creator ad" and counts them as done (Santi, 22 Dec).
+- An editor picked by hand on one ad set also fills the other video ads of the same growth guide row when nothing else names an editor and all picks for that row agree: `copy_credit()` in `tools/ads/build_credit.py`.
+- An ad with 3-second views on 10%+ of its impressions counts as a video, even when Meta returns no video for it (`VIEW_RATE` in `tools/ads/build.py`).

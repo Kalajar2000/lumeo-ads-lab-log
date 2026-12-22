@@ -4,6 +4,7 @@
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const money = (v) => v >= 1e6 ? '$' + (v / 1e6).toFixed(2) + 'M' : v >= 1e4 ? '$' + Math.round(v / 1e3) + 'K' : v >= 1e3 ? '$' + (v / 1e3).toFixed(1) + 'K' : '$' + Math.round(v);
+  const isCreator = (c) => /^Creator: /.test(c.key);   // creator ads: nobody on the team gets them (Santi, 22 Dec)
   const rx = (v) => v ? v.toFixed(2) : '0.00';
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const dshort = (s) => s ? (+s.slice(8, 10)) + ' ' + MON[+s.slice(5, 7) - 1] : '';
@@ -97,7 +98,7 @@
     $('#girthkpis').innerHTML = k.map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
     const rows = G.filter((c) => c.first >= NEW).sort((a, b) => b.spend - a.spend);
     $('#girthtbl').innerHTML = `<thead><tr><th>Concept</th><th>Verdict</th><th>CS</th><th>Editor</th><th>Type</th><th>First spend</th><th class="n">Spend</th><th class="n">ROAS</th><th class="n">Purchases</th></tr></thead><tbody>` +
-      (rows.length ? rows.map((c) => `<tr><td class="k">${esc(c.key)}</td><td>${pill(c.verdict)}</td><td>${esc(c.cs)}</td><td>${esc(c.editor)}</td><td>${esc(lab('family', c.family))}</td><td>${dshort(c.first)}</td><td class="n">${money(c.spend)}</td><td class="n ${roasCls(c.roas)}">${rx(c.roas)}</td><td class="n">${c.purchases}</td></tr>`).join('')
+      (rows.length ? rows.map((c) => `<tr><td class="k">${esc(c.key)}</td><td>${pill(c.verdict)}</td><td>${esc(isCreator(c) ? 'Creator ad' : c.cs)}</td><td>${esc(isCreator(c) ? '' : c.editor)}</td><td>${esc(lab('family', c.family))}</td><td>${dshort(c.first)}</td><td class="n">${money(c.spend)}</td><td class="n ${roasCls(c.roas)}">${rx(c.roas)}</td><td class="n">${c.purchases}</td></tr>`).join('')
         : '<tr><td colspan="9">No girth concept has spent since 1 Dec yet.</td></tr>') + '</tbody>';
     $('#girthsub').innerHTML += ` Data to ${dshort(D.window.last)}. Under $${MIN} counts as still in test.`;
   }
@@ -211,7 +212,7 @@
     const d = document.createElement('div');
     d.className = 'detail';
     d.innerHTML = `${c.desc ? `<p>${esc(c.desc)}</p>` : ''}${c.concept ? `<p><b>Brief:</b> ${esc(c.concept)}</p>` : ''}
-      <p class="sub">Live ${dshort(c.first)} to ${dshort(c.last)} · ${c.ads} ads · peak ${Math.round(c.peak_share * 100)}% of account spend${c.peak_week ? ' (week of ' + dshort(c.peak_week) + ')' : ''}${c.cs ? ' · CS ' + esc(c.cs) : ''}${c.editor ? ' · editor ' + esc(c.editor) : ''} · tags from ${esc(c.tag_src || 'rules')}</p>
+      <p class="sub">Live ${dshort(c.first)} to ${dshort(c.last)} · ${c.ads} ads · peak ${Math.round(c.peak_share * 100)}% of account spend${c.peak_week ? ' (week of ' + dshort(c.peak_week) + ')' : ''}${isCreator(c) ? ' · Creator ad' : ''}${c.cs ? ' · CS ' + esc(c.cs) : ''}${c.editor ? ' · editor ' + esc(c.editor) : ''} · tags from ${esc(c.tag_src || 'rules')}</p>
       <div class="two"><div><b>Hooks and versions</b><table><thead><tr><th>Hook: opening frame and first words</th><th class="n">Spend</th><th class="n">ROAS</th><th class="n">Sales</th><th class="n">Hook / hold</th><th>Live</th></tr></thead><tbody>${hooks}</tbody></table></div>
       ${c.landers ? `<div><b>By page</b><table><thead><tr><th>Page</th><th class="n">Spend</th><th class="n">ROAS</th><th class="n">Sales</th><th class="n">Ads</th></tr></thead><tbody>${landerRows(c)}</tbody></table></div>` : ''}
       <div><b>Week by week</b><table><thead><tr><th>Week</th><th class="n">Spend</th><th class="n">ROAS</th><th class="n">Share</th><th class="n">Sales</th><th class="n">Hook rate</th></tr></thead><tbody>${weeks}</tbody></table></div></div>`;

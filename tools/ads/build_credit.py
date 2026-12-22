@@ -24,7 +24,7 @@ import json, os, sys, glob, re, datetime, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from credit_names import set_credit, set_dct
 import growth_guide
-from build import concept_key, set_concept, set_number, page_of
+from build import VIEW_RATE, concept_key, overrides, set_concept, set_number, page_of
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BAR, SHARE, GROWTH, MIN_WEEK, MIN_TEST, KPI_MIN_PUR = 1.1, 0.10, 0.10, 500, 100, 3
@@ -74,16 +74,34 @@ def verdict(weeks, acct_weeks, tot):
 
 VIDEO_F = re.compile(r'F-(video|animation|cartoon|ugc|aiugc|ai-ugc|podcast|pod|broll|sitcom|song|aisong|skellie|claymation|pixar)', re.I)
 
-def is_static(n, aset, ckey, task_name, m):
+def is_static(n, aset, ckey, task_name, m, view_rate=0):
     """Statics (Santi, 15 Dec): the CS who briefed a static also made it, so the CS gets the editor credit too.
     Static = the concept is an S-series task (VS-), the ad set or ClickUp task is named S<n>_W.., or the ad set says F-static.
-    Otherwise, when nothing names it a video, Meta's own flag: a thumbnail and no video."""
+    Otherwise, when nothing names it a video, Meta's own flag: a thumbnail and no video, unless people clearly watched it
+    (3-second views on 10%+ of impressions, e.g. "ad 397 v3 - q")."""
     aset = aset or ''
     if str(ckey).startswith('VS-') or re.match(r'\s*S\d{1,4}[A-Z]*_W\d', aset) or re.match(r'S\d{1,4}_W\d', task_name or ''): return True
     if re.search(r'F-(static|image|still|carousel|meme|comic|\d+-panel|panel)', aset, re.I): return True
     if re.search(r'_F-(static|image|carousel|meme|comic|\d+-panel)', task_name or '', re.I): return True
     if re.match(r'\s*V\d{1,4}[A-Z]*_W\d', aset) or VIDEO_F.search(aset) or re.match(r'V\d{1,4}_W\d', task_name or ''): return False
+    if view_rate >= VIEW_RATE: return False
     return bool(m.get('thumb_src') or m.get('thumb')) and not m.get('video_id') and not m.get('video_src')
+
+def copy_credit(rows):
+    """An editor picked by hand for one ad set also counts for the other ads of the same brief (Santi, 22 Dec: techkidd was saved on
+    "DCT#397 - (LPs)", but "ad 397 v3 - Copy 2" in ZombieROAS1 had no editor). Same brief = same growth guide row, which is
+    already date checked. Only fills ads where nothing else names an editor, and only when every pick for that brief agrees."""
+    try: picks = json.load(open(os.path.join(HERE, 'raw', 'picks.json')))
+    except Exception: return
+    ov = overrides(picks)['ed']
+    said = lambda r: ov.get(r['key']) or (picks.get(r['key']) or {}).get('ed') or ov.get(r['ad']) or (picks.get(r['ad']) or {}).get('ed') or ''
+    by = collections.defaultdict(set)
+    for r in rows:
+        if r['gg'] and not r['static'] and said(r): by[r['gg']['dct']].add(said(r))
+    for r in rows:
+        if r['static'] or r['creator'] or not r['gg'] or said(r) or any((r[k] or {}).get('ed') for k in ('cu', 'sn', 'gg')): continue
+        eds = by.get(r['gg']['dct'], set())
+        if len(eds) == 1 and not eds & {'none', 'Other'}: r['cp'] = next(iter(eds))
 
 def main():
     daily = json.load(open(sys.argv[1]))
@@ -96,6 +114,7 @@ def main():
     tot = collections.defaultdict(lambda: dict(s=0.0, r=0.0, p=0))
     weeks = collections.defaultdict(lambda: collections.defaultdict(lambda: [0.0, 0.0]))
     first, last = {}, {}
+    imps, views = collections.Counter(), collections.Counter()   # impressions and 3-second views per ad
     acct_weeks = collections.defaultdict(float)
     for d, recs in daily['days'].items():
         wk = monday(d)
@@ -103,6 +122,7 @@ def main():
             n = names[r[0]]; sp, rev, pur = r[1], r[2], r[3]
             acct_weeks[wk] += sp
             if 'Engagement' in n: continue
+            imps[n] += r[4] or 0; views[n] += r[5] or 0
             t = tot[n]; t['s'] += sp; t['r'] += rev; t['p'] += pur
             w = weeks[n][wk]; w[0] += sp; w[1] += rev
             if sp > 0:
@@ -174,7 +194,9 @@ def main():
             if ok and (tk.get('cs') or tk.get('editor')):
                 hint = {'cs': tk.get('cs') or '', 'ed': tk.get('editor') or '', 'url': tk.get('url') or ''}
         g = growth_guide.credit_for(n, dct, since, gg_credit, tasks)
-        static = is_static(n, (any_set if auth else home or any_set) or '', ckey[n], tname, m)
+        static = is_static(n, (any_set if auth else home or any_set) or '', ckey[n], tname, m, views[n] / imps[n] if imps[n] else 0)
+        creator = concept_key(n).startswith('Creator: ')
+        if creator: hint, sc, g, static = None, ('', ''), None, False   # creator ads: nobody gets the credit (Santi, 22 Dec)
         if static and not (hint and hint.get('cs')) and not sc[0]:
             # Statics (Santi, 15 Dec): every static gets the CS who briefed it. Ads named 1, 2, TEMPLATE# sit in a set like
             # "[DCT#597] ...CS-Richard" that the number check above skips, so take the CS from any of its sets, then the
@@ -196,8 +218,9 @@ def main():
             'sdct': auth or set_dct(home or any_set or ''),
             'gg': {'cs': g[0], 'ed': g[1], 'dct': dct} if g else None,
             'ggx': gg_conf.get(dct) if dct and dct in gg_conf and not growth_guide.OWN_SERIES.search(n) else None,
-            'static': static,
+            'static': static, 'creator': creator,
         })
+    copy_credit(rows)
     # Statics copied into other sets ("5 - Copy 2" in Zombie6) take the CS of the original ad (Santi, 15 Dec)
     csof = lambda r: ((r['cu'] or {}).get('cs') or (r['sn'] or {}).get('cs') or (r['gg'] or {}).get('cs') or '')
     by_name = {r['ad']: r for r in rows}
@@ -220,6 +243,8 @@ def main():
                'set_concept': {r['ad']: r['concept'] for r in rows if r['concept'] != concept_key(r['ad'])},
                'guide_credit': {r['ad']: [r['gg']['cs'], r['gg']['ed']] for r in rows if r['gg']},
                'static': sorted(r['ad'] for r in rows if r['static']),
+               'creator': sorted(r['ad'] for r in rows if r['creator']),
+               'copy_credit': {r['ad']: r['cp'] for r in rows if r.get('cp')},
                'clickup_credit': {r['ad']: [r['cu']['cs'], r['cu']['ed']] for r in rows if r['cu']}},   # CS = maker on statics (Santi, 15 Dec)
               open(os.path.join(os.path.dirname(os.path.abspath(out)), 'credit_map.json'), 'w'), separators=(',', ':'))
     vc = collections.Counter(r['verdict'] for r in rows)
