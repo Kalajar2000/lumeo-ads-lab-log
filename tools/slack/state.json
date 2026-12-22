@@ -1,5 +1,5 @@
 {
-"overdue_day": "2026-12-21",
+"overdue_day": "2026-12-22",
 "podium_week": "2026-12-07",
 "tasks": {
 "z8qu5dej8x": {
@@ -1057,19 +1057,19 @@
 },
 "z8qu5dp6cn": {
 "name": "S1090_W51_CS-richard_ED-_PE-believes-girth-pleases-partner_A-increases-girth, her-reaction, week-by-week_AW-problem_T-iteration_F-static_URL-size-lander_PG-lumeo",
-"status": "idea"
+"status": "testing"
 },
 "z8qu5dp6dj": {
 "name": "S1091_W51_CS-richard_ED-_PE-believes-girth-pleases-partner_A-increases-girth, her-reaction, week-by-week_AW-problem_T-iteration_F-static_URL-size-lander_PG-lumeo",
-"status": "idea"
+"status": "testing"
 },
 "z8qu5dp6dk": {
 "name": "S1092_W51_CS-richard_ED-_PE-general-performance-girth-lead_A-increases-girth, measurable-result, blood-flow_AW-product_T-net new_F-static_URL-size-lander_PG-lumeo",
-"status": "idea"
+"status": "testing"
 },
 "z8qu5dp6dp": {
 "name": "S1093_W51_CS-richard_ED-_PE-general-performance-girth-lead_A-increases-girth, measurable-result, week-by-week, blood-flow_AW-product_T-net new_F-static_URL-size-lander_PG-lumeo",
-"status": "idea"
+"status": "testing"
 },
 "z8qu5dpg4z": {
 "name": "I1094teration of DCT 1035 (Spend Winner)",
@@ -1115,7 +1115,9 @@
 "#419": "kpi-winner",
 "#422": "spend-winner",
 "#470": "kpi-winner",
+"#476": "kpi-winner",
 "#488": "kpi-winner",
+"#490": "kpi-winner",
 "#5": "spend-winner",
 "#531": "kpi-winner",
 "#548": "spend-winner",
@@ -1123,6 +1125,7 @@
 "#576": "spend-winner",
 "#577": "kpi-winner",
 "#585": "kpi-winner",
+"#592": "kpi-winner",
 "#604": "kpi-winner",
 "#7": "kpi-winner",
 "ALEX-016": "kpi-winner",
@@ -1138,8 +1141,10 @@
 "VS-1035": "spend-winner",
 "VS-1040": "kpi-winner",
 "VS-1068": "kpi-winner",
+"VS-1077": "kpi-winner",
 "VS-1100": "kpi-winner",
 "VS-1107": "kpi-winner",
+"VS-1114": "kpi-winner",
 "VS-1116": "kpi-winner",
 "comic": "kpi-winner",
 "last": "kpi-winner",
