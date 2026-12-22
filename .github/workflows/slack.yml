@@ -22,6 +22,10 @@ on:
         description: 'Post sample messages tagging Santi and Richard'
         type: boolean
         default: false
+      hello:
+        description: 'One test post from Eros in #lumeo-bots tagging Santi'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -45,7 +49,7 @@ jobs:
           SLACK_RESULTS_CHANNEL: ${{ secrets.SLACK_RESULTS_CHANNEL }}
           SLACK_BOTS_CHANNEL: ${{ secrets.SLACK_BOTS_CHANNEL }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
-        run: python3 tools/slack/${{ inputs.test && 'test_posts.py' || 'pipeline.py' }}
+        run: python3 tools/slack/${{ inputs.hello && 'hello.py' || (inputs.test && 'test_posts.py' || 'pipeline.py') }}
       - name: Save state
         if: always()
         run: |
