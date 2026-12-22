@@ -17,6 +17,7 @@ tools/slack/slack.py; SLACK_*_CHANNEL secrets override them.
 """
 import json
 import os
+import re
 import sys
 import time
 import traceback
@@ -130,10 +131,16 @@ def stage_reply(status, cs, ed):
     return None
 
 
+def short_name(name):
+    """V1300_W50_... -> V1300. Santi: the full naming convention is too much in Slack."""
+    m = re.match(r"\s*([A-Za-z]{1,4}\d+)", name or "")
+    return m.group(1).upper() if m else (name or "").split("_")[0].strip()
+
+
 def start_thread(ed_sl, t, status, cs, ed):
     e = " ".join(mention(p) for p in ed) or "no editor set"
     c = " ".join(mention(p) for p in cs) or "no CS set"
-    return post(ed_sl, f"🎬 *Start editing: {t['name']}*\nEditor {e}, you're up. CS {c}. "
+    return post(ed_sl, f"🎬 *Start editing: {short_name(t['name'])}*\nEditor {e}, you're up. CS {c}. "
                        f"{link(t['url'], 'Brief in ClickUp')}")
 
 
