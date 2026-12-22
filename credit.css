@@ -26,7 +26,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .adcell{display:flex;gap:10px;align-items:center;min-width:260px;max-width:420px}
 .adcell img{width:40px;height:40px;object-fit:cover;border-radius:6px;background:var(--panel2);flex:none}
 .adcell .ph{width:40px;height:40px;border-radius:6px;background:var(--panel2);flex:none}
-.adname{font-weight:600;word-break:break-word}
+.adname{overflow-wrap:anywhere;font-weight:600;word-break:break-word}
 .setname{color:var(--muted);font-size:12px;word-break:break-word}
 .setname em{font-style:normal;color:var(--gold2)}
 .on{color:var(--good);font-weight:600} .off{color:var(--muted)}

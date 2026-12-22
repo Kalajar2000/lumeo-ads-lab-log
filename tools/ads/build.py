@@ -24,6 +24,8 @@ SCOPE = 'account'
 KPI_MIN_PUR = 3
 MIN_TEST = 100         # under this lifetime spend the concept never really got tested
 
+VIEW_RATE = 0.10   # images log a few 3-second plays (up to about 5% of impressions); above this it is a video whatever Meta's flag says
+
 def concept_key(name):
     n = name.strip()
     m = re.search(r'^(.*?)_Lumeo®.*trybe', n)
@@ -303,6 +305,7 @@ def task_fits(t, first):
 
 def enrich(c, manual, queue, cu):
     k = c['key']; tag = dict(angle=None, avatar=None, format=None, desc='', src=[], cs='', editor='', concept='')
+    creator = k.startswith('Creator: ')
     q = queue.get(k)
     if q:
         tag['concept'] = q['concept']
@@ -383,6 +386,7 @@ def enrich(c, manual, queue, cu):
         if m.get(f) and m[f] != 'untagged': tag[f] = m[f]
     if m.get('src'): tag['src'] = [m['src']] + [s for s in tag['src'] if s.startswith('Brief') or s == 'ClickUp']
     if not tag['avatar'] and tag['angle']: tag['avatar'] = AVATAR_FROM_ANGLE.get(tag['angle'])
+    if creator: tag['cs'] = tag['editor'] = ''   # creator ads: nobody gets the credit, the pages say "Creator ad" (Santi, 22 Dec)
     if (tag['format'] or '').startswith('static') and tag['cs']:
         tag['editor'] = tag['cs']   # statics: the CS who briefed it also made it (Santi, 15 Dec)
     tag['src'] = '; '.join(dict.fromkeys(tag['src']))

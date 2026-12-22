@@ -38,6 +38,7 @@ let SERVER = PICKS;   // picks.json as the server last returned it; saves are wo
 /* Credit shown for a row: ClickUp first, then a saved pick (its key, then an old pick by ad name), then what the ad set name says,
    then the growth guide sheet (Ad Roadmap column F, "Joel + Daly"). Same order as the scorecard. */
 function credit(row) {
+  if (row.creator) return {cs: {v: 'Creator ad', from: 'creator'}, ed: {v: 'Creator ad', from: 'creator'}};   // nobody gets these (Santi, 22 Dec)
   const cu = row.cu || {}, sn = row.sn || {}, gg = row.gg || {};
   const out = {};
   for (const f of ['cs', 'ed']) {
@@ -46,6 +47,7 @@ function credit(row) {
     else if (pk) out[f] = {v: pk, from: 'pick'};
     else if (norm(sn[f])) out[f] = {v: norm(sn[f]), from: 'set'};
     else if (norm(gg[f])) out[f] = {v: norm(gg[f]), from: 'guide'};
+    else if (f === 'ed' && norm(row.cp)) out[f] = {v: norm(row.cp), from: 'copy'};   // picked by hand on another ad of the same brief
     else out[f] = {v: '', from: ''};
   }
   // Statics (Santi, 15 Dec): the CS who briefed it also made it, so an empty or "no editor" credit takes the CS.
@@ -123,6 +125,7 @@ function sorted(list) {
 }
 function picker(row, f, c) {
   const cur = c[f];
+  if (cur.from === 'creator') return `<span class="cu" title="Creator ads are not credited to anyone on the team.">Creator ad</span>`;
   if (cur.from === 'clickup') {
     const url = row.cu && row.cu.url;
     return `<span class="cu">${esc(label(cur.v))} <a href="${esc(url)}" target="_blank" rel="noopener" title="Credit comes from the ClickUp task. Change it there.">ClickUp</a></span>`;
@@ -137,6 +140,7 @@ function picker(row, f, c) {
   h += `<option value="__other">Other (type a name)…</option></select>`;
   if (cur.from === 'set') h += `<div class="from">from ad set name</div>`;
   if (cur.from === 'guide') h += `<div class="from">from growth guide</div>`;
+  if (cur.from === 'copy') h += `<div class="from">same brief, picked on another ad set</div>`;
   if (cur.from === 'static') h += `<div class="from">static: CS made it</div>`;
   if (!cur.v && f === 'cs' && row.ggx) h += `<div class="from" title="The growth guide lists this DCT number more than once with different people, so it gives no credit.">growth guide disagrees: ${esc(row.ggx.join(' / '))}</div>`;
   return h;
@@ -189,7 +193,7 @@ function render() {
   CUR = list;
   renderBulk();
   const tot = ROWS.reduce((t, r) => t + r.spend, 0), full = ROWS.filter(r => { const c = credit(r); return c.cs.v && c.ed.v; }).reduce((t, r) => t + r.spend, 0);
-  $('#count').textContent = `${list.length.toLocaleString()} ads match · showing ${Math.min(limit, list.length).toLocaleString()} · ${Math.round(100 * full / tot)}% of all VFO spend has CS and editor`;
+  $('#count').textContent = `${list.length.toLocaleString()} ads match · showing ${Math.min(limit, list.length).toLocaleString()} · ${Math.round(100 * full / tot)}% of all VFO spend has CS and editor, or is a creator ad`;
   $('#more').hidden = list.length <= limit;
   document.querySelectorAll('th').forEach(th => { th.classList.toggle('sorted', th.dataset.k === sortK); th.classList.toggle('asc', th.dataset.k === sortK && asc); });
   renderKpis();
@@ -281,13 +285,13 @@ $('#bApply').addEventListener('click', async () => {
   const cs = pickVal('#bCs', '#bCsTxt'), ed = pickVal('#bEd', '#bEdTxt'), v = $('#bV').value === KEEP ? null : $('#bV').value;
   if (cs === null && ed === null && v === null) { toast('Pick a CS, editor or verdict first.'); return; }
   const rows = ROWS.filter(r => SEL.has(r.ad));
-  // one save per credit key (ads in the same ad set share it); ClickUp credit is locked, so those fields are skipped
+  // one save per credit key (ads in the same ad set share it); ClickUp credit and creator ads are locked, so those fields are skipped
   const jobs = [], byKey = {}; let locked = 0;
   for (const r of rows) {
     if (cs !== null || ed !== null) {
       const c = credit(r), vals = byKey[r.key] || (byKey[r.key] = {});
-      if (cs !== null) { if (c.cs.from === 'clickup') locked++; else vals.cs = cs; }
-      if (ed !== null) { if (c.ed.from === 'clickup') locked++; else vals.ed = ed; }
+      if (cs !== null) { if (['clickup', 'creator'].includes(c.cs.from)) locked++; else vals.cs = cs; }
+      if (ed !== null) { if (['clickup', 'creator'].includes(c.ed.from)) locked++; else vals.ed = ed; }
     }
     if (v !== null && (PS.verdict(PICKS, r.ad) || '') !== v) jobs.push({kind: 'v', key: r.ad, value: v});
   }
@@ -296,7 +300,7 @@ $('#bApply').addEventListener('click', async () => {
     const same = Object.entries(vals).every(([f, x]) => norm(PS.get(PICKS, key, f)) === norm(x) && (x !== 'none' || PS.get(PICKS, key, f) === 'none'));
     if (Object.keys(vals).length && !same) jobs.unshift({kind: 'c', key, vals});
   }
-  if (!jobs.length) { toast(locked ? 'Nothing to change (ClickUp credit is locked).' : 'Nothing to change: those ads already have that.'); return; }
+  if (!jobs.length) { toast(locked ? 'Nothing to change (ClickUp and creator ads are locked).' : 'Nothing to change: those ads already have that.'); return; }
   busy = true; renderBulk();
   // every change is worked out from the server copy and sent together: one Make run per ~3,000 characters, not one per ad
   const steps = [];
@@ -315,8 +319,8 @@ $('#bApply').addEventListener('click', async () => {
   busy = false;
   const ok = jobs.length - failed.length;
   $('#bProg').textContent = res.ok
-    ? `${ok} of ${jobs.length} saved for everyone` + (locked ? ` · ${locked} ClickUp fields left alone` : '')
-    : `NOT saved (${res.error}) Press Apply again to retry.` + (locked ? ` · ${locked} ClickUp fields left alone` : '');
+    ? `${ok} of ${jobs.length} saved for everyone` + (locked ? ` · ${locked} locked fields left alone` : '')
+    : `NOT saved (${res.error}) Press Apply again to retry.` + (locked ? ` · ${locked} locked fields left alone` : '');
   if (!failed.length) SEL.clear();
   render();
   toast(failed.length ? `NOT saved: ${failed.length} of ${jobs.length}. Press Apply again to retry.` : `Saved for everyone: ${ok} change${ok === 1 ? '' : 's'}.`, failed.length ? 9000 : 3500);

@@ -150,7 +150,7 @@
       <td class="name" title="${esc((c.names || []).join('\n'))}"><b>${esc(c.key)}</b><small>${esc(c.desc || c.concept || (c.names || [])[0] || '')}</small>${c.tag_src ? `<small>Tags: ${esc(c.tag_src)}</small>` : ''}</td>
       <td>${pill(c.verdict)}</td><td class="n">${money(c.spend)}</td><td class="n ${roasCls(c.roas, bar)}">${rx(c.roas)}</td>
       <td class="n">${c.purchases}</td><td class="n">${c.cpa ? '$' + Math.round(c.cpa) : '–'}</td><td class="n">${pct(c.hook_rate)}</td><td class="n">${c.ads}</td>
-      <td>${tags(c)}</td><td><small>${esc([c.cs, c.editor].filter(Boolean).join(' / ') || '–')}</small></td>
+      <td>${tags(c)}</td><td><small>${esc(/^Creator: /.test(c.key) ? 'Creator ad' : [c.cs, c.editor].filter(Boolean).join(' / ') || '–')}</small></td>
       <td><small>${day(c.first)}${day(c.last) !== day(c.first) ? ' to ' + day(c.last) : ''}</small></td></tr>`).join('') + '</tbody>';
     $('#alltbl').querySelectorAll('th.sort').forEach((th) => th.addEventListener('click', () => {
       const k = th.dataset.k; if (k === sortKey) sortDir *= -1; else { sortKey = k; sortDir = ['key', 'verdict', 'first'].includes(k) ? 1 : -1; }

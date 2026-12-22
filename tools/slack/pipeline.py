@@ -211,6 +211,8 @@ def code_of(c):
 def ad_block(c, hooks, people, line):
     ppl = tags([person(c.get("cs"), people)] if c.get("cs") else [],
                [person(c.get("editor"), people)] if c.get("editor") else [])
+    if c["key"].startswith("Creator: "):   # nobody on the team gets creator ads (Santi, 22 Dec)
+        ppl = "Creator ad"
     b = {"type": "section", "text": {"type": "mrkdwn", "text": f"{line}\n{ppl}"}}
     url = thumb(c, hooks)
     if url:
