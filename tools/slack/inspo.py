@@ -1,4 +1,4 @@
-"""Daily ad inspiration posts for #inspo-swipe-file.
+"""Weekly ad inspiration posts for #inspo-swipe-file.
 
 A scheduled Claude task picks the ads (see tools/slack/inspo/README.md) and pushes
 tools/slack/inspo/picks/<YYYY-MM-DD>.json. That push starts .github/workflows/inspo.yml, which posts them as Eros.
@@ -6,7 +6,7 @@ tools/slack/inspo/picks/<YYYY-MM-DD>.json. That push starts .github/workflows/in
   python3 tools/slack/inspo.py save-image <url> <name>   save a small copy of an image whose link expires
   python3 tools/slack/inspo.py check <picks.json>        validate before pushing
   python3 tools/slack/inspo.py post <picks.json>         post ("mode": "sample" -> #lumeo-bots, "live" -> #inspo-swipe-file)
-  python3 tools/slack/inspo.py watch                     warn in #lumeo-bots when today's picks never arrived
+  python3 tools/slack/inspo.py watch                     warn in #lumeo-bots when this Monday's picks never arrived
 """
 import datetime
 import io
@@ -30,7 +30,7 @@ POSTS = {
     "supplements": ("💊 Big supplement ads", 3, False),
     "statics": ("🖼️ Statics", 5, True),
 }
-REQUIRED = ("id", "brand", "hook", "image", "url", "stats", "steal", "source")
+REQUIRED = ("id", "brand", "image", "url", "source")
 SOURCES = ("Gethookd", "Trendtrack", "Foreplay")
 # Santi, 24 Dec: no competitor ads. Our own ads don't belong here either.
 BLOCKED = ("lumeo", "semex", "maxxm", "popstar", "your nectar", "baker's organics", "bakers organics",
@@ -127,14 +127,10 @@ def build(key, picks, date, sample):
     head = f"{title} · {day}"
     blocks = [{"type": "header", "text": {"type": "plain_text", "text": ("SAMPLE · " if sample else "") + head}}]
     for i, p in enumerate(picks, 1):
-        links = [link(p["url"], "🖼️ Open" if big else "▶️ Watch")]
-        if p.get("library_url"):
-            links.append(link(p["library_url"], "Ad Library"))
-        text = (f"*{i}. {esc(p['brand'])}*\n“{esc(p['hook'])}”\n📈 {esc(p['stats'])}\n"
-                f"💡 *Steal:* {esc(p['steal'])}\n{' · '.join(links)} · {p['source']}")
+        # Santi, 24 Dec: no long texts, only whose ad it is and the link.
+        text = f"*{i}. {esc(p['brand'])}* · {link(p['url'], 'Open the ad' if big else 'Watch the ad')}"
         section = {"type": "section", "text": {"type": "mrkdwn", "text": text}}
         img = {"type": "image", "image_url": image_url(p["image"]), "alt_text": f"{p['brand']} ad"}
-        blocks.append({"type": "divider"})
         if big:
             blocks += [section, img]
         else:
