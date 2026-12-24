@@ -1,0 +1,23 @@
+name: ClickUp webhook (instant Slack posts)
+
+# Manual only. Points ClickUp's status-change webhook at the Make scenario that starts slack.yml.
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'list, create or delete'
+        default: list
+      value:
+        description: 'Make webhook URL (create) or webhook id (delete)'
+        default: ''
+
+jobs:
+  hook:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          CLICKUP_TOKEN: ${{ secrets.CLICKUP_TOKEN || secrets.CLICKUPLUMEO }}
+          ACTION: ${{ inputs.action }}
+          VALUE: ${{ inputs.value }}
+        run: python3 tools/slack/clickup_webhook.py "$ACTION" "$VALUE"
