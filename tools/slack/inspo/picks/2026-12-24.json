@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-24",
+  "mode": "sample",
+  "notes": "Video test, no statics this time.",
+  "posts": {
+    "any_brand": [
+      {
+        "id": "facebook_3689079764563768",
+        "brand": "Shopify",
+        "image": "https://medias.trendtrack.io/facebook/thumbnails/f50062d16e2ebf96dd89d070242096358524d64381996b5c3b1a51e52a99cc1a.jpg",
+        "url": "https://medias.trendtrack.io/facebook/video/5d9cb699fc17f1e177e68ca5ec0b510f675552f4ab8ba9d2e2902c0152b40cc0.mp4",
+        "source": "Trendtrack",
+        "video": "https://medias.trendtrack.io/facebook/video/5d9cb699fc17f1e177e68ca5ec0b510f675552f4ab8ba9d2e2902c0152b40cc0.mp4"
+      },
+      {
+        "id": "251287888",
+        "brand": "Warrior Workouts by Lasta",
+        "image": "img/2026-12-24-warrior-workouts.jpg",
+        "url": "https://app.gethookd.ai/share/ad/251287888?signature=bc43f2fdf3816cb1f9582d10c830feb3ca933dfe189d62300b4b911f1663a7b0",
+        "source": "Gethookd",
+        "video": "https://app.gethookd.ai/api/v1/media/251287888/595699982/download?expires=1798206435&signature=d1abbe4948cb70f77665bfd98844fc744b9e66d05088329dbbebfe2235c5e992"
+      },
+      {
+        "id": "257298112",
+        "brand": "Amanda Hayes",
+        "image": "img/2026-12-24-amanda-hayes.jpg",
+        "url": "https://app.gethookd.ai/share/ad/257298112?signature=177766c4415923c3658a5853ffdf1f096c85a5966006e98508b23f41c0af805f",
+        "source": "Gethookd",
+        "video": "https://app.gethookd.ai/api/v1/media/257298112/604024818/download?expires=1798206435&signature=53e075cbd39306209d1c47e43c457895f984250bb94c495c821986813dfb0a8a"
+      }
+    ],
+    "supplements": [
+      {
+        "id": "facebook_4581288792110138",
+        "brand": "Humantra",
+        "image": "https://medias.trendtrack.io/facebook/thumbnails/95c1e1de6a6f0c787dc1771955e5c20b38bac7f3f04a9f6813fe3b949305df27.jpg",
+        "url": "https://medias.trendtrack.io/facebook/video/68a58fe9e5a5e60961280ea9612c287723e21a40f45cbaab8e868ed4413e3293.mp4",
+        "source": "Trendtrack",
+        "video": "https://medias.trendtrack.io/facebook/video/68a58fe9e5a5e60961280ea9612c287723e21a40f45cbaab8e868ed4413e3293.mp4"
+      },
+      {
+        "id": "247600001",
+        "brand": "Primal Queen",
+        "image": "img/2026-12-24-primal-queen.jpg",
+        "url": "https://app.gethookd.ai/share/ad/247600001?signature=1eeaa0d80523e7cac5017e27cd616d55a85f7092995b906293f33f16fd933475",
+        "source": "Gethookd",
+        "video": "https://app.gethookd.ai/api/v1/media/247600001/591194572/download?expires=1798206435&signature=06296853fda63a6a5a57957d9199773ff394a9b7ed7435a0b3c9123252aaf439"
+      },
+      {
+        "id": "246999326",
+        "brand": "Creatine Gummy",
+        "image": "img/2026-12-24-creatine-gummy.jpg",
+        "url": "https://app.gethookd.ai/share/ad/246999326?signature=da41ded4c02a5c1af9b54510c30729b3be94194321e3625bfaaa1ee23583a134",
+        "source": "Gethookd",
+        "video": "https://app.gethookd.ai/api/v1/media/246999326/590654352/download?expires=1798206435&signature=7212be848fe06d5dc5c8699d69f3f9af5087c87aa6b243ebcb3c37b7bfe7feb2"
+      }
+    ]
+  }
+}
