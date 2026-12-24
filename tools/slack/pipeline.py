@@ -85,12 +85,13 @@ def field_names(task, name):
 
 def person(name, people):
     n = (name or "").lower().replace(" ", "")
-    for p in people.values():
-        if not isinstance(p, dict):
-            continue
-        keys = [p["name"].lower()] + [a.lower() for a in p.get("aliases", [])]
-        if any(n.startswith(k) or k.startswith(n) for k in keys if k and n):
-            return p
+    rows = [(p, [p["name"].lower()] + [a.lower() for a in p.get("aliases", [])])
+            for p in people.values() if isinstance(p, dict)]
+    # exact name first, then prefixes: "joe" must not land on Joel just because it comes first
+    for test in (lambda k: n == k, lambda k: n.startswith(k), lambda k: k.startswith(n)):
+        for p, keys in rows:
+            if n and any(k and test(k) for k in keys):
+                return p
     return {"name": name}
 
 
