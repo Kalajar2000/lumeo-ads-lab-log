@@ -208,7 +208,42 @@ def code_of(c):
     return ("S" if c.get("family") == "static" else "V") + re.sub(r"^(#|VS-)", "", c["key"])   # static keys are VS-1035: S1035, not SVS-1035
 
 
+_MEDIA = None
+
+
+def media():
+    """Scorecards' media.json (ad name -> Meta ids + fb.me preview link). slack.yml downloads it."""
+    global _MEDIA
+    if _MEDIA is None:
+        f = os.path.join(ROOT, "tools", "ads", "raw", "media.json")
+        try:
+            _MEDIA = json.load(open(f)) if os.path.exists(f) else {}
+        except ValueError:
+            _MEDIA = {}
+    return _MEDIA
+
+
+def ad_link(c, hooks):
+    """Preview link of the concept's top ad that has one (opens the ad without Ads Manager), or None."""
+    m = media()
+    names = c.get("top_ads", []) + [n for n, a in hooks.items() if a.get("k") == c["key"]]
+    for n in names:
+        if (m.get(n) or {}).get("preview"):
+            return m[n]["preview"]
+    return None
+
+
+def batch_of(c):
+    """What to type in Meta / Triple Whale search (Victor, 24 Dec). The bare number finds every name the
+    concept has run under: DCT#398 sets, ad 398 v1 ads, V1033_W49 and S1035 sets."""
+    if c["key"].startswith("Creator: "):
+        return c["key"][9:]
+    return re.sub(r"\D", "", c["key"]) or c["key"]
+
+
 def ad_block(c, hooks, people, line):
+    url = ad_link(c, hooks)
+    line += f"\n🔎 Batch *{batch_of(c)}*" + (f" · {link(url, '▶️ Watch the ad')}" if url else "")
     ppl = tags([person(c.get("cs"), people)] if c.get("cs") else [],
                [person(c.get("editor"), people)] if c.get("editor") else [])
     if c["key"].startswith("Creator: "):   # nobody on the team gets creator ads (Santi, 22 Dec)
