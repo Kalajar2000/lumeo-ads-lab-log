@@ -36,6 +36,7 @@ SOURCES = ("Gethookd", "Trendtrack", "Foreplay")
 BLOCKED = ("lumeo", "semex", "maxxm", "popstar", "your nectar", "baker's organics", "bakers organics",
            "true healthy man", "mars men", "primal viking", "beyond alpha")
 KEEP_DAYS = 365
+MAX_VIDEO = 200 * 1024 * 1024   # Bigger videos go out as picture and link
 
 
 def load_state():
@@ -97,6 +98,8 @@ def problems(data, state):
                 out.append(f"{name}: already posted on {state['seen'][k]}")
             if not p["url"].startswith("https://"):
                 out.append(f"{name}: url must be https")
+            if p.get("video") and not p["video"].startswith("https://"):
+                out.append(f"{name}: video must be https")
             if p["image"].startswith("img/"):
                 if not os.path.exists(os.path.join(INSPO, p["image"])):
                     out.append(f"{name}: {p['image']} is not saved")
@@ -121,21 +124,62 @@ def image_url(path):
                       ref=os.environ.get("IMAGE_REF") or "main", path=path)
 
 
-def build(key, picks, date, sample):
-    title, _, big = POSTS[key]
+def pick_text(i, p, label):
+    # Santi, 24 Dec: no long texts, only whose ad it is and the link.
+    return f"*{i}. {esc(p['brand'])}* · {link(p['url'], label)}"
+
+
+def heading(key, date, sample):
     day = datetime.date.fromisoformat(date).strftime("%a %-d %b")
-    head = f"{title} · {day}"
-    blocks = [{"type": "header", "text": {"type": "plain_text", "text": ("SAMPLE · " if sample else "") + head}}]
+    head = f"{POSTS[key][0]} · {day}"
+    return head, {"type": "header", "text": {"type": "plain_text", "text": ("SAMPLE · " if sample else "") + head}}
+
+
+def pick_blocks(i, p, big):
+    section = {"type": "section", "text": {"type": "mrkdwn", "text": pick_text(i, p, "Open the ad" if big else "Watch the ad")}}
+    img = {"type": "image", "image_url": image_url(p["image"]), "alt_text": f"{p['brand']} ad"}
+    return [section, img] if big else [{**section, "accessory": img}]
+
+
+def build(key, picks, date, sample):
+    head, top = heading(key, date, sample)
+    blocks = [top]
     for i, p in enumerate(picks, 1):
-        # Santi, 24 Dec: no long texts, only whose ad it is and the link.
-        text = f"*{i}. {esc(p['brand'])}* · {link(p['url'], 'Open the ad' if big else 'Watch the ad')}"
-        section = {"type": "section", "text": {"type": "mrkdwn", "text": text}}
-        img = {"type": "image", "image_url": image_url(p["image"]), "alt_text": f"{p['brand']} ad"}
-        if big:
-            blocks += [section, img]
-        else:
-            blocks.append({**section, "accessory": img})
+        blocks += pick_blocks(i, p, POSTS[key][2])
     return head, blocks
+
+
+def video_url(p):
+    return p.get("video") or (p["url"] if p["url"].endswith(".mp4") else "")
+
+
+def download(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        kind = r.headers.get("Content-Type", "")
+        if not kind.startswith("video/"):
+            raise RuntimeError(f"link is not a video ({kind})")
+        data = r.read(MAX_VIDEO + 1)
+    if len(data) > MAX_VIDEO:
+        raise RuntimeError("video is over 200 MB")
+    return data
+
+
+def post_videos(channel, key, picks, date, sample, posted):
+    """One message per ad, so its video plays under its name. Returns why any ad went out as a picture instead."""
+    head, top = heading(key, date, sample)
+    channel.post(head, blocks=[top])
+    failed = []
+    for i, p in enumerate(picks, 1):
+        try:
+            if not video_url(p):
+                raise RuntimeError("no video link")
+            channel.upload(download(video_url(p)), brand_key(p["brand"]) + ".mp4", pick_text(i, p, "Open the ad"))
+        except (OSError, RuntimeError) as e:   # URLError and timeouts are OSError
+            failed.append(f"{p['brand']}: {e}")
+            channel.post(f"{i}. {p['brand']}", blocks=pick_blocks(i, p, False))
+        posted(p)
+    return failed
 
 
 def post(path):
@@ -153,20 +197,36 @@ def post(path):
     sample = data["mode"] == "sample"
     channel = bots if sample else Slack("SLACK_INSPO_CHANNEL", "SLACK_INSPO_WEBHOOK")
     done = state["posted"].setdefault(data["date"], [])
+    videos = not dry and channel.can_upload()
+    failed = []
+
+    def posted(p):
+        if not sample:
+            state["seen"][ad_key(p["id"])] = data["date"]
+            save_state(state)   # after every post, so a re-run never repeats one
+
     for key in POSTS:
         picks = data["posts"].get(key, [])
+        if not sample:
+            picks = [p for p in picks if ad_key(p["id"]) not in state["seen"]]
         if not picks or (not sample and key in done):
             continue
         text, blocks = build(key, picks, data["date"], sample)
         if dry:
             print(json.dumps({"text": text, "blocks": blocks}, ensure_ascii=False, indent=1))
             continue
-        channel.post(text, blocks=blocks)
+        if videos and not POSTS[key][2]:
+            failed += post_videos(channel, key, picks, data["date"], sample, posted)
+        else:
+            channel.post(text, blocks=blocks)
         print(f"posted {key}: {len(picks)}")
         if not sample:
             done.append(key)
-            state["seen"].update({ad_key(p["id"]): data["date"] for p in picks})
-            save_state(state)   # after every post, so a re-run never repeats one
+            for p in picks:
+                posted(p)
+    if failed:
+        print("\n".join(failed))
+        bots.post(f"⚠️ Inspo {data['date']}: posted as picture and link, no video:\n" + "\n".join("• " + esc(f) for f in failed))
     if data.get("notes") and not dry:
         bots.post(f"ℹ️ Inspo {data['date']}: {esc(data['notes'])}")
 
