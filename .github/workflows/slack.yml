@@ -9,6 +9,8 @@ name: Slack pipeline posts
 on:
   schedule:
     - cron: '10 7-19/2 * * 1-6'   # every 2 hours, 8:10 to 20:10 Madrid, Mon to Sat
+  repository_dispatch:
+    types: [clickup]               # instant: ClickUp status change -> Make -> GitHub (clickup-webhook.yml)
   workflow_run:
     workflows: ['Rebuild ads data']
     types: [completed]
