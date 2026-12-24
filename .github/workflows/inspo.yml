@@ -1,0 +1,78 @@
+name: Inspo channel posts
+
+# Posts the ads picked by the Monday Claude task (tools/slack/inspo/README.md) as Eros.
+#   "mode": "sample" -> #lumeo-bots, nothing is remembered
+#   "mode": "live"   -> #inspo-swipe-file, then picks, images and state are saved on main
+on:
+  push:
+    paths: ['tools/slack/inspo/picks/*.json']
+  schedule:
+    - cron: '20 10 * * 1'   # Mondays, 11:20 Madrid (12:20 in summer): warn in #lumeo-bots if today never posted
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Picks file to post, YYYY-MM-DD'
+        required: true
+      dry_run:
+        description: 'Only print what it would post'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: inspo-posts
+
+jobs:
+  post:
+    # The bot's own save to main does not start this again (GITHUB_TOKEN pushes never start workflows).
+    if: ${{ !github.event.deleted }}
+    runs-on: ubuntu-latest
+    env:
+      SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN || secrets.LUMEO_SLACK_BOT }}
+      SLACK_BOTS_CHANNEL: ${{ secrets.SLACK_BOTS_CHANNEL }}
+      DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+      IMAGE_REF: ${{ github.sha }}
+      PICKED_DATE: ${{ inputs.date }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check today was posted
+        if: github.event_name == 'schedule'
+        run: python3 tools/slack/inspo.py watch
+      - name: Post to Slack
+        if: github.event_name != 'schedule'
+        run: |
+          # The picks file comes from the pushed branch, the list of ads already posted always from main.
+          git show origin/main:tools/slack/inspo/state.json > tools/slack/inspo/state.json 2>/dev/null || git checkout -q -- tools/slack/inspo/state.json
+          if [ -n "$PICKED_DATE" ]; then f="tools/slack/inspo/picks/$PICKED_DATE.json"
+          else f=$(git show --name-only --diff-filter=AM --format= HEAD -- tools/slack/inspo/picks | tail -1); fi
+          if [ -z "$f" ]; then echo "No picks in this push"; exit 0; fi
+          echo "PICKS=$f" >> "$GITHUB_ENV"
+          python3 tools/slack/inspo.py post "$f"
+      - name: Save to main
+        if: always() && env.PICKS != '' && env.DRY_RUN != '1'
+        run: |
+          if ! grep -q '"mode": "live"' "$PICKS"; then echo "Sample, nothing to save"; exit 0; fi
+          keep=$(mktemp -d)
+          cp -r tools/slack/inspo/. "$keep/"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3; do
+            git fetch -q origin main && git checkout -q -f -B save-main origin/main
+            mkdir -p tools/slack/inspo/picks tools/slack/inspo/img
+            cp "$keep/state.json" tools/slack/inspo/state.json
+            cp "$keep/picks/$(basename "$PICKS")" tools/slack/inspo/picks/
+            cp -n "$keep"/img/*.jpg tools/slack/inspo/img/ 2>/dev/null || true
+            git add tools/slack/inspo/state.json tools/slack/inspo/picks tools/slack/inspo/img
+            if git diff --cached --quiet; then echo "No change"; exit 0; fi
+            git commit -q -m "Inspo picks $(basename "$PICKS" .json)"
+            git push -q origin save-main:main && exit 0
+            sleep 5
+          done
+          exit 1

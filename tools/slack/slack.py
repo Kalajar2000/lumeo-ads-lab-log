@@ -18,6 +18,7 @@ CHANNELS = {
     "SLACK_BRIEFS_CHANNEL": "C0CTSCP2HS8",    # #lumeo-briefs
     "SLACK_RESULTS_CHANNEL": "C0CTLNT07AS",   # #lumeo-results
     "SLACK_BOTS_CHANNEL": "C0CTNGP8U02",      # #lumeo-bots (private, Lumeo Bot invited)
+    "SLACK_INSPO_CHANNEL": "C0CTNGG5D50",     # #inspo-swipe-file
 }
 _USERS = None
 

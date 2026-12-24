@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-24",
+  "mode": "sample",
+  "notes": "",
+  "posts": {
+    "any_brand": [
+      {
+        "id": "facebook_1960649525380902",
+        "brand": "Craft Story",
+        "image": "https://medias.trendtrack.io/facebook/thumbnails/4ddce616be83639e4eeb769f4e5308b783b0d58b9e2ada86cb62014bd21c8724.jpg",
+        "url": "https://medias.trendtrack.io/facebook/video/e4cb95911e0e857f0aac1a04339b679264bfa1321396e64d0797f8f4e54e8ab8.mp4",
+        "source": "Trendtrack"
+      }
+    ],
+    "supplements": [
+      {
+        "id": "facebook_4221965358097873",
+        "brand": "Ankhway",
+        "image": "https://medias.trendtrack.io/facebook/thumbnails/506eac4c01f79addc211725ac76b40585990eb56e5b2c08067656ca93cce53b3.jpg",
+        "url": "https://medias.trendtrack.io/facebook/video/f562df7ba3ffdbe449815c633884e7570ff75dc5c343ca97600f3d8bedfdca6a.mp4",
+        "source": "Trendtrack"
+      }
+    ],
+    "statics": [
+      {
+        "id": "248015044",
+        "brand": "Zest",
+        "image": "img/2026-12-24-zest.jpg",
+        "url": "https://app.gethookd.ai/share/ad/248015044?signature=01d7a36c0c4bde4b60e6f41947df07a1541acb9451863f70194f046647146542",
+        "source": "Gethookd"
+      }
+    ]
+  }
+}
