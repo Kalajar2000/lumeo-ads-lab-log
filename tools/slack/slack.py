@@ -8,6 +8,7 @@ The bot token is preferred because every ad gets its own thread, so the CS and e
 import json
 import os
 import time
+import urllib.parse
 import urllib.request
 import urllib.error
 import urllib.request as _ur
@@ -74,6 +75,35 @@ class Slack:
         _post(self.webhook, {"text": text, "unfurl_links": False})
         time.sleep(1)
         return None
+
+    def can_upload(self):
+        """True when the bot token has the files:write scope."""
+        if not self.threads:
+            return False
+        req = urllib.request.Request("https://slack.com/api/auth.test", data=b"", headers={"Authorization": "Bearer " + self.token})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return "files:write" in (r.headers.get("x-oauth-scopes") or "").replace(" ", "").split(",")
+
+    def upload(self, data, filename, text):
+        """Posts a file with text above it. Slack plays videos in place. Raises RuntimeError when Slack refuses.
+
+        The bot must be a member of the channel, also in public ones."""
+        def call(method, **args):
+            req = urllib.request.Request("https://slack.com/api/" + method, data=urllib.parse.urlencode(args).encode(),
+                                         headers={"Authorization": "Bearer " + self.token})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                res = json.loads(r.read())
+            if not res.get("ok"):
+                raise RuntimeError(f"{method}: {res.get('error')}")
+            return res
+
+        up = call("files.getUploadURLExternal", filename=filename, length=len(data))
+        req = urllib.request.Request(up["upload_url"], data=data, headers={"Content-Type": "application/octet-stream"})
+        with urllib.request.urlopen(req, timeout=300) as r:
+            r.read()
+        call("files.completeUploadExternal", files=json.dumps([{"id": up["file_id"], "title": filename}]),
+             channel_id=self.channel, initial_comment=text)
+        time.sleep(6)   # Slack shares the file a moment later, so wait to keep the posts in order
 
 
 def _slack_users():

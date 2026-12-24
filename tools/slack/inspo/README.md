@@ -6,7 +6,8 @@ A scheduled Claude task follows this file every Monday around 8:45 Madrid. It pi
 ## Rules from Santi (24 Dec 2026)
 
 - It goes out once a week, on Monday.
-- No long texts: each ad shows its brand, its picture and the link, nothing else.
+- No long texts: each ad shows its brand, its video or picture and the link, nothing else.
+- Videos play inside Slack. The workflow uploads the file, and falls back to picture and link when it can't.
 - At least 3 per type every time. Statics get more: 5.
 - No competitor ads (the list is `BLOCKED` in `tools/slack/inspo.py`) and none of our own.
 - Use Gethookd, Trendtrack and Foreplay. Do not use Virlo until Lumeo has its own paid account.
@@ -35,7 +36,7 @@ Use `page` 2 on days when page 1 is mostly brands already posted.
 
 Gethookd `search_ads` (0.01 credit an ad, 300 ads a run at most). Shared settings: `status` active, `language` en,
 `started_after` 30 days ago, `performance_stars` "5", `ads_per_brand_limit` 1, `limit` 20.
-Fields: id, title, hook, days_active, impression_rank, rank_delta_7d, used_count, share_url, brand.name, media.thumbnail_url, primary_image_url.
+Fields: id, title, hook, days_active, impression_rank, rank_delta_7d, used_count, share_url, brand.name, media.thumbnail_url, media.download_url, primary_image_url.
 
 - Supplements: `niche` "30", `active_ads_count` 50, `sort_column` performance_score, once with `ad_format` videos and once with images.
 - Any brand images: no niche, `active_ads_count` 200, `sort_column` used_count.
@@ -63,6 +64,7 @@ Save `picks/<today in Madrid>.json`. Copy the shape of `example.json`, which sho
 - `mode`: "live" posts in #inspo-swipe-file. "sample" posts in #lumeo-bots and remembers nothing.
 - `id`: the Meta ad id when the tool gives it (`facebook_123` or `ad_id`), else the tool's own id.
 - `url`: the video or image file for Trendtrack, `share_url` exactly as returned for Gethookd, `foreplay_url` for Foreplay.
+- `video` (video ads only): the file itself. Trendtrack's video link, `media.download_url` for Gethookd (works for 24 hours, so push the same day), `video` for Foreplay.
 - `image`: the Trendtrack or Foreplay link as it is. Gethookd links expire within a day, so save a copy:
   `pip install pillow`, then `python3 tools/slack/inspo.py save-image "<url>" <date>-<brand>` and use the `img/...` path it prints. Do the same for any picture over 5 MB.
 
