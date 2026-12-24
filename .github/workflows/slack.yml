@@ -37,6 +37,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Ad preview links (scorecards media.json)
+        run: |
+          mkdir -p tools/ads/raw
+          curl -fsSL https://kalajar2000.github.io/lumeo-scorecards/media.json -o tools/ads/raw/media.json || echo '{}' > tools/ads/raw/media.json
       - name: Post to Slack
         env:
           CLICKUP_TOKEN: ${{ secrets.CLICKUP_TOKEN || secrets.CLICKUPLUMEO }}
