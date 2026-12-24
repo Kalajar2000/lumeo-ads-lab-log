@@ -103,7 +103,7 @@ class Slack:
             r.read()
         call("files.completeUploadExternal", files=json.dumps([{"id": up["file_id"], "title": filename}]),
              channel_id=self.channel, initial_comment=text)
-        time.sleep(6)   # Slack shares the file a moment later, so wait to keep the posts in order
+        time.sleep(20)   # Slack shares the file some seconds later (6 was too short), so wait to keep the posts in order
 
 
 def _slack_users():
