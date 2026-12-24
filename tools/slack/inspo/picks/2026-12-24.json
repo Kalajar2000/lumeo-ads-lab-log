@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-24",
+  "mode": "sample",
+  "notes": "",
+  "posts": {
+    "any_brand": [
+      {
+        "id": "facebook_3689079764563768",
+        "brand": "Shopify",
+        "image": "https://medias.trendtrack.io/facebook/thumbnails/f50062d16e2ebf96dd89d070242096358524d64381996b5c3b1a51e52a99cc1a.jpg",
+        "url": "https://medias.trendtrack.io/facebook/video/5d9cb699fc17f1e177e68ca5ec0b510f675552f4ab8ba9d2e2902c0152b40cc0.mp4",
+        "source": "Trendtrack"
+      },
+      {
+        "id": "251287888",
+        "brand": "Warrior Workouts by Lasta",
+        "image": "img/2026-12-24-warrior-workouts.jpg",
+        "url": "https://app.gethookd.ai/share/ad/251287888?signature=bc43f2fdf3816cb1f9582d10c830feb3ca933dfe189d62300b4b911f1663a7b0",
+        "source": "Gethookd"
+      },
+      {
+        "id": "257298112",
+        "brand": "Amanda Hayes",
+        "image": "img/2026-12-24-amanda-hayes.jpg",
+        "url": "https://app.gethookd.ai/share/ad/257298112?signature=177766c4415923c3658a5853ffdf1f096c85a5966006e98508b23f41c0af805f",
+        "source": "Gethookd"
+      }
+    ],
+    "supplements": [
+      {
+        "id": "facebook_4581288792110138",
+        "brand": "Humantra",
+        "image": "https://medias.trendtrack.io/facebook/thumbnails/95c1e1de6a6f0c787dc1771955e5c20b38bac7f3f04a9f6813fe3b949305df27.jpg",
+        "url": "https://medias.trendtrack.io/facebook/video/68a58fe9e5a5e60961280ea9612c287723e21a40f45cbaab8e868ed4413e3293.mp4",
+        "source": "Trendtrack"
+      },
+      {
+        "id": "247600001",
+        "brand": "Primal Queen",
+        "image": "img/2026-12-24-primal-queen.jpg",
+        "url": "https://app.gethookd.ai/share/ad/247600001?signature=1eeaa0d80523e7cac5017e27cd616d55a85f7092995b906293f33f16fd933475",
+        "source": "Gethookd"
+      },
+      {
+        "id": "246999326",
+        "brand": "Creatine Gummy",
+        "image": "img/2026-12-24-creatine-gummy.jpg",
+        "url": "https://app.gethookd.ai/share/ad/246999326?signature=da41ded4c02a5c1af9b54510c30729b3be94194321e3625bfaaa1ee23583a134",
+        "source": "Gethookd"
+      }
+    ],
+    "statics": [
+      {
+        "id": "facebook_4028906937251119",
+        "brand": "Nutrition Geeks",
+        "image": "img/2026-12-24-nutrition-geeks.jpg",
+        "url": "https://medias.trendtrack.io/facebook/image/2e7808585666702b43996ae60cfd7657ffef7772aec831a00f38fd038a9cb9cb.png",
+        "source": "Trendtrack"
+      },
+      {
+        "id": "facebook_1071432205934469",
+        "brand": "Ankhway",
+        "image": "https://medias.trendtrack.io/facebook/image/86e43474224f05ae4e1da9b37a504d765fe2e83a58a683093dbb7973d34ccf2e.jpg",
+        "url": "https://medias.trendtrack.io/facebook/image/86e43474224f05ae4e1da9b37a504d765fe2e83a58a683093dbb7973d34ccf2e.jpg",
+        "source": "Trendtrack"
+      },
+      {
+        "id": "2092720011349857",
+        "brand": "CS2",
+        "image": "https://r2.foreplay.co/658f38617fec1fa023f5f653a7bb85a5ef4267c84c1b505342ec9cb74c131f79.png",
+        "url": "https://app.foreplay.co/discovery?ad=zU9n6ZxsIjI6tHjj40JK",
+        "source": "Foreplay"
+      },
+      {
+        "id": "4594844744127162",
+        "brand": "SiPhox Health",
+        "image": "https://r2.foreplay.co/5b54684dd330ba5374dd18fda5cb2d4f5ca71186eeda62188c5bf9693f6d24c1.png",
+        "url": "https://app.foreplay.co/discovery?ad=zVFnKw1H2CbZ2INxdIgN",
+        "source": "Foreplay"
+      },
+      {
+        "id": "259424595",
+        "brand": "Runnr Active",
+        "image": "img/2026-12-24-runnr-active.jpg",
+        "url": "https://app.gethookd.ai/share/ad/259424595?signature=c78022f64a56092bb6bdc92274cde935e5692cabc60bc95bc7efbac6c41f71a1",
+        "source": "Gethookd"
+      }
+    ]
+  }
+}
