@@ -1,13 +1,13 @@
 name: Inspo channel posts
 
-# Posts the ads picked by the Monday Claude task (tools/slack/inspo/README.md) as Eros.
+# Posts the ads picked by the Claude task that runs every two days (tools/slack/inspo/README.md) as Eros.
 #   "mode": "sample" -> #lumeo-bots, nothing is remembered
 #   "mode": "live"   -> #inspo-swipe-file, then picks, images and state are saved on main
 on:
   push:
     paths: ['tools/slack/inspo/picks/*.json']
   schedule:
-    - cron: '20 10 * * 1'   # Mondays, 11:20 Madrid (12:20 in summer): warn in #lumeo-bots if today never posted
+    - cron: '20 10 1-29/2 * *'   # Same days as the Claude task, 11:20 Madrid (12:20 in summer): warn in #lumeo-bots if today never posted
   workflow_dispatch:
     inputs:
       date:
