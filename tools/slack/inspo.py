@@ -37,7 +37,8 @@ SOURCES = ("Gethookd", "Trendtrack", "Foreplay")
 OWN = "lumeo"   # Our own ads never go out
 # Santi, 25 Dec: competitors get their own post, so they stay out of the other groups.
 COMPETITORS = ("semex", "maxxm", "popstar", "your nectar", "baker's organics", "bakers organics", "true healthy man",
-               "preggo", "sperm worms", "load boost", "holy grail", "x-load", "mars men", "primal viking", "beyond alpha")
+               "preggo", "nitro wood", "inno supps", "sperm worms", "load boost", "holy grail", "x-load", "mars men",
+               "primal viking", "beyond alpha")
 KEEP_DAYS = 365
 MAX_VIDEO = 200 * 1024 * 1024   # Bigger videos go out as picture and link
 

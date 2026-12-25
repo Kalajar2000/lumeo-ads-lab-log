@@ -47,7 +47,7 @@ Fields: id, title, hook, days_active, impression_rank, rank_delta_7d, used_count
   sheet and pick by eye, then check frames of the video: skin with fingerprints or dents, a clay set, stop-motion feel. Smooth
   Pixar style 3D is not clay. If fewer than 3 new ones are running, raise `started_after` to 90 days ago before giving up.
 - Direct competitors, meaning brands that sell semen volume, taste or sperm supplements to men:
-  - `landing_page_domain`, one search each: maxxm.com, spermworms.com, trysemex.com, opositiv.com (only its PREGGO men's product), vb.health
+  - `landing_page_domain`, one search each: innosupps.com (with `query` nitro wood, brand Nitro Wood), maxxm.com, spermworms.com, trysemex.com, opositiv.com (only its PREGGO men's product), vb.health
     (Load Boost), getyourholygrail.com, popstarlabs.us, yournectar.com, bakersorganics.com. `status` active, `ads_per_brand_limit` 4, `limit` 8.
     Four searches at a time at most.
   - New ones: `query` "more semen volume, better taste, bigger loads", `search_mode` smart, `language` en, `limit` 30.
