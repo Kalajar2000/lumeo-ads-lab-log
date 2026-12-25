@@ -1,4 +1,4 @@
-"""Weekly ad inspiration posts for #inspo-swipe-file.
+"""Ad inspiration posts for #inspo-swipe-file.
 
 A scheduled Claude task picks the ads (see tools/slack/inspo/README.md) and pushes
 tools/slack/inspo/picks/<YYYY-MM-DD>.json. That push starts .github/workflows/inspo.yml, which posts them as Eros.
@@ -6,7 +6,7 @@ tools/slack/inspo/picks/<YYYY-MM-DD>.json. That push starts .github/workflows/in
   python3 tools/slack/inspo.py save-image <url> <name>   save a small copy of an image whose link expires
   python3 tools/slack/inspo.py check <picks.json>        validate before pushing
   python3 tools/slack/inspo.py post <picks.json>         post ("mode": "sample" -> #lumeo-bots, "live" -> #inspo-swipe-file)
-  python3 tools/slack/inspo.py watch                     warn in #lumeo-bots when this Monday's picks never arrived
+  python3 tools/slack/inspo.py watch                     warn in #lumeo-bots when picks were due today and never arrived
 """
 import datetime
 import io
@@ -28,6 +28,7 @@ RAW = "https://raw.githubusercontent.com/{repo}/{ref}/tools/slack/inspo/{path}"
 POSTS = {
     "any_brand": ("🔥 Viral ads, any brand", 3, False),
     "supplements": ("💊 Big supplement ads", 3, False),
+    "claymation": ("🏺 Claymation ads", 3, False),
     "statics": ("🖼️ Statics", 5, True),
 }
 REQUIRED = ("id", "brand", "image", "url", "source")
