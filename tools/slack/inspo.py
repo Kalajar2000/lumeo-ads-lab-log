@@ -24,18 +24,20 @@ INSPO = os.path.join(HERE, "inspo")
 STATE = os.path.join(INSPO, "state.json")
 RAW = "https://raw.githubusercontent.com/{repo}/{ref}/tools/slack/inspo/{path}"
 
-# key -> (title, fewest picks, big pictures). Order here is the order in the channel.
+# key -> (title, fewest picks, kind). "mixed" takes videos and pictures. Order here is the order in the channel.
 POSTS = {
-    "any_brand": ("🔥 Viral ads, any brand", 3, False),
-    "supplements": ("💊 Big supplement ads", 3, False),
-    "claymation": ("🏺 Claymation ads", 3, False),
-    "statics": ("🖼️ Statics", 5, True),
+    "any_brand": ("🔥 Viral ads, any brand", 3, "video"),
+    "supplements": ("💊 Big supplement ads", 3, "video"),
+    "claymation": ("🏺 Claymation ads", 3, "video"),
+    "competitors": ("🎯 Direct competitors", 3, "mixed"),
+    "statics": ("🖼️ Statics", 5, "image"),
 }
 REQUIRED = ("id", "brand", "image", "url", "source")
 SOURCES = ("Gethookd", "Trendtrack", "Foreplay")
-# Santi, 24 Dec: no competitor ads. Our own ads don't belong here either.
-BLOCKED = ("lumeo", "semex", "maxxm", "popstar", "your nectar", "baker's organics", "bakers organics",
-           "true healthy man", "mars men", "primal viking", "beyond alpha")
+OWN = "lumeo"   # Our own ads never go out
+# Santi, 25 Dec: competitors get their own post, so they stay out of the other groups.
+COMPETITORS = ("semex", "maxxm", "popstar", "your nectar", "baker's organics", "bakers organics", "true healthy man",
+               "preggo", "sperm worms", "load boost", "holy grail", "x-load", "mars men", "primal viking", "beyond alpha")
 KEEP_DAYS = 365
 MAX_VIDEO = 200 * 1024 * 1024   # Bigger videos go out as picture and link
 
@@ -88,8 +90,10 @@ def problems(data, state):
                 continue
             if p["source"] not in SOURCES:
                 out.append(f"{name}: unknown source {p['source']}")
-            if any(b in p["brand"].lower() for b in BLOCKED):
-                out.append(f"{name}: competitor or our own ad")
+            if OWN in p["brand"].lower():
+                out.append(f"{name}: our own ad")
+            if key != "competitors" and any(b in p["brand"].lower() for b in COMPETITORS):
+                out.append(f"{name}: competitor, belongs in competitors")
             k, b = ad_key(p["id"]), brand_key(p["brand"])
             if k in ids or b in brands:
                 out.append(f"{name}: twice on the same day")
@@ -146,7 +150,7 @@ def build(key, picks, date, sample):
     head, top = heading(key, date, sample)
     blocks = [top]
     for i, p in enumerate(picks, 1):
-        blocks += pick_blocks(i, p, POSTS[key][2])
+        blocks += pick_blocks(i, p, not video_url(p) if POSTS[key][2] == "mixed" else POSTS[key][2] == "image")
     return head, blocks
 
 
@@ -172,6 +176,10 @@ def post_videos(channel, key, picks, date, sample, posted):
     channel.post(head, blocks=[top])
     failed = []
     for i, p in enumerate(picks, 1):
+        if POSTS[key][2] == "mixed" and not video_url(p):
+            channel.post(f"{i}. {p['brand']}", blocks=pick_blocks(i, p, True))
+            posted(p)
+            continue
         try:
             if not video_url(p):
                 raise RuntimeError("no video link")
@@ -216,7 +224,7 @@ def post(path):
         if dry:
             print(json.dumps({"text": text, "blocks": blocks}, ensure_ascii=False, indent=1))
             continue
-        if videos and not POSTS[key][2]:
+        if videos and POSTS[key][2] != "image":
             failed += post_videos(channel, key, picks, data["date"], sample, posted)
         else:
             channel.post(text, blocks=blocks)
