@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-25",
+  "mode": "live",
+  "notes": "",
+  "posts": {
+    "any_brand": [
+      {
+        "id": "facebook_1960649525380902",
+        "brand": "Craft Story",
+        "image": "https://medias.trendtrack.io/facebook/thumbnails/4ddce616be83639e4eeb769f4e5308b783b0d58b9e2ada86cb62014bd21c8724.jpg",
+        "url": "https://medias.trendtrack.io/facebook/video/e4cb95911e0e857f0aac1a04339b679264bfa1321396e64d0797f8f4e54e8ab8.mp4",
+        "video": "https://medias.trendtrack.io/facebook/video/e4cb95911e0e857f0aac1a04339b679264bfa1321396e64d0797f8f4e54e8ab8.mp4",
+        "source": "Trendtrack"
+      },
+      {
+        "id": "facebook_1094529706937892",
+        "brand": "Whip Mats",
+        "image": "https://medias.trendtrack.io/facebook/thumbnails/8d0ffcf2b2b6a712169dcacd55ee6e8bc7c8c398d08b5286da2a752de742839a.jpg",
+        "url": "https://medias.trendtrack.io/facebook/video/68c21deb042cdf64c86ec162815ac2f6ae069c8f6474aaa8f712dce11a181be7.mp4",
+        "video": "https://medias.trendtrack.io/facebook/video/68c21deb042cdf64c86ec162815ac2f6ae069c8f6474aaa8f712dce11a181be7.mp4",
+        "source": "Trendtrack"
+      },
+      {
+        "id": "facebook_1481161490200895",
+        "brand": "ARNT REAL",
+        "image": "https://medias.trendtrack.io/facebook/thumbnails/d3964abaf0b1c8eb1b55e4333b528be2b5aeed0113942eeeb2b428b9ccefa261.jpg",
+        "url": "https://medias.trendtrack.io/facebook/video/65ad734d57b6afe848e2b4f63fb4a86bd304de1b0b5287376af70e46d43819f4.mp4",
+        "video": "https://medias.trendtrack.io/facebook/video/65ad734d57b6afe848e2b4f63fb4a86bd304de1b0b5287376af70e46d43819f4.mp4",
+        "source": "Trendtrack"
+      }
+    ],
+    "supplements": [
+      {
+        "id": "facebook_2331631067629512",
+        "brand": "Nutrition Geeks",
+        "image": "https://medias.trendtrack.io/facebook/thumbnails/3b602a6b26c0bcb13ccff1396adf0ef0cba3929612f03c8405c349b50a136b06.jpg",
+        "url": "https://medias.trendtrack.io/facebook/video/1b40459f8efd4e3fa49da4a89e88e64a9ac4ff595e8ac41f958d0762d5d35f8d.mp4",
+        "video": "https://medias.trendtrack.io/facebook/video/1b40459f8efd4e3fa49da4a89e88e64a9ac4ff595e8ac41f958d0762d5d35f8d.mp4",
+        "source": "Trendtrack"
+      },
+      {
+        "id": "facebook_1478560091008225",
+        "brand": "Humantra",
+        "image": "https://medias.trendtrack.io/facebook/thumbnails/9d0ec6acffe46eeb25ddfec299230d1a5010129e1ac79e8ff7807df9ea75da55.jpg",
+        "url": "https://medias.trendtrack.io/facebook/video/ec6fa93bd380421be7b589a5ff56f76255b70638465b20ce1121a7a34d57f6af.mp4",
+        "video": "https://medias.trendtrack.io/facebook/video/ec6fa93bd380421be7b589a5ff56f76255b70638465b20ce1121a7a34d57f6af.mp4",
+        "source": "Trendtrack"
+      },
+      {
+        "id": "247600001",
+        "brand": "Primal Queen",
+        "image": "img/2026-12-25-primal-queen.jpg",
+        "url": "https://app.gethookd.ai/share/ad/247600001?signature=1eeaa0d80523e7cac5017e27cd616d55a85f7092995b906293f33f16fd933475",
+        "video": "https://app.gethookd.ai/api/v1/media/247600001/591194572/download?expires=1798277191&signature=67c36a2fc33ddbe7e5482cd70026895316cc1397e463dbf61da824e1d166f055",
+        "source": "Gethookd"
+      }
+    ],
+    "claymation": [
+      {
+        "id": "253006356",
+        "brand": "Primevital",
+        "image": "img/2026-12-25-primevital.jpg",
+        "url": "https://app.gethookd.ai/share/ad/253006356?signature=a3ef4a47d0f1b053503b71791ff085ff3436aec0debd16f0b0b0a58ff22bf4b0",
+        "video": "https://app.gethookd.ai/api/v1/media/253006356/598110928/download?expires=1798277270&signature=c5c84a870b1053ca63a1018daa39e69f64e1c197b78369ecb0dacf5a66731496",
+        "source": "Gethookd"
+      },
+      {
+        "id": "249993976",
+        "brand": "Active Over 60 U.K.",
+        "image": "img/2026-12-25-active-over-60.jpg",
+        "url": "https://app.gethookd.ai/share/ad/249993976?signature=2eb3b26af79e2ca6a1ed0b19a75c60d95e4079c431935e21a64c19cb7a3be838",
+        "video": "https://app.gethookd.ai/api/v1/media/249993976/593436202/download?expires=1798277272&signature=9c723988f89aab8fde65e5620169d6d2025f58eb443a19cc0a47d3f7145ba494",
+        "source": "Gethookd"
+      },
+      {
+        "id": "254310692",
+        "brand": "Soleria",
+        "image": "img/2026-12-25-soleria.jpg",
+        "url": "https://app.gethookd.ai/share/ad/254310692?signature=dcdb3f35492c157a4a808c41e1d861cf9603a6bf41ceeb02a28dbbcd223b5a62",
+        "video": "https://app.gethookd.ai/api/v1/media/254310692/600119041/download?expires=1798277401&signature=9e760ea78cac46ab1dde26bcd6ed0cae1c8eebc180f05af84c849c002ee36a52",
+        "source": "Gethookd"
+      }
+    ],
+    "statics": [
+      {
+        "id": "248015044",
+        "brand": "Zest",
+        "image": "img/2026-12-25-zest.jpg",
+        "url": "https://app.gethookd.ai/share/ad/248015044?signature=01d7a36c0c4bde4b60e6f41947df07a1541acb9451863f70194f046647146542",
+        "source": "Gethookd"
+      },
+      {
+        "id": "facebook_2297387701173703",
+        "brand": "TRIP",
+        "image": "https://medias.trendtrack.io/facebook/image/52373352944c219e314c377e249c5d3efad7e6e5347d980a4b9a15e7b6ab6a01.png",
+        "url": "https://medias.trendtrack.io/facebook/image/52373352944c219e314c377e249c5d3efad7e6e5347d980a4b9a15e7b6ab6a01.png",
+        "source": "Trendtrack"
+      },
+      {
+        "id": "1483769676910312",
+        "brand": "Root Labs",
+        "image": "https://r2.foreplay.co/debbb57395ca1ab96dd6c60ca92fcbf2947db1fb812d958ae96d1830c5e8818f.png",
+        "url": "https://app.foreplay.co/discovery?ad=wVEHHSR0QYTnpAVNjm55",
+        "source": "Foreplay"
+      },
+      {
+        "id": "239335005",
+        "brand": "Manolytes",
+        "image": "img/2026-12-25-manolytes.jpg",
+        "url": "https://app.gethookd.ai/share/ad/239335005?signature=4b6fa0678024beb6c3206a21158468071b0e6658ccf170e0e54d07c6053cb826",
+        "source": "Gethookd"
+      },
+      {
+        "id": "252250984",
+        "brand": "Nalora Co.",
+        "image": "img/2026-12-25-nalora.jpg",
+        "url": "https://app.gethookd.ai/share/ad/252250984?signature=e9e4aa93f561d3f8e9c0dcc4689c6c7d9c9cc63dcf3be9603e813112c3972ecd",
+        "source": "Gethookd"
+      }
+    ]
+  }
+}
