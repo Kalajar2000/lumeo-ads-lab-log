@@ -1,0 +1,147 @@
+{
+ "date": "2026-12-27",
+ "mode": "live",
+ "notes": "",
+ "posts": {
+  "any_brand": [
+   {
+    "id": "facebook_3689079764563768",
+    "brand": "Shopify",
+    "image": "https://medias.trendtrack.io/facebook/thumbnails/f50062d16e2ebf96dd89d070242096358524d64381996b5c3b1a51e52a99cc1a.jpg",
+    "url": "https://medias.trendtrack.io/facebook/video/5d9cb699fc17f1e177e68ca5ec0b510f675552f4ab8ba9d2e2902c0152b40cc0.mp4",
+    "video": "https://medias.trendtrack.io/facebook/video/5d9cb699fc17f1e177e68ca5ec0b510f675552f4ab8ba9d2e2902c0152b40cc0.mp4",
+    "source": "Trendtrack"
+   },
+   {
+    "id": "facebook_1109254245454326",
+    "brand": "Medicube",
+    "image": "https://medias.trendtrack.io/facebook/thumbnails/8fb0af5f4ec4c85ede8a13b110c780ab555a5dd99746a211500f438d68f6f45f.jpg",
+    "url": "https://medias.trendtrack.io/facebook/video/e7462b8ced4fcb55c179fe167db301055a17d685c4f6cf920226d53a31cbbacf.mp4",
+    "video": "https://medias.trendtrack.io/facebook/video/e7462b8ced4fcb55c179fe167db301055a17d685c4f6cf920226d53a31cbbacf.mp4",
+    "source": "Trendtrack"
+   },
+   {
+    "id": "2309451053164622",
+    "brand": "Keeps",
+    "image": "https://r2.foreplay.co/2309451053164622/eb78a1790dcc2017ba80a96a6d7867c7.jpg",
+    "url": "https://app.foreplay.co/discovery?ad=y8sfw09979NARWXcRAwl",
+    "video": "https://r2.foreplay.co/2309451053164622/45fe4edfac041644fa69b3de8d0b0d43.mp4",
+    "source": "Foreplay"
+   }
+  ],
+  "supplements": [
+   {
+    "id": "247747800",
+    "brand": "True Nutra Plus",
+    "image": "img/2026-12-27-true-nutra-plus.jpg",
+    "url": "https://app.gethookd.ai/share/ad/247747800?signature=565583b9092913bd48a73e38edd14109039e3303c62fb844f08cfe87dc570c9d",
+    "video": "https://app.gethookd.ai/api/v1/media/247747800/591402455/download?expires=1798443816&signature=82fad3bf91e28e0596d0a612a2c0a6ce4d82f50e8d754af7840f942c11150d42",
+    "source": "Gethookd"
+   },
+   {
+    "id": "249489479",
+    "brand": "Holistic Health Finds",
+    "image": "img/2026-12-27-holistic-health-finds.jpg",
+    "url": "https://app.gethookd.ai/share/ad/249489479?signature=9550f63ba995b8ba86dcfaac58cf669023e689fddc8820a8d7af5e386cee930c",
+    "video": "https://app.gethookd.ai/api/v1/media/249489479/593970233/download?expires=1798443816&signature=19d2f7d4fe5f7b8d3db95237b2eb965e814503973b29d8a73e5c9c9da136be09",
+    "source": "Gethookd"
+   },
+   {
+    "id": "248656637",
+    "brand": "The Health Haven",
+    "image": "img/2026-12-27-the-health-haven.jpg",
+    "url": "https://app.gethookd.ai/share/ad/248656637?signature=ba6df967a0dd3b23c711e84b82d5809724b3366c5a297f35b1a06792a5d31d29",
+    "video": "https://app.gethookd.ai/api/v1/media/248656637/593397650/download?expires=1798443816&signature=50a9c799937fdf9cb05139c39bd0e979f056a401156433b24596c1bdfbf6504d",
+    "source": "Gethookd"
+   }
+  ],
+  "claymation": [
+   {
+    "id": "248666078",
+    "brand": "Insidehealthfacts",
+    "image": "img/2026-12-27-insidehealthfacts.jpg",
+    "url": "https://app.gethookd.ai/share/ad/248666078?signature=8cb10f9cfaa1aa0c93af7c331baa77e807c72d1bc0d370f52ba65e54e47fd7eb",
+    "video": "https://app.gethookd.ai/api/v1/media/248666078/593406299/download?expires=1798443715&signature=6aaad8a31745f41ea7a8990b3164b088658b1a0cae87084076ff3819701d7151",
+    "source": "Gethookd"
+   },
+   {
+    "id": "248472483",
+    "brand": "Robert's Skincare Blog",
+    "image": "img/2026-12-27-roberts-skincare-blog.jpg",
+    "url": "https://app.gethookd.ai/share/ad/248472483?signature=af9a9211d7ebfec54d289f9f4839794fab1dc3a9cf588eed0f016f2447421b91",
+    "video": "https://app.gethookd.ai/api/v1/media/248472483/592440908/download?expires=1798443715&signature=0081a0bb2bb25ee9bb68c0c11c956b4736902c25f93a2a07521e8a2a62e318da",
+    "source": "Gethookd"
+   },
+   {
+    "id": "252780376",
+    "brand": "Harmova",
+    "image": "img/2026-12-27-harmova.jpg",
+    "url": "https://app.gethookd.ai/share/ad/252780376?signature=3917e44c05a88c390250e2fd07467e858ef754de7760c0d8db13d4194d787e7a",
+    "video": "https://app.gethookd.ai/api/v1/media/252780376/597836197/download?expires=1798443715&signature=1b17efbf50be4a80286a7e80f329cfea029983eba82d0a1bc4219040de28d8ab",
+    "source": "Gethookd"
+   }
+  ],
+  "competitors": [
+   {
+    "id": "260893620",
+    "brand": "Maxxm",
+    "image": "img/2026-12-27-maxxm.jpg",
+    "url": "https://app.gethookd.ai/share/ad/260893620?signature=8bacdc76214b2ec19b12773ac189cb573baa3cab7df346617e58eab5cf46578b",
+    "source": "Gethookd"
+   },
+   {
+    "id": "217265854",
+    "brand": "Nitro Wood",
+    "image": "img/2026-12-27-nitro-wood.jpg",
+    "url": "https://app.gethookd.ai/share/ad/217265854?signature=7105def30715e6e206a79aefac6b9abb2caeebd736bf33fe9bb2c559dcca75bf",
+    "video": "https://app.gethookd.ai/api/v1/media/217265854/556051929/download?expires=1798443816&signature=03167efb320f83ff64541261fd5870f956cef06751531b466fdd53c344738abe",
+    "source": "Gethookd"
+   },
+   {
+    "id": "234803121",
+    "brand": "PREGGO",
+    "image": "img/2026-12-27-preggo.jpg",
+    "url": "https://app.gethookd.ai/share/ad/234803121?signature=a85d81fff6d13ec8c63c33ed241367f15355f6101950bb0427c412cde55708ae",
+    "video": "https://app.gethookd.ai/api/v1/media/234803121/581576546/download?expires=1798443816&signature=9b45abcc07c8d8462d931e1cb8d1c6025bc5c272bf7085a6c87834049400d518",
+    "source": "Gethookd"
+   }
+  ],
+  "statics": [
+   {
+    "id": "facebook_2673314456429849",
+    "brand": "Nutrition Geeks",
+    "image": "https://medias.trendtrack.io/facebook/image/f5674dc20f650b39e4e022ba932911db6cdf4be6c41744c817db3a1a51f759e7.png",
+    "url": "https://medias.trendtrack.io/facebook/image/f5674dc20f650b39e4e022ba932911db6cdf4be6c41744c817db3a1a51f759e7.png",
+    "source": "Trendtrack"
+   },
+   {
+    "id": "facebook_1071432205934469",
+    "brand": "Ankhway",
+    "image": "https://medias.trendtrack.io/facebook/image/86e43474224f05ae4e1da9b37a504d765fe2e83a58a683093dbb7973d34ccf2e.jpg",
+    "url": "https://medias.trendtrack.io/facebook/image/86e43474224f05ae4e1da9b37a504d765fe2e83a58a683093dbb7973d34ccf2e.jpg",
+    "source": "Trendtrack"
+   },
+   {
+    "id": "251054382",
+    "brand": "CAVAÉ",
+    "image": "img/2026-12-27-cavae.jpg",
+    "url": "https://app.gethookd.ai/share/ad/251054382?signature=5fc89e4d3a72b3643c9ec98d54028fc3c8668ad29e779f089810add118268bec",
+    "source": "Gethookd"
+   },
+   {
+    "id": "1457403329645839",
+    "brand": "ZOE",
+    "image": "https://r2.foreplay.co/0dc268edd9ce4c9659f8cdfd84e3bef56c349d165ff823d3f4648f4033ec2a89.jpg",
+    "url": "https://app.foreplay.co/discovery?ad=zo93Un65I9cYVdalbjhg",
+    "source": "Foreplay"
+   },
+   {
+    "id": "facebook_1795197601538235",
+    "brand": "Pet Printed",
+    "image": "https://medias.trendtrack.io/facebook/image/4610a72aa6216e4819844a09fa04cb5b4959a4abd5b0e6097b5bad7bb05f8663.jpg",
+    "url": "https://medias.trendtrack.io/facebook/image/4610a72aa6216e4819844a09fa04cb5b4959a4abd5b0e6097b5bad7bb05f8663.jpg",
+    "source": "Trendtrack"
+   }
+  ]
+ }
+}
