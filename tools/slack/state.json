@@ -1,6 +1,6 @@
 {
 "overdue_day": "2026-12-28",
-"podium_week": "2026-12-14",
+"podium_week": "2026-12-21",
 "tasks": {
 "z8qu5dej8x": {
 "name": "V96_W47_CS-santi_ED-hamid_PE-_A-_AW-_T-net new_F-_URL-_PG-",
@@ -1350,6 +1350,7 @@
 "#57": "spend-winner",
 "#576": "spend-winner",
 "#577": "kpi-winner",
+"#579": "kpi-winner",
 "#585": "kpi-winner",
 "#592": "kpi-winner",
 "#604": "kpi-winner",
@@ -1366,6 +1367,7 @@
 "Lumeo Gummies_ A Whiteboard Transformation": "kpi-winner",
 "Lumeo drama ad TOF 2": "kpi-winner",
 "Org": "kpi-winner",
+"S1143": "kpi-winner",
 "S1144": "kpi-winner",
 "SAN-311": "kpi-winner",
 "VS-1035": "spend-winner",
@@ -1375,7 +1377,7 @@
 "VS-1070": "kpi-winner",
 "VS-1076": "kpi-winner",
 "VS-1077": "kpi-winner",
-"VS-1093": "spend-winner",
+"VS-1093": "kpi-winner",
 "VS-1100": "kpi-winner",
 "VS-1107": "kpi-winner",
 "VS-1114": "kpi-winner",
