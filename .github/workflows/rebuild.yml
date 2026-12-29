@@ -46,6 +46,7 @@ jobs:
           curl -fsSL https://kalajar2000.github.io/lumeo-scorecards/media.json -o tools/ads/raw/media.json || echo '{}' > tools/ads/raw/media.json
           curl -fsSL https://kalajar2000.github.io/lumeo-scorecards/data.json -o /tmp/data.json || echo '{}' > /tmp/data.json
           curl -fsSL -H 'Accept: application/vnd.github.raw+json' https://api.github.com/repos/Kalajar2000/lumeo-scorecards/contents/picks.json?ref=main -o tools/ads/raw/picks.json || curl -fsSL https://kalajar2000.github.io/lumeo-scorecards/picks.json -o tools/ads/raw/picks.json || echo '{}' > tools/ads/raw/picks.json
+          python3 tools/ads/clickup_tasks.py --merge /tmp/data.json   # all ClickUp tasks (clickup.json, kept fresh by slack.yml); Make's list stops at 300
           cp /tmp/data.json tools/ads/raw/scorecard_data.json   # today's ClickUp tasks for build.py / build_lab.py (not committed)
           python3 tools/ads/daily_to_raw.py /tmp/daily.json tools/ads/raw/media.json
       - name: Build ads.json, lab.json, creative.json and credit.json (VFO credit list)

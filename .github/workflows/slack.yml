@@ -52,10 +52,16 @@ jobs:
           SLACK_BOTS_CHANNEL: ${{ secrets.SLACK_BOTS_CHANNEL }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
         run: python3 tools/slack/${{ inputs.test && 'test_posts.py' || 'pipeline.py' }}
+      - name: ClickUp tasks for the scorecards and the ads site (clickup.json)
+        if: always()
+        continue-on-error: true
+        env:
+          CLICKUP_TOKEN: ${{ secrets.CLICKUP_TOKEN || secrets.CLICKUPLUMEO }}
+        run: python3 tools/ads/clickup_tasks.py
       - name: Save state
         if: always()
         run: |
-          git add tools/slack/state.json
+          git add tools/slack/state.json clickup.json tools/ads/status_log.json
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
