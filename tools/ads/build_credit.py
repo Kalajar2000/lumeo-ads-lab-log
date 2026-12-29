@@ -151,6 +151,12 @@ def main():
 
     # verdict per concept: add every ad of one number together (lander and hook variants included)
     home_set = {n: max(set_spend.get(n, {'': 0}).items(), key=lambda z: z[1])[0] for n in tot}
+    # "478 - Copy" in BROAD is a copy of the static "478" from [DCT#570SL] ...CS-Richard, not of V478: it follows the original's set
+    orig = {}
+    for n in tot:
+        m = re.fullmatch(r'\s*(\d{3})(?:\s*-\s*Copy(?:\s*\d+)?)+\s*', n, re.I)
+        if m and m.group(1) in tot and not set_number(home_set[n], n) and set_number(home_set[m.group(1)], m.group(1)):
+            orig[n] = home_set[n] = home_set[m.group(1)]
     ckey = {n: set_concept(home_set[n], n) or concept_key(n) for n in tot}   # ClickUp name on the ad set wins
     ctot = collections.defaultdict(lambda: dict(s=0.0, r=0.0, p=0))
     cweeks = collections.defaultdict(lambda: collections.defaultdict(lambda: [0.0, 0.0]))
@@ -165,7 +171,7 @@ def main():
         t = tot[n]
         sets = set_spend.get(n, {})
         pure = [(sp, s) for s, sp in sets.items() if len(set_concepts[s]) == 1]
-        any_set = max(((sp, s) for s, sp in sets.items()), default=(0, None))[1]
+        any_set = orig.get(n) or max(((sp, s) for s, sp in sets.items()), default=(0, None))[1]
         home = max(pure, default=(0, None))[1]
         key = 'set:' + home if home else n
         auth = set_number(any_set, n)   # the ad set's own number beats the ad name (ad "12" in S1077_W50_... is S1077, not V12)

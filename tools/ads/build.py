@@ -81,27 +81,34 @@ def lander_of(name):
 CU_SET = re.compile(r'^\s*([VSN])(\d{1,4})[A-Z]*_W\d')   # letters after the number = page: V1066PDP_W50_...
 LANDER_TOKEN = re.compile(r'^(VPDP|PDP|LPS?\d*|QFN?\d*|QFV\d+|SL|LISTICLE(?:\s*#\s*\d+)?|ADV(?:\s*#\s*\d+)?|QUIZ|TRT)\b', re.I)
 STATIC_SET = re.compile(r'/F-(?:static|image|carousel|meme|comic|timeline)\b', re.I)
+OWN_CODE = re.compile(r'^\s*([VS])(\d{4})_V\d')
 def set_number(aset, name):
     """The number the AD SET gives this ad, when the set is the authority, else None (then the ad name decides).
     - ClickUp-style set, V1033_W49_... or V1066PDP_W50_...: always.
     - [DCT#1035SL] ...: ClickUp numbers from 1000 up are unique, so always.
     - [DCT#576] ... holding an ad whose own number is under 100 ("DCT 57 V1", "8", "10"): those are variant numbers or typos,
-      not the old concepts 8, 10 or 57 (22 Dec: they were credited to Santi's V9 / V12 and split S1035 into five concepts)."""
+      not the old concepts 8, 10 or 57 (22 Dec: they were credited to Santi's V9 / V12 and split S1035 into five concepts).
+    - [DCT#570SL] ...F-image...CS-Richard holding statics named by a bare number ("478"): image counters, not V478, a Joel
+      video (29 Dec: his card got Richard's static).
+    - Any other set (BROAD, BOF, zombie): the ad's own ClickUp code from 1000 up, S1144_V1_NYSale -> S1144 (29 Dec)."""
     m = CU_SET.match(aset or '')
+    if m: return int(m.group(2))
+    m = OWN_CODE.match(name or '')
     if m: return int(m.group(2))
     m = re.match(r'\s*\[DCT\s*#?\s*(\d{3,4})', aset or '', re.I)
     if not m: return None
     n = int(m.group(1))
     if n >= 1000: return n
-    k = re.match(r'#(\d{1,2})$', concept_key(name or ''))
-    return n if k else None
+    if re.match(r'#(\d{1,2})$', concept_key(name or '')): return n
+    if re.fullmatch(r'\s*\d{3}(\s*-\s*Copy(\s*\d+)?)*\s*', name or '', re.I) and STATIC_SET.search(aset) and re.search(r'CS-[A-Za-z]', aset): return n
+    return None
 
 def set_concept(aset, name=''):
     """Ad sets carry the ClickUp name (Santi, 6 Dec): V1300_W50_CS-..._URL-..._PG-... (S = static, N = other prefix).
     Older [DCT#n] sets: see set_number()."""
     n = set_number(aset, name)
     if n is None: return None
-    m = CU_SET.match(aset)
+    m = CU_SET.match(aset or '') or OWN_CODE.match(name or '')
     static = m.group(1) == 'S' if m else n >= 1000 and bool(STATIC_SET.search(aset))   # S numbers exist from 1000 up in [DCT#] sets
     return ('VS-%03d' if static else '#%d') % n
 
