@@ -10,7 +10,7 @@ automation limit), so Final and Launched stayed empty and the scorecards showed 
 Dates: a date set in ClickUp always wins. When it is empty, the date is the first time we saw the task ready to launch
 (final) or in testing / winner / loser (launched), kept in status_log.json, and `auto_dates` names the filled fields.
 Stages reached before LOG_FROM are left empty: the bulk imports before that say nothing about the real date."""
-import datetime, json, os, re, sys, time, urllib.error, urllib.request
+import datetime, json, os, sys, time, urllib.error, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -49,7 +49,7 @@ def value(f):
     v, opts = f.get('value'), (f.get('type_config') or {}).get('options') or []
     if v in (None, '', []): return None
     if f.get('type') == 'drop_down': return next((o['name'] for o in opts if v in (o.get('orderindex'), o.get('id'))), None)
-    if f.get('type') == 'labels': return ', '.join(o.get('label') or o.get('name') for o in opts if o.get('id') in v) or None
+    if f.get('type') == 'labels': return ', '.join(n for i in v for n in [o.get('label') or o.get('name') for o in opts if o.get('id') == i]) or None
     return str(v)
 
 
@@ -60,8 +60,7 @@ def row(t):
     for k, names in FIELDS.items():
         f = next((fs[n] for n in names if n in fs), None)
         r[k] = value(f) if f else None
-    m = re.match(r'\s*(?:DCT\s*#?\s*|[A-Z]{1,3})(\d{1,4})', t['name'])
-    r['dct'] = int(float(r['dct'])) if r['dct'] else int(m.group(1)) if m else None
+    r['dct'] = int(float(r['dct'])) if r['dct'] else None   # the DCT # field only: S1-S24 have none on purpose, their number belongs to V1-V24 too
     if r['parent_dct']: r['parent_dct'] = int(float(r['parent_dct']))
     r['created'] = str(t['date_created'])
     return r
