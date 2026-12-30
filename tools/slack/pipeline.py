@@ -198,22 +198,33 @@ def run_overdue(state, people, editing, tasks, now):
 
 def thumb(c, hooks):
     """Public URL of a frame of the concept's top ad (lab thumbs), or None."""
-    ads = {n: a for n, a in hooks.items() if a.get("k") == c["key"] and a.get("t")}
-    for name in c.get("top_ads", []) + list(ads):
-        if name in ads:
-            return THUMBS + ads[name]["t"]
+    # top_ads match by name: hooks.json can still hold a concept's old key after a rename (29 Dec)
+    own = [n for n, a in hooks.items() if a.get("k") == c["key"]]
+    for name in c.get("top_ads", []) + own:
+        if (hooks.get(name) or {}).get("t"):
+            return THUMBS + hooks[name]["t"]
     return None
 
 
 def code_of(c):
-    return ("S" if c.get("family") == "static" else "V") + re.sub(r"^(#|VS-)", "", c["key"])   # static keys are VS-1035: S1035, not SVS-1035
+    return ("S" if c.get("family") == "static" else "V") + re.sub(r"^(#|VS-|[SVN](?=\d))", "", c["key"])   # keys are #1081, VS-1035 or S1146: never SVS-1035 or SS1146
+
+
+def renamed_from(key, won, live):
+    """Keys the same concept was announced under before a credit fix renamed it (S1146 -> VS-1146).
+    Only keys that left the lab count: S1117 and VS-1117 can both be live as separate concepts."""
+    def num(k):
+        m = re.match(r"(?:#|VS-|[SVN])(\d+)$", k)
+        return m and m.group(1)
+    n = num(key)
+    return [k for k in won if n and k != key and k not in live and num(k) == n]
 
 
 _MEDIA = None
 
 
 def media():
-    """Scorecards' media.json (ad name -> Meta ids + fb.me preview link). slack.yml downloads it."""
+    """Scorecards' media.json (ad name -> Meta ids, post id, fb.me preview link). slack.yml downloads it."""
     global _MEDIA
     if _MEDIA is None:
         f = os.path.join(ROOT, "tools", "ads", "raw", "media.json")
@@ -225,9 +236,13 @@ def media():
 
 
 def ad_link(c, hooks):
-    """Preview link of the concept's top ad that has one (opens the ad without Ads Manager), or None."""
+    """Link to the concept's top ad: the real Facebook post (likes, comments) when media.json has its post id
+    (Santi, 29 Dec), else the fb.me preview, else None."""
     m = media()
     names = c.get("top_ads", []) + [n for n, a in hooks.items() if a.get("k") == c["key"]]
+    for n in names:
+        if re.fullmatch(r"\d+_\d+", str((m.get(n) or {}).get("post") or "")):
+            return "https://www.facebook.com/" + m[n]["post"]
     for n in names:
         if (m.get(n) or {}).get("preview"):
             return m[n]["preview"]
@@ -262,12 +277,14 @@ def run_results(state, people, results, now):
     # instant winner / breakthrough alerts
     won = state.setdefault("verdicts", {})
     seed = not won
+    live = {c["key"] for c in lab.get("concepts", [])}
     for c in lab.get("concepts", []):
         v = c.get("verdict")
         if v not in WIN_VERDICTS or won.get(c["key"]) == v:
             continue
+        repeat = any(won[k] == v for k in renamed_from(c["key"], won, live))
         won[c["key"]] = v
-        if seed:
+        if seed or repeat:
             continue
         emo, label = WIN_VERDICTS[v]
         roas = f"{c['roas']:.2f}" if c.get("roas") is not None else "n/a"
