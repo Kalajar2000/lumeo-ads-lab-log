@@ -1,0 +1,147 @@
+{
+ "date": "2027-01-01",
+ "mode": "live",
+ "notes": "",
+ "posts": {
+  "any_brand": [
+   {
+    "id": "facebook_2144586022829184",
+    "brand": "WhipMats (Cairns Boutique)",
+    "image": "https://medias.trendtrack.io/facebook/thumbnails/ef19b08666516bf94605082b9e8c3365b0a2ba13fa10751521f6ea17f947eeea.jpg",
+    "url": "https://medias.trendtrack.io/facebook/video/4a9ef3920d7f1099dac1800218a678e7b85ac49586ed0e8c8a7f8b310f7abbef.mp4",
+    "video": "https://medias.trendtrack.io/facebook/video/4a9ef3920d7f1099dac1800218a678e7b85ac49586ed0e8c8a7f8b310f7abbef.mp4",
+    "source": "Trendtrack"
+   },
+   {
+    "id": "facebook_1049399231511219",
+    "brand": "The Essence Vault",
+    "image": "https://medias.trendtrack.io/facebook/thumbnails/23fdf70e07461db8412344bdf71b5cecebba2df212ff011ecd1d9bc1bbc60860.jpg",
+    "url": "https://medias.trendtrack.io/facebook/video/f971c95dd49592461bae7145ae5c643ef1ba9f98acf9e7ed907a6bf1de6f822b.mp4",
+    "video": "https://medias.trendtrack.io/facebook/video/f971c95dd49592461bae7145ae5c643ef1ba9f98acf9e7ed907a6bf1de6f822b.mp4",
+    "source": "Trendtrack"
+   },
+   {
+    "id": "256927314",
+    "brand": "FRSH",
+    "image": "img/2027-01-01-frsh.jpg",
+    "url": "https://app.gethookd.ai/share/ad/256927314?signature=eaab744246ea93306a3ff0793571c04f5fec0fe1663f3f4c41a5c95e909e4169",
+    "video": "https://app.gethookd.ai/api/v1/media/256927314/603472519/download?expires=1798875635&signature=0436fd73b78189e82e23d24dac7d392ab765c3fe6cffabc10aa2564189e43d30",
+    "source": "Gethookd"
+   }
+  ],
+  "supplements": [
+   {
+    "id": "facebook_1528518982678390",
+    "brand": "KVIK Energy",
+    "image": "https://medias.trendtrack.io/facebook/thumbnails/3f0d0b46c7105f069c0ae455b79727aaad2c71c2f6db5808bf183ca4383ed54f.jpg",
+    "url": "https://medias.trendtrack.io/facebook/video/a980362fa346b723ea9e8316ad9f9848ed1635fd3cd831254feaa18e7284039b.mp4",
+    "video": "https://medias.trendtrack.io/facebook/video/a980362fa346b723ea9e8316ad9f9848ed1635fd3cd831254feaa18e7284039b.mp4",
+    "source": "Trendtrack"
+   },
+   {
+    "id": "252652920",
+    "brand": "Simply Revival (Natural Wellness Daily)",
+    "image": "img/2027-01-01-simply-revival-natural-wellness-daily.jpg",
+    "url": "https://app.gethookd.ai/share/ad/252652920?signature=fb2783fa652caaa581cfc30ad13b59f6a53f482766846a09a21de58cfb635b05",
+    "video": "https://app.gethookd.ai/api/v1/media/252652920/599516864/download?expires=1798875510&signature=fb540b767fbd1ece90486b575a22310c5d2813e3b7866f11e026852e9904a9ca",
+    "source": "Gethookd"
+   },
+   {
+    "id": "251873787",
+    "brand": "GAINS",
+    "image": "img/2027-01-01-gains.jpg",
+    "url": "https://app.gethookd.ai/share/ad/251873787?signature=1b07076cb45dc17e91552c07c985678cae250d30c7a0a5568566e331e2d3812f",
+    "video": "https://app.gethookd.ai/api/v1/media/251873787/596365983/download?expires=1798875510&signature=6962c8e1710154545b4edf33e3fc8068df9b80ecf1546ca8763e8846451c3c1d",
+    "source": "Gethookd"
+   }
+  ],
+  "claymation": [
+   {
+    "id": "2161688881092916",
+    "brand": "Feel Mighty",
+    "image": "https://r2.foreplay.co/f63c348e189927949421521759c72f287fca33923ded8e1bb04466e033686555.jpg",
+    "url": "https://app.foreplay.co/discovery?ad=uJTxejDDI19fIsK5yaPX",
+    "video": "https://r2.foreplay.co/6b48c997e93cf11c7d3aa6627e5cd60402670ef2f66aa9ae8580e0a6ee99f414.mp4",
+    "source": "Foreplay"
+   },
+   {
+    "id": "256720779",
+    "brand": "Katrina O'Brien",
+    "image": "img/2027-01-01-katrina-o-brien.jpg",
+    "url": "https://app.gethookd.ai/share/ad/256720779?signature=fa531629363203d2a8ee86d2bd7797969f434bc3d6be67c651ca103140480301",
+    "video": "https://app.gethookd.ai/api/v1/media/256720779/603154417/download?expires=1798875636&signature=dc1714351a8360a5bb9700e3614036ea963bb168f53cb76d2c14ff993e353fa2",
+    "source": "Gethookd"
+   },
+   {
+    "id": "257314917",
+    "brand": "Healthy Roots",
+    "image": "img/2027-01-01-healthy-roots.jpg",
+    "url": "https://app.gethookd.ai/share/ad/257314917?signature=5a7f1d9ebb4bcd136d48fe3fab25d2852b09c477af935188cbdb88599c3bc720",
+    "video": "https://app.gethookd.ai/api/v1/media/257314917/604048786/download?expires=1798875635&signature=0d9a14c9960d2e44bd07e848409c01170b954a71419d576af071493ac227a8b2",
+    "source": "Gethookd"
+   }
+  ],
+  "competitors": [
+   {
+    "id": "266936295",
+    "brand": "Maxxm",
+    "image": "img/2027-01-01-maxxm.jpg",
+    "url": "https://app.gethookd.ai/share/ad/266936295?signature=e3ed8e2143140a217fafde33703e5a2e277306dc8a3b9407e1a43b833dd61ed1",
+    "video": "https://app.gethookd.ai/api/v1/media/266936295/618277292/download?expires=1798875522&signature=ae48e51ca010fbaaf4801fa11b55015bc01ee12222bb62895005d17baa6ec7f6",
+    "source": "Gethookd"
+   },
+   {
+    "id": "220786939",
+    "brand": "Gorilla Mind",
+    "image": "img/2027-01-01-gorilla-mind.jpg",
+    "url": "https://app.gethookd.ai/share/ad/220786939?signature=d1a30abd363af13bba9ec0e4ec53e77eed9c0a77d08e2ca9bc26a3d8c7c11f2f",
+    "video": "https://app.gethookd.ai/api/v1/media/220786939/561486189/download?expires=1798875523&signature=ecf279f7dbe928bf6b0b68c68a5b51a25dfa984290888e41f5d9bcab9d661e0d",
+    "source": "Gethookd"
+   },
+   {
+    "id": "196518952",
+    "brand": "Holy Grail",
+    "image": "img/2027-01-01-holy-grail.jpg",
+    "url": "https://app.gethookd.ai/share/ad/196518952?signature=cb3baba691df6c91c2d196fdbf3ee9136e2bcf11c166afc2ecc7187cb2e53846",
+    "source": "Gethookd"
+   }
+  ],
+  "statics": [
+   {
+    "id": "facebook_4028906937251119",
+    "brand": "Nutrition Geeks",
+    "image": "img/2027-01-01-nutrition-geeks.jpg",
+    "url": "https://medias.trendtrack.io/facebook/image/2e7808585666702b43996ae60cfd7657ffef7772aec831a00f38fd038a9cb9cb.png",
+    "source": "Trendtrack"
+   },
+   {
+    "id": "1663428448599533",
+    "brand": "Vivanmn",
+    "image": "https://r2.foreplay.co/8958913db7da61ea5e159a50759793c119b9055f673a0664fa52c745de1f076b.jpg",
+    "url": "https://app.foreplay.co/discovery?ad=dpnS6wRXxUo0GFwsD4wG",
+    "source": "Foreplay"
+   },
+   {
+    "id": "1039793985759354",
+    "brand": "DITTO Daily",
+    "image": "https://r2.foreplay.co/031e887242799200ffb14b9e6b2c705136dbf5b30a26a7ae988b70168e0897c1.png",
+    "url": "https://app.foreplay.co/discovery?ad=fgybiPVo6E4iujIlZGSO",
+    "source": "Foreplay"
+   },
+   {
+    "id": "253763861",
+    "brand": "Jive Nutrition",
+    "image": "img/2027-01-01-jive-nutrition.jpg",
+    "url": "https://app.gethookd.ai/share/ad/253763861?signature=67932ff9ffbfd832b23719913da14792ee267ca8d7e0f5d50698964e8f7f8b67",
+    "source": "Gethookd"
+   },
+   {
+    "id": "251632910",
+    "brand": "Euphoria Pouches",
+    "image": "img/2027-01-01-euphoria-pouches.jpg",
+    "url": "https://app.gethookd.ai/share/ad/251632910?signature=dd04d5fd714a50b4a51f59fe7b9d9179492f0f3d3e0a45916cf8138edce44d4b",
+    "source": "Gethookd"
+   }
+  ]
+ }
+}
